@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANTES · Archivo de robótica y hardware singular</title>
-<meta name="description" content="Fichas fechadas sobre robótica y hardware singular, publicadas solo cuando una pieza lo merece. Última: Even G2, unas gafas que no te miran.">
+<meta name="description" content="Fichas fechadas sobre robótica y hardware singular, publicadas solo cuando una pieza lo merece. Última: Even G2, unas gafas que no miran.">
 <meta name="theme-color" content="#F5F4F0">
 <link rel="canonical" href="https://raw2top.com/antes/">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -71,10 +71,12 @@ h1{text-wrap:pretty}
 .row .ph{grid-area:ph;aspect-ratio:3/2;overflow:hidden;background:var(--plate)}
 .row .ph img{height:100%;object-fit:cover}
 .row .meta{grid-area:meta;margin-top:16px;color:var(--stone);display:flex;flex-wrap:wrap;gap:0 14px}
-.row .meta time{color:var(--ink)}
 .row .txt{grid-area:txt}
 .row h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,7.2vw,36px);line-height:1.1;letter-spacing:-.005em;margin-top:8px;text-wrap:balance}
 .row .txt p{font-size:16.5px;line-height:1.55;color:#3d3c39;margin-top:10px;max-width:50ch}
+.row .txt .foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:16px;color:var(--stone)}
+.row .foot .sep{color:var(--rule-strong)}
+.nw{white-space:nowrap}
 .row{grid-template-areas:"ph" "meta" "txt"}
 .row:last-child{border-bottom:0}
 .row:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
@@ -117,6 +119,7 @@ footer{border-top:1px solid var(--rule);padding:22px var(--pad) 30px;color:var(-
   .row .meta{margin-top:6px;flex-direction:column;gap:2px}
   .row h3{margin-top:0;font-size:clamp(32px,3.2vw,44px)}
   .row .txt p{font-size:17px;margin-top:14px}
+  .row .txt .foot{margin-top:20px}
   .news-wrap{margin-top:120px}
   .news{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:72px;align-items:end;padding-bottom:96px}
   .news .say{max-width:18ch}
@@ -140,9 +143,9 @@ footer{border-top:1px solid var(--rule);padding:22px var(--pad) 30px;color:var(-
     <img src="assets/g2-retrato.jpg" alt="" width="1800" height="1013" fetchpriority="high">
   </a>
   <div class="lead-copy">
-    <h1 id="lead-title"><a class="lead-link" href="piezas/even-g2/">Unas gafas<span class="bk bk-d"></span> que<br class="bk bk-m"> no<span class="bk bk-d"></span> te miran</a></h1>
-    <p class="deck">Even Realities ha quitado la cámara y los altavoces de sus G2. Lo que queda pesa 36 gramos, admite graduación y pone texto verde delante de tus ojos sin que nadie lo note.</p>
-    <p class="byline mono"><time datetime="2026-12-10">10 dic 2026</time><span class="sep" aria-hidden="true">·</span><span>Óptica · IA</span><span class="sep" aria-hidden="true">·</span><a class="more" href="piezas/even-g2/">Leer ficha →</a></p>
+    <h1 id="lead-title"><a class="lead-link" href="piezas/even-g2/">Unas gafas<span class="bk bk-d"></span> que<br class="bk bk-m"> no<span class="bk bk-d"></span> miran</a></h1>
+    <p class="deck">Even Realities ha quitado la cámara y los altavoces de sus G2. Lo que queda pesa 36 gramos, admite graduación y proyecta texto verde ante la vista sin que nadie alrededor lo perciba.</p>
+    <p class="byline mono"><time datetime="2026-12-10">10 dic 2026</time><span class="sep" aria-hidden="true">·</span><span>Óptica</span><span class="sep" aria-hidden="true">·</span><a class="more" href="piezas/even-g2/">Leer ficha →</a></p>
   </div>
 </section>
 
@@ -154,37 +157,41 @@ footer{border-top:1px solid var(--rule);padding:22px var(--pad) 30px;color:var(-
 
   <a class="row" href="piezas/1x-neo/">
     <div class="ph"><img src="assets/neo.jpg" alt="NEO, de 1X, junto a un hombre mayor que le rodea el hombro con el brazo" width="945" height="630" loading="lazy"></div>
-    <p class="meta mono"><time datetime="2026-12-07">7 dic 2026</time><span>Robótica</span><span>1X · NEO</span></p>
+    <p class="meta mono">1X NEO</p>
     <div class="txt">
-      <h3>Un humanoide hecho para la casa</h3>
+      <h3>Un humanoide para el hogar</h3>
       <p>Mide 1,68 m, pesa 30 kg y viste un traje de punto. Cuesta 20.000 $ o 499 $ al mes; en España, no antes de 2027.</p>
+      <p class="foot mono"><span>Robótica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-07">7 dic 2026</time></p>
     </div>
   </a>
 
   <a class="row" href="piezas/oka-mori/">
     <div class="ph"><img src="assets/mori.jpg" alt="Cuatro unidades de Mori, de OKA, en distintos colores sobre una repisa junto a una ventana" width="1116" height="744" loading="lazy"></div>
-    <p class="meta mono"><time datetime="2026-12-04">4 dic 2026</time><span>Objeto · Robótica</span><span>OKA · Mori</span></p>
+    <p class="meta mono">OKA Mori</p>
     <div class="txt">
-      <h3>Una lámpara que levanta la mirada</h3>
-      <p>Forma de seta, entre 26 y 30 cm y 2,5 kg. No habla y responde con luz, sonido y pequeños movimientos. Desde 599 € en la UE, agotado.</p>
+      <h3>La lámpara que levanta la mirada</h3>
+      <p>Entre 26 y 30 cm y 2,5 kg. No habla y responde con luz, sonido y movimientos sutiles. Desde 599 € en la UE, agotado.</p>
+      <p class="foot mono"><span>Robótica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-04">4 dic 2026</time></p>
     </div>
   </a>
 
   <a class="row" href="piezas/op-xy/">
     <div class="ph"><img src="assets/opxy.jpg" alt="OP–XY, de Teenage Engineering, visto desde arriba sobre fondo negro" width="1400" height="933" loading="lazy"></div>
-    <p class="meta mono"><time datetime="2026-12-01">1 dic 2026</time><span>Audio · Síntesis</span><span>Teenage Engineering · OP–XY</span></p>
+    <p class="meta mono">Teenage Engineering <span class="nw">OP–XY</span></p>
     <div class="txt">
       <h3>Composición en escala de grises</h3>
       <p>Sintetizador, sampler y secuenciador de 16 pistas en un solo instrumento portátil, con hasta 16 horas de batería. Cuesta 2.299 €; en Thomann España, 1.964 €.</p>
+      <p class="foot mono"><span>Audio</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-01">1 dic 2026</time></p>
     </div>
   </a>
 
   <a class="row" href="piezas/light-phone-iii/">
     <div class="ph"><img src="assets/lp3.jpg" alt="Light Phone III, de Light, visto de frente sobre fondo gris claro" width="1400" height="933" loading="lazy"></div>
-    <p class="meta mono"><time datetime="2026-11-27">27 nov 2026</time><span>Telefonía</span><span>Light · Light Phone III</span></p>
+    <p class="meta mono">Light Phone III</p>
     <div class="txt">
-      <h3>Un teléfono en blanco y negro</h3>
+      <h3>Teléfono en blanco y negro</h3>
       <p>Pantalla OLED mate, cámara, 5G y una rueda física; sin navegador, correo ni redes. Cuesta 899 $ sin impuestos; desde España, con IVA y aduana aparte.</p>
+      <p class="foot mono"><span>Telefonía</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-11-27">27 nov 2026</time></p>
     </div>
   </a>
 </section>
