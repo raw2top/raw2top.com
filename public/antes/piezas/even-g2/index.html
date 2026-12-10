@@ -43,7 +43,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- apertura ---------- */
 .opener{max-width:1100px;margin:0 auto;padding:36px var(--pad) 0}
 .opener .head{max-width:760px}
-.tag{color:var(--stone)}
+.tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;color:var(--stone);font-family:var(--sans);font-size:13px;line-height:1.4;letter-spacing:0;text-transform:none}
+.tag time{color:var(--ink)}
+.tag .sep{color:var(--rule-strong)}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,11.5vw,92px);line-height:1;letter-spacing:-.015em;margin-top:18px;text-wrap:balance}
 .deck{font-size:19px;line-height:1.55;color:var(--ink);margin-top:20px;max-width:46ch}
 .hero{margin:32px calc(var(--pad) * -1) 0}
@@ -206,7 +208,7 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
 
   <section class="opener">
     <div class="head">
-      <p class="tag mono">Óptica · 10 dic 2026</p>
+      <p class="tag"><span class="cat">Óptica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-10">10 dic 2026</time></p>
       <h1>Unas gafas que no miran</h1>
       <p class="deck">Even Realities ha quitado la cámara y los altavoces de sus G2. Lo que queda pesa 36 gramos, admite graduación y proyecta texto verde ante la vista sin que nadie alrededor lo perciba.</p>
     </div>
