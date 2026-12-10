@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top a{color:var(--ink);padding:14px 0;transition:opacity .2s}
 .top a:hover{opacity:.6}
 .top .back{display:inline-flex;align-items:center;gap:8px;font-size:15px}
-.top .back .logo{display:block;height:21px;width:auto}
+.top .back .logo{display:block;height:17px;width:auto}
 .top .sub{border-bottom:1px solid var(--ink);padding:0;line-height:1.3}
 
 /* ---------- apertura ---------- */
@@ -162,7 +162,9 @@ sup a{font-family:var(--mono);color:var(--stone);border:0!important;padding:0 2p
 :target{scroll-margin-top:24px}
 .end{margin-top:56px;padding-bottom:64px}
 .end a{font-weight:600;letter-spacing:.18em;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:3px}
-footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(--stone);text-align:center}
+footer{background:var(--ink);border-top:0;padding:36px var(--pad) 42px;color:#A3A199;text-align:center;font-size:13px;line-height:1.5}
+footer .foot-logo{display:block;height:19px;width:auto;margin:0 auto 14px}
+footer a{color:#F5F4F0}
 
 /* ---------- escritorio ---------- */
 @media (min-width:900px){
@@ -199,7 +201,7 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
 
 <header class="top">
   <div class="in">
-    <a class="back" href="../../" aria-label="Antes?, inicio"><span class="arrow" aria-hidden="true">←</span><img class="logo" src="../../assets/logo-antes.svg" alt="Antes?" width="73" height="21"></a>
+    <a class="back" href="../../" aria-label="Antes?, inicio"><span class="arrow" aria-hidden="true">←</span><img class="logo" src="../../assets/logo-antes.svg" alt="Antes?" width="60" height="17"></a>
     <a class="sub" href="../../#newsletter">Suscribirse</a>
   </div>
 </header>
@@ -444,13 +446,16 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
       </div>
     </details>
 
-    <p class="end"><a href="../../">← Volver a ANTES</a></p>
+    <p class="end"><a href="../../">← Volver al archivo</a></p>
 
   </div>
 </article>
 </main>
 
-<footer class="mono">ANTES · Diciembre 2026</footer>
+<footer>
+  <img class="foot-logo" src="../../assets/logo-antes-light.svg" alt="Antes?" width="67" height="19">
+  <p class="foot-line">Diciembre 2026</p>
+</footer>
 
 <script>
 (function () {
