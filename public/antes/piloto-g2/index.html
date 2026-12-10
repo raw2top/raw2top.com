@@ -46,9 +46,8 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,11.5vw,92px);li
 .deck{font-size:19px;line-height:1.55;color:var(--ink);margin-top:20px;max-width:46ch}
 .hero{margin:32px calc(var(--pad) * -1) 0}
 .hero img{aspect-ratio:4/3;object-fit:cover;object-position:46% 28%;background:var(--plate)}
-.keyline{margin-top:14px;color:var(--stone);display:flex;flex-wrap:wrap;gap:4px 14px}
-.keyline span+span::before{content:"·";margin-right:14px;color:var(--rule-strong)}
-.hero-cap{margin-top:6px;font-size:13px;line-height:1.5;color:var(--stone)}
+.hero-cap{margin-top:8px;font-size:13px;line-height:1.5;color:var(--stone)}
+.keyline{margin-top:16px;color:var(--ink);font-size:14px;line-height:1.5;font-weight:500}
 
 /* ---------- artículo ---------- */
 .article{max-width:calc(var(--col) + var(--pad) * 2);margin:0 auto;padding:0 var(--pad)}
@@ -58,17 +57,42 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,8vw,44px);line-
 .article p a{border-bottom:1px solid var(--rule-strong)}
 sup{font-size:.65em;line-height:0;vertical-align:super;margin-left:1px}
 sup a{font-family:var(--mono);color:var(--stone);border:0!important;padding:0 2px}
-.lede::first-letter{font-family:var(--serif);font-size:3.6em;line-height:.82;float:left;padding:.08em .08em 0 0}
+.wide{max-width:1100px;margin:0 auto;padding:72px var(--pad) 0}
 
-/* fotos sueltas con aire */
-.photo{margin:56px 0 0}
-.photo img{background:var(--plate)}
+/* fotos con aire */
+.photo{margin:48px 0 0}
+.photo img,.photo video{background:var(--plate)}
+.photo video{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#0c0d0c}
 .photo.sq{max-width:420px;margin-left:auto;margin-right:auto}
-.photo figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--stone);max-width:44ch}
-.after-photo{padding-top:56px!important}
+.photo figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--stone);max-width:52ch}
+.photo.bleed{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1)}
+.photo.bleed figcaption{padding:0 var(--pad)}
+.after{margin-top:36px}
 
-/* ---------- galería deslizable ---------- */
-.gal{max-width:1100px;margin:0 auto;padding-top:72px}
+/* ---------- formas y acabados ---------- */
+.vars{margin-top:32px}
+.vrow{border-top:1px solid var(--rule)}
+.vrow:last-of-type{border-bottom:1px solid var(--rule)}
+.vrow .lab{display:flex;justify-content:space-between;gap:12px;padding-top:12px;color:var(--stone)}
+.vrow .lab b{font-weight:500;color:var(--ink)}
+.vrow img{aspect-ratio:1000/330;object-fit:contain;padding:6px 4px 10px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.pick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 10px;border:1px solid var(--rule-strong);border-radius:2px;font-size:13px;line-height:1.2;color:var(--stone);transition:border-color .2s,color .2s}
+.pick button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.pick button[aria-checked=true]{border-color:var(--ink);color:var(--ink)}
+.pick button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sw-grey{background:#4a4b4e}.sw-brown1{background:#5e4f48}.sw-brown2{background:linear-gradient(135deg,#8a4a2e,#3a1f17 55%,#7a4129)}.sw-green{background:#3f5042}
+.vnote{margin-top:12px;font-size:13px;line-height:1.5;color:var(--stone)}
+
+/* ---------- enlace a vídeo externo ---------- */
+.vlink{display:block;margin-top:40px;padding:18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.vlink .mono{display:block;color:var(--stone)}
+.vlink strong{display:block;font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.15;margin-top:6px}
+.vlink .vd{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--stone)}
+.vlink .go{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;border-bottom:1px solid var(--ink)}
+
+/* ---------- carruseles (galería y ficha técnica) ---------- */
+.gal{max-width:1100px;margin:0 auto;padding-top:80px}
 .gal-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--pad);margin-bottom:18px}
 .gal-head h2{margin:0}
 .gal-tools{display:flex;align-items:center;gap:14px;color:var(--stone)}
@@ -88,36 +112,49 @@ sup a{font-family:var(--mono);color:var(--stone);border:0!important;padding:0 2p
 .dots i.on{background:var(--ink)}
 
 /* ---------- balance ---------- */
-.balance h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:10px}
-.balance .col+.col{margin-top:36px}
-.balance ul{list-style:none;border-top:1px solid var(--ink)}
-.balance li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.55}
-.balance .con ul{border-top-color:var(--rule-strong)}
+.balance .intro-h{padding:0}
+.tabs{display:none}
+.js .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule-strong);margin-bottom:6px}
+.tabs button{padding:12px 0;font-family:var(--serif);font-size:26px;line-height:1.1;color:var(--stone);border-bottom:2px solid transparent;margin-bottom:-1px;text-align:left;transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:10px}
+.js .panel h3{display:none}
+.panel ul{list-style:none;border-top:1px solid var(--ink)}
+.js .panel ul{border-top:0}
+.panel li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.55}
+.panel.con ul{border-top-color:var(--rule-strong)}
+.panel+.panel{margin-top:34px}
+.js .panel[hidden]{display:none}
+.js .panel+.panel{margin-top:0}
 
 /* ---------- ficha técnica ---------- */
-.specs .intro{font-size:14.5px;line-height:1.5;color:var(--stone);margin-bottom:28px}
-.group+.group{margin-top:30px}
-.group h4{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--stone);margin-bottom:6px}
-.group dl{border-top:1px solid var(--ink)}
-.group .r{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.45}
-.group dt{color:var(--stone)}
-.group dd{text-align:right;font-variant-numeric:tabular-nums}
-.group small{display:block;font-size:12.5px;color:var(--stone);margin-top:1px}
+.specs .intro{font-size:14.5px;line-height:1.5;color:var(--stone);margin-bottom:22px;max-width:62ch}
+.scard{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always;border:1px solid var(--rule-strong);padding:20px 20px 8px;background:var(--paper)}
+.scard h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;margin-bottom:12px}
+.scard dl{border-top:1px solid var(--ink)}
+.scard .r{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4}
+.scard .r:last-child{border-bottom:0}
+.scard dt{color:var(--stone)}
+.scard dd{text-align:right;font-variant-numeric:tabular-nums}
+.scard small{display:block;font-size:12.5px;line-height:1.4;color:var(--stone);margin-top:2px}
+.specs .gal-head{padding:0}
+.specs .track{margin:0 calc(var(--pad) * -1);padding-inline:var(--pad);align-items:stretch}
 
 /* ---------- método y fuentes ---------- */
 .method{margin-top:72px;padding-top:22px;border-top:1px solid var(--rule)}
-.method summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;color:var(--stone)}
+.method summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--ink);padding:6px 0}
 .method summary::-webkit-details-marker{display:none}
-.method summary::after{content:"+";font-family:var(--mono);font-size:15px}
+.method summary::after{content:"+";font-family:var(--mono);font-size:18px}
 .method[open] summary::after{content:"–"}
+.method summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .method .body{margin-top:16px;font-size:14.5px;line-height:1.6;color:#3d3c39}
 .method .body p+p{margin-top:.8em}
 .reflist{list-style:none;margin-top:18px;border-top:1px solid var(--rule)}
 .reflist li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.45}
 .reflist li>span:first-child{color:var(--stone);min-width:1em}
-.reflist a{border-bottom:1px solid var(--rule-strong)}
+.reflist a,.method .body p a{border-bottom:1px solid var(--rule-strong)}
 :target{scroll-margin-top:24px}
-
 .end{margin-top:56px;padding-bottom:64px}
 .end a{font-weight:600;letter-spacing:.18em;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:3px}
 footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(--stone);text-align:center}
@@ -131,14 +168,24 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
   .hero{margin:48px 0 0}
   .hero img{aspect-ratio:16/9;object-position:50% 30%}
   .article section{padding-top:80px}
-  .photo{margin-top:64px}
-  .after-photo{padding-top:64px!important}
+  .wide{padding-top:96px}
+  .photo{margin-top:56px}
+  .photo.bleed{margin-left:0;margin-right:0}
+  .photo.bleed figcaption{padding:0}
   .gal{padding-top:96px}
   .gal-tools .arrows{display:flex}
   .card{flex-basis:min(500px,44%)}
   .dots{display:none}
-  .balance .wrapcols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-  .balance .col+.col{margin-top:0}
+  .tabs,.js .tabs{display:none}
+  .balance .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .js .panel[hidden]{display:block}
+  .js .panel h3{display:block}
+  .js .panel ul{border-top:1px solid var(--ink)}
+  .js .panel.con ul{border-top-color:var(--rule-strong)}
+  .panel+.panel,.js .panel+.panel{margin-top:0}
+  .specs .track{display:grid;grid-template-columns:1fr 1fr;gap:20px;overflow:visible;margin:0;padding:0}
+  .scard{padding:24px 24px 10px}
+  .specs .count{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -164,15 +211,16 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
     <figure class="hero">
       <img src="assets/retrato-b.jpg" alt="Hombre con unas Even G2 de montura redondeada en acabado marrón, con cadena, sobre fondo gris" width="2400" height="1350" fetchpriority="high">
     </figure>
-    <p class="keyline mono"><span>Desde 699 €</span><span>36 g</span><span>Sin cámara ni altavoz</span></p>
+    <p class="keyline">Desde 699 € · Hasta 2 días de autonomía · Graduables</p>
     <p class="hero-cap">Even G2 A en acabado marrón, con la cadena Even G2 Chain. Fotografía: Even Realities.</p>
   </section>
 
   <div class="article">
 
     <section>
-      <h2>Lo que falta</h2>
-      <p class="lede">Las Even G2 no llevan cámara. Tampoco altavoces, ni el piloto luminoso que en otras gafas avisa de que alguien está grabando. Even Realities ha quitado justo las dos piezas que Meta y la mayoría de sus rivales tratan como obligatorias, y en su lugar ha dejado cuatro micrófonos y una pantalla en cada lente.<sup><a href="#r6">6</a></sup> Es la decisión más arriesgada de la categoría, y también la más fácil de entender en cuanto te sientas a una mesa con alguien: nadie te pregunta si le estás grabando.</p>
+      <h2>Arquitectura discreta</h2>
+      <p>Cada lente integra su propia pantalla, y cuatro micrófonos recogen la voz que necesitan el asistente, la traducción y las transcripciones.<sup><a href="#r6">6</a></sup> Es el planteamiento opuesto al de Meta, que construye sus gafas en torno a una cámara y unos altavoces. Even Realities las diseña como un instrumento de lectura: la información aparece delante del ojo y la montura puede parecerse a la de cualquier gafa convencional.</p>
+      <p>Las G2 se emparejan con el teléfono por Bluetooth LE 5.4 y se gestionan desde la aplicación de Even Realities, donde también se guardan los resúmenes de las conversaciones transcritas.<sup><a href="#r1">1</a></sup></p>
     </section>
 
     <section>
@@ -183,20 +231,64 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
         <img src="assets/varilla-p.jpg" alt="Perfil de la montura Even G2 con gotas de agua, mostrando la bisagra sin tornillos" width="1600" height="1600" loading="lazy">
         <figcaption>La bisagra no lleva tornillos. La montura tiene certificación IP65 contra polvo y salpicaduras, no para sumergirla.</figcaption>
       </figure>
+    </section>
 
-      <p class="after-photo" style="padding-top:56px">Hay dos formas: la G2 A, redondeada, y la G2 B, rectangular, en cuatro acabados. Puestas, parecen gafas de una óptica cara de barrio. Esa era la intención.</p>
+    <section>
+      <h2>Dos formas, cuatro acabados</h2>
+      <p>La G2 A es una montura crown panto, con lentes suavemente redondeadas y una línea superior definida. La G2 B es rectangular, de líneas limpias y esquinas ligeramente redondeadas. El calibre es de 48 mm con 23 de puente en la A, y de 50 con 20 en la B. Ambas se ofrecen en los mismos cuatro acabados: Grey 1, Brown 1, Brown 2 y Green 1.<sup><a href="#r1">1</a></sup></p>
+
+      <div class="vars" id="vars">
+        <figure class="vrow">
+          <p class="lab mono"><b>G2 A</b><span>Crown panto</span></p>
+          <img id="img-a" src="assets/var/a-grey-1.webp" alt="Even G2 A en acabado Grey 1" width="1000" height="330" loading="lazy">
+        </figure>
+        <figure class="vrow">
+          <p class="lab mono"><b>G2 B</b><span>Rectangular</span></p>
+          <img id="img-b" src="assets/var/b-grey-1.webp" alt="Even G2 B en acabado Grey 1" width="1000" height="330" loading="lazy">
+        </figure>
+        <div class="pick" id="pick" role="radiogroup" aria-label="Acabado">
+          <button type="button" role="radio" aria-checked="true" data-f="grey-1" data-n="Grey 1"><i class="sw-grey"></i>Grey 1</button>
+          <button type="button" role="radio" aria-checked="false" data-f="brown-1" data-n="Brown 1"><i class="sw-brown1"></i>Brown 1</button>
+          <button type="button" role="radio" aria-checked="false" data-f="brown-2" data-n="Brown 2"><i class="sw-brown2"></i>Brown 2</button>
+          <button type="button" role="radio" aria-checked="false" data-f="green-1" data-n="Green 1"><i class="sw-green"></i>Green 1</button>
+        </div>
+        <p class="vnote">Acabados oficiales de Even Realities. Brown 2, de aspecto carey, es el más reciente. Imágenes de la marca.</p>
+      </div>
     </section>
 
     <section>
       <h2>Texto verde a dos metros</h2>
-      <p>Cada lente lleva una guía de onda iluminada por un microLED verde: 640 por 350 píxeles, 60 Hz y hasta 1.200 nits, con un campo de visión de 27,5 grados. Según la marca, el texto aparece a unos dos metros, así que el ojo no tiene que enfocar de cerca. La pantalla se enciende al levantar un poco la cabeza y desde fuera no se ve nada. Un sensor ajusta el brillo a la luz ambiente, y las lentes dejan pasar el 98 % de la luz.<sup><a href="#r1">1</a></sup></p>
+      <p>Cada lente lleva una guía de onda iluminada por un microLED verde: 640 por 350 píxeles, 60 Hz y hasta 1.200 nits, con un campo de visión de 27,5 grados. Según la marca, el texto aparece a unos dos metros, así que el ojo no tiene que enfocar de cerca. La pantalla se enciende al levantar un poco la cabeza y, desde fuera, solo se percibe un destello verde en determinados ángulos.<sup><a href="#r8">8</a></sup> Un sensor ajusta el brillo a la luz ambiente, y las lentes dejan pasar el 98 % de la luz.<sup><a href="#r1">1</a></sup></p>
 
-      <figure class="photo">
-        <img src="assets/pantalla.jpg" alt="Render oficial de la interfaz verde de las Even G2 junto al anillo R1" width="2400" height="1350" loading="lazy">
-        <figcaption>Render de la marca. En la realidad el texto es verde, monocromo y sin fondo, y solo lo ve quien las lleva.</figcaption>
+      <figure class="photo bleed">
+        <video controls playsinline preload="metadata" poster="assets/media/pantalla-verde.jpg" width="1280" height="854" aria-label="Vídeo de Even Realities con la interfaz verde de las G2 tal como la ve quien las lleva: lista de notas de preparación y texto de Conversate sobre una mesa de reunión">
+          <source src="assets/media/pantalla-verde.mp4" type="video/mp4">
+          Tu navegador no reproduce este vídeo. Está disponible en <a href="assets/media/pantalla-verde.mp4">assets/media/pantalla-verde.mp4</a>.
+        </video>
+        <figcaption>Vista del usuario: notas de preparación y texto de Conversate sobre una sala de reuniones, en el vídeo oficial de Even Realities. Es material de la marca, no una grabación de ANTES.</figcaption>
       </figure>
 
-      <p style="padding-top:56px">Sirve para lo que cabe en unas líneas de texto: notificaciones, flechas de navegación, un teleprompter que avanza con tu voz, traducción en 35 idiomas y Conversate, que transcribe una reunión y resume lo dicho. Bajo un cielo despejado la imagen casi desaparece. The Shortcut lo comprobó paseando por Nueva York, y Wareable lo repite con fondos cargados.<sup><a href="#r4">4</a></sup></p>
+      <p class="after">Sirve para lo que cabe en unas líneas de texto: notificaciones, flechas de navegación, un teleprompter que avanza con la voz, traducción en 35 idiomas y Conversate, que transcribe una reunión y resume lo dicho. Bajo un cielo despejado la imagen casi desaparece. The Shortcut lo comprobó paseando por Nueva York, y Wareable lo repite con fondos cargados.<sup><a href="#r4">4</a></sup></p>
+
+      <a class="vlink" href="https://www.youtube.com/watch?v=G3CC2qaGfTA" target="_blank" rel="noopener">
+        <span class="mono">Vídeo · YouTube · 13 min</span>
+        <strong>La pantalla a través de la lente</strong>
+        <span class="vd">Primeras impresiones de Informal Tech con imágenes grabadas a través de la lente. Even Realities patrocinó el vídeo y cedió las gafas; el autor declara control editorial total.</span>
+        <span class="go">Ver en YouTube →</span>
+      </a>
+    </section>
+
+    <section>
+      <h2>Límites en la práctica</h2>
+      <p>El control es el punto débil. Las superficies táctiles están en los terminales, detrás de la oreja, donde no se ve lo que se toca. Android Police cuenta que a menudo confunden un deslizamiento con un toque,<sup><a href="#r2">2</a></sup> y la revista alemana connect las describe como torpes.<sup><a href="#r6">6</a></sup> La alternativa de Even es el anillo R1, un aro con superficie táctil que se maneja con el pulgar. Se vende aparte por 269 € —199 € si se compra con las gafas, en la promoción que termina el 26 de diciembre— y, según Trusted Reviews, su batería se agotaba antes que la de las gafas.<sup><a href="#r3">3</a></sup></p>
+      <p>Toda la respuesta del asistente Even AI llega por escrito. Leer un texto largo mientras se atiende a otra persona exige más atención que escucharlo, y Android Police encontró que los subtítulos de Conversate le sacaban de la conversación que debían ayudar a seguir.</p>
+    </section>
+
+    <section>
+      <h2>Autonomía, graduación y encaje</h2>
+      <p>La batería cumple. Even promete hasta dos días y el estuche guarda siete cargas completas. Trusted Reviews terminaba jornadas de 14 horas con entre el 50 y el 60 % de carga.<sup><a href="#r3">3</a></sup></p>
+      <p>Las G2 tienen sentido para quien ya lleva gafas graduadas y pasa el día entre reuniones, presentaciones y viajes. Admiten lentes monofocales de −12 a +12 desde 169 € más, lo que deja el conjunto en 868 € con índice 1,60 y sin derecho de devolución. Las progresivas solo se hacen en ópticas asociadas, como La Gafería, en Madrid, o Dr. FOCUS, en Barcelona.<sup><a href="#r7">7</a></sup> Las plaquetas son ajustables, y Android Police pesó su unidad en 44 gramos, ocho más que la cifra oficial.<sup><a href="#r2">2</a></sup></p>
+      <p>Quien quiera grabar vídeo o escuchar música debe buscar otra alternativa. Son unas gafas que puedes llevar sin dar explicaciones.</p>
     </section>
 
   </div>
@@ -216,12 +308,12 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
       <figure class="card">
         <div class="ph"><img src="assets/frontal-p.jpg" alt="Even G2 A en gris, vista frontal" width="1800" height="1800" loading="lazy"></div>
         <h3>Frontal</h3>
-        <p>G2 A en gris. Los dos terminales asoman por detrás como las únicas pistas de que hay electrónica.</p>
+        <p>G2 A en gris, de frente. Los dos terminales de las varillas asoman por detrás de la lente: es donde van la batería y los circuitos.</p>
       </figure>
       <figure class="card">
         <div class="ph"><img src="assets/terminales-p.jpg" alt="Terminales de las varillas de las Even G2 con sus superficies táctiles" width="1136" height="1136" loading="lazy"></div>
-        <h3>Los terminales</h3>
-        <p>Guardan la batería de 192 mAh y llevan las superficies táctiles detrás de la oreja.</p>
+        <h3>Terminales táctiles</h3>
+        <p>Extremo de las varillas, detrás de la oreja. Alojan la batería de 192 mAh y las superficies táctiles con las que se controlan las gafas.</p>
       </figure>
       <figure class="card">
         <div class="ph"><img src="assets/estuche-p.jpg" alt="Even G2 dentro de su estuche de carga abierto" width="1800" height="1800" loading="lazy"></div>
@@ -230,31 +322,23 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
       </figure>
       <figure class="card">
         <div class="ph"><img src="assets/anillo.jpg" alt="Mano con el anillo Even R1 en el dedo índice" width="2000" height="1519" loading="lazy"></div>
-        <h3>Anillo R1</h3>
-        <p>Cerámica de zirconia y acero. Se vende aparte y lleva el control al pulgar.</p>
+        <h3>Anillo Even R1</h3>
+        <p>El mando opcional de las gafas: un aro de cerámica de zirconia y acero con superficie táctil para el pulgar. Se vende aparte.</p>
       </figure>
     </div>
     <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
   </section>
 
-  <div class="article">
-
-    <section>
-      <h2>Dónde fallan</h2>
-      <p>El control es el punto débil. Las superficies táctiles están en esos terminales, detrás de la oreja, donde no ves lo que tocas. Android Police cuenta que a menudo confunden un deslizamiento con un toque,<sup><a href="#r2">2</a></sup> y la revista alemana connect las describe como torpes.<sup><a href="#r6">6</a></sup> La solución de Even es el anillo R1, que se vende aparte por 269 € —199 € con las gafas, en la promoción que acaba el 26 de diciembre—, y Trusted Reviews vio que su batería se agotaba antes que la de las gafas.<sup><a href="#r3">3</a></sup></p>
-      <p>Al no tener altavoz, el asistente Even AI responde por escrito. Leer una respuesta larga mientras hablas con otra persona exige más atención que escucharla, y Android Police encontró que los subtítulos de Conversate le sacaban de la conversación que pretendían ayudar a seguir.</p>
-    </section>
-
-    <section>
-      <h2>Para quién son</h2>
-      <p>La batería sí cumple. Even promete dos días y el estuche guarda siete cargas completas. Trusted Reviews terminaba jornadas de 14 horas con entre el 50 y el 60 % de carga.<sup><a href="#r3">3</a></sup></p>
-      <p>Las G2 tienen sentido para quien ya lleva gafas graduadas y pasa el día entre reuniones, presentaciones y viajes. Admiten lentes monofocales de −12 a +12 desde 169 € más, lo que deja el conjunto en 868 € con índice 1,60 y sin derecho de devolución. Las progresivas solo se hacen en ópticas asociadas como La Gafería, en Madrid, o Dr. FOCUS, en Barcelona.<sup><a href="#r7">7</a></sup> Quien quiera grabar vídeo o escuchar música debe buscar otras. Son unas gafas que puedes llevar a una cena sin dar explicaciones, y en esta categoría eso todavía es raro.</p>
-    </section>
+  <div class="wide">
 
     <section class="balance" aria-labelledby="bal-h">
       <h2 id="bal-h">Balance</h2>
-      <div class="wrapcols">
-        <div class="col pro">
+      <div class="tabs" role="tablist" aria-label="Balance de las Even G2">
+        <button type="button" role="tab" id="tab-pro" aria-controls="pan-pro" aria-selected="true">A favor</button>
+        <button type="button" role="tab" id="tab-con" aria-controls="pan-con" aria-selected="false" tabindex="-1">En contra</button>
+      </div>
+      <div class="cols">
+        <div class="panel pro" id="pan-pro" role="tabpanel" aria-labelledby="tab-pro">
           <h3>A favor</h3>
           <ul>
             <li>36 gramos y graduación de −12 a +12, con lentes de tres índices.</li>
@@ -262,7 +346,7 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
             <li>Dos días de batería y un estuche con siete cargas.</li>
           </ul>
         </div>
-        <div class="col con">
+        <div class="panel con" id="pan-con" role="tabpanel" aria-labelledby="tab-con">
           <h3>En contra</h3>
           <ul>
             <li>El control táctil tras la oreja es impreciso, y el anillo que lo arregla cuesta 269 € más.</li>
@@ -273,81 +357,84 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
       </div>
     </section>
 
+  </div>
+
+  <div class="wide">
     <section class="specs" aria-labelledby="specs-h">
-      <h2 id="specs-h">Ficha técnica</h2>
+      <div class="gal-head specs-head">
+        <h2 id="specs-h">Ficha técnica</h2>
+        <span class="mono count" aria-live="polite"><span id="spec-now">1</span> / 4</span>
+      </div>
       <p class="intro">Datos de Even Realities salvo indicación. Precios de evenrealities.com/es-ES a 10 de diciembre de 2026.</p>
 
-      <div class="group">
-        <h4>Montura</h4>
-        <dl>
-          <div class="r"><dt>Peso</dt><dd>36 g<small>Sin graduar. Android Police pesó 44 g</small></dd></div>
-          <div class="r"><dt>Materiales</dt><dd>Magnesio · titanio</dd></div>
-          <div class="r"><dt>Bisagra</dt><dd>Sin tornillos</dd></div>
-          <div class="r"><dt>Formas</dt><dd>G2 A · G2 B</dd></div>
-          <div class="r"><dt>Calibre G2 A</dt><dd>48 □ 23 mm<small>Calibre y puente. Plaquetas ajustables</small></dd></div>
-          <div class="r"><dt>Resistencia</dt><dd>IP65</dd></div>
-          <div class="r"><dt>Cámaras · altavoces · micrófonos</dt><dd>0 · 0 · 4</dd></div>
-        </dl>
+      <div class="track" id="specs-track" tabindex="0" role="group" aria-label="Ficha técnica en cuatro bloques, desliza para ver más">
+        <section class="scard" aria-labelledby="s1">
+          <h3 id="s1">Óptica y pantalla</h3>
+          <dl>
+            <div class="r"><dt>Tecnología</dt><dd>MicroLED · guía de onda</dd></div>
+            <div class="r"><dt>Visión</dt><dd>Binocular · verde</dd></div>
+            <div class="r"><dt>Resolución</dt><dd>640 × 350</dd></div>
+            <div class="r"><dt>Brillo</dt><dd>1.200 nits</dd></div>
+            <div class="r"><dt>Campo de visión</dt><dd>27,5°</dd></div>
+            <div class="r"><dt>Refresco</dt><dd>60 Hz</dd></div>
+            <div class="r"><dt>Luz que pasa por la lente</dt><dd>98 %</dd></div>
+          </dl>
+        </section>
+        <section class="scard" aria-labelledby="s2">
+          <h3 id="s2">Montura y ergonomía</h3>
+          <dl>
+            <div class="r"><dt>Peso</dt><dd>36 g<small>Sin graduar. Android Police pesó 44 g</small></dd></div>
+            <div class="r"><dt>Materiales</dt><dd>Magnesio · titanio</dd></div>
+            <div class="r"><dt>Bisagra</dt><dd>Sin tornillos</dd></div>
+            <div class="r"><dt>Formas</dt><dd>G2 A · G2 B</dd></div>
+            <div class="r"><dt>Calibre y puente</dt><dd>A 48 □ 23 mm<small>B 50 □ 20 mm</small></dd></div>
+            <div class="r"><dt>Plaquetas</dt><dd>Ajustables</dd></div>
+            <div class="r"><dt>Resistencia</dt><dd>IP65</dd></div>
+            <div class="r"><dt>Micrófonos</dt><dd>4</dd></div>
+          </dl>
+        </section>
+        <section class="scard" aria-labelledby="s3">
+          <h3 id="s3">Batería y control</h3>
+          <dl>
+            <div class="r"><dt>Batería</dt><dd>192 mAh<small>Dato de Android Police</small></dd></div>
+            <div class="r"><dt>Autonomía</dt><dd>Hasta 2 días</dd></div>
+            <div class="r"><dt>Estuche</dt><dd>2.000 mAh · 7 cargas</dd></div>
+            <div class="r"><dt>Carga completa</dt><dd>1 – 1,5 h</dd></div>
+            <div class="r"><dt>Conexión</dt><dd>Bluetooth LE 5.4</dd></div>
+            <div class="r"><dt>Control</dt><dd>Táctil en las varillas<small>O con el anillo R1</small></dd></div>
+          </dl>
+        </section>
+        <section class="scard" aria-labelledby="s4">
+          <h3 id="s4">Precios y graduación</h3>
+          <dl>
+            <div class="r"><dt>Even G2, sin graduar</dt><dd>699 €</dd></div>
+            <div class="r"><dt>Lente 1,60</dt><dd>+ 169 €<small>Desde 868 € en total. Sin devolución</small></dd></div>
+            <div class="r"><dt>Lente 1,67 · 1,74</dt><dd>+ 249 · + 359 €<small>Suplemento. Precios de Dr. FOCUS</small></dd></div>
+            <div class="r"><dt>Progresivas</dt><dd>La Gafería · Dr. FOCUS<small>Madrid · Barcelona</small></dd></div>
+            <div class="r"><dt>Anillo R1</dt><dd>269 €<small>199 € con las gafas hasta el 26 de diciembre</small></dd></div>
+            <div class="r"><dt>Clip solar</dt><dd>149 €</dd></div>
+            <div class="r"><dt>Garantía en la UE</dt><dd>2 años</dd></div>
+          </dl>
+        </section>
       </div>
-
-      <div class="group">
-        <h4>Pantalla</h4>
-        <dl>
-          <div class="r"><dt>Tecnología</dt><dd>MicroLED · guía de onda</dd></div>
-          <div class="r"><dt>Visión</dt><dd>Binocular · verde</dd></div>
-          <div class="r"><dt>Resolución</dt><dd>640 × 350</dd></div>
-          <div class="r"><dt>Brillo</dt><dd>1.200 nits</dd></div>
-          <div class="r"><dt>Campo de visión</dt><dd>27,5°</dd></div>
-          <div class="r"><dt>Refresco</dt><dd>60 Hz</dd></div>
-          <div class="r"><dt>Luz que dejan pasar las lentes</dt><dd>98 %</dd></div>
-        </dl>
-      </div>
-
-      <div class="group">
-        <h4>Energía y conexión</h4>
-        <dl>
-          <div class="r"><dt>Batería</dt><dd>192 mAh<small>Dato de Android Police</small></dd></div>
-          <div class="r"><dt>Autonomía</dt><dd>Hasta 2 días</dd></div>
-          <div class="r"><dt>Estuche</dt><dd>2.000 mAh · 7 cargas</dd></div>
-          <div class="r"><dt>Carga completa</dt><dd>1 – 1,5 h</dd></div>
-          <div class="r"><dt>Conexión</dt><dd>Bluetooth LE 5.4</dd></div>
-        </dl>
-      </div>
-
-      <div class="group">
-        <h4>Precio en España</h4>
-        <dl>
-          <div class="r"><dt>Even G2, sin graduar</dt><dd>699 €</dd></div>
-          <div class="r"><dt>Monofocal 1,60</dt><dd>+ 169 €<small>Desde 868 € en total. Sin devolución</small></dd></div>
-          <div class="r"><dt>Monofocal 1,67 · 1,74</dt><dd>+ 249 € · + 359 €<small>Precios de Dr. FOCUS</small></dd></div>
-          <div class="r"><dt>Anillo Even R1</dt><dd>269 €<small>199 € con las gafas hasta el 26 de diciembre</small></dd></div>
-          <div class="r"><dt>Clip solar</dt><dd>149 €</dd></div>
-          <div class="r"><dt>Garantía en la UE</dt><dd>2 años</dd></div>
-        </dl>
-      </div>
-
-      <div class="group">
-        <h4>Ópticas colaboradoras</h4>
-        <dl>
-          <div class="r"><dt>La Gafería</dt><dd>Madrid</dd></div>
-          <div class="r"><dt>Dr. FOCUS</dt><dd>Barcelona</dd></div>
-        </dl>
-      </div>
+      <div class="dots count" id="spec-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </section>
 
-    <details class="method" open>
+    <details class="method">
       <summary class="mono">Método y fuentes</summary>
       <div class="body">
-        <p>ANTES no ha probado estas gafas. Esta pieza se basa en la ficha técnica oficial de Even Realities y en seis análisis publicados entre noviembre de 2025 y diciembre de 2026.</p>
+        <p>ANTES no ha probado estas gafas. Esta pieza se basa en la ficha técnica oficial de Even Realities, en seis análisis publicados entre noviembre de 2025 y diciembre de 2026 y en un vídeo de primeras impresiones.</p>
         <p>Las devoluciones en 14 días solo valen para las unidades sin graduar. Las graduadas se fabrican a medida y únicamente se pueden cancelar en las primeras 24 horas.</p>
+        <p>Las fotografías de las dos formas y los cuatro acabados, y el vídeo de la pantalla, son material oficial de Even Realities.</p>
         <ol class="reflist">
-          <li id="r1"><span class="mono">1</span><span><a href="https://www.evenrealities.com/es-ES/smart-glasses">Even Realities</a>, ficha oficial de Even G2</span></li>
+          <li id="r1"><span class="mono">1</span><span><a href="https://www.evenrealities.com/es-ES/smart-glasses">Even Realities</a>, ficha oficial de Even G2, y páginas de producto de la <a href="https://www.evenrealities.com/es-ES/products/g2-a">G2 A</a> y la <a href="https://www.evenrealities.com/es-ES/products/g2-b">G2 B</a></span></li>
           <li id="r2"><span class="mono">2</span><span><a href="https://www.androidpolice.com/even-realities-even-g2-review/">Android Police</a>, junio de 2026</span></li>
           <li id="r3"><span class="mono">3</span><span><a href="https://www.trustedreviews.com/reviews/even-realities-g2">Trusted Reviews</a>, enero de 2026</span></li>
           <li id="r4"><span class="mono">4</span><span><a href="https://www.theshortcut.com/p/even-realities-g2-review">The Shortcut</a>, julio de 2026, y <a href="https://www.wareable.com/wearable-tech/even-realities-g2-r1-review">Wareable</a>, agosto de 2026</span></li>
           <li id="r5"><span class="mono">5</span><span><a href="https://9to5mac.com/2025/11/12/hands-on-smart-glasses-that-finally-look-feel-normal-even-realities-g2/">9to5Mac</a>, noviembre de 2025</span></li>
           <li id="r6"><span class="mono">6</span><span><a href="https://www.connect.de/testbericht/even-realities-g2-test-r1-ring-review-3214648.html">connect</a>, diciembre de 2026</span></li>
           <li id="r7"><span class="mono">7</span><span><a href="https://lagaferia.com/even-realities/">La Gafería</a> y <a href="https://drfocus.eu/tienda/gafas-inteligentes/even-g2-a-grey-1/">Dr. FOCUS</a></span></li>
+          <li id="r8"><span class="mono">8</span><span><a href="https://www.youtube.com/watch?v=G3CC2qaGfTA">Informal Tech</a>, primeras impresiones de las Even G2 (vídeo patrocinado por Even Realities)</span></li>
         </ol>
       </div>
     </details>
@@ -362,37 +449,87 @@ footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(-
 
 <script>
 (function () {
-  var track = document.getElementById('track');
-  var cards = track.querySelectorAll('.card');
-  var dots = document.querySelectorAll('#dots i');
-  var now = document.getElementById('gal-now');
-  var idx = 0;
-  function current() {
-    var best = 0, d = Infinity, left = track.scrollLeft;
-    for (var k = 0; k < cards.length; k++) {
-      var diff = Math.abs(cards[k].offsetLeft - cards[0].offsetLeft - left);
-      if (diff < d) { d = diff; best = k; }
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  function carousel(track, cardSel, nowEl, dotsEl, prevBtn, nextBtn) {
+    var cards = track.querySelectorAll(cardSel);
+    var dots = dotsEl ? dotsEl.querySelectorAll('i') : [];
+    var idx = 0;
+    function current() {
+      var best = 0, d = Infinity, left = track.scrollLeft;
+      for (var k = 0; k < cards.length; k++) {
+        var diff = Math.abs(cards[k].offsetLeft - cards[0].offsetLeft - left);
+        if (diff < d) { d = diff; best = k; }
+      }
+      if (left + track.clientWidth >= track.scrollWidth - 2) best = cards.length - 1;
+      return best;
     }
-    if (left + track.clientWidth >= track.scrollWidth - 2) best = cards.length - 1;
-    return best;
+    function paint() {
+      idx = current();
+      nowEl.textContent = idx + 1;
+      for (var k = 0; k < dots.length; k++) dots[k].className = k === idx ? 'on' : '';
+    }
+    function go(n) {
+      n = Math.max(0, Math.min(cards.length - 1, n));
+      track.scrollTo({ left: cards[n].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+    }
+    track.addEventListener('scroll', paint, { passive: true });
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(idx + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
+    paint();
   }
-  function paint() {
-    idx = current();
-    now.textContent = idx + 1;
-    for (var k = 0; k < dots.length; k++) dots[k].className = k === idx ? 'on' : '';
+
+  carousel(document.getElementById('track'), '.card', document.getElementById('gal-now'),
+    document.getElementById('dots'), document.getElementById('gal-prev'), document.getElementById('gal-next'));
+  carousel(document.getElementById('specs-track'), '.scard', document.getElementById('spec-now'),
+    document.getElementById('spec-dots'), null, null);
+
+  // Acabados: cambian a la vez la G2 A y la G2 B
+  var pick = document.getElementById('pick');
+  var btns = pick.querySelectorAll('button');
+  var imgA = document.getElementById('img-a');
+  var imgB = document.getElementById('img-b');
+  function setFinish(b) {
+    for (var k = 0; k < btns.length; k++) btns[k].setAttribute('aria-checked', btns[k] === b ? 'true' : 'false');
+    imgA.src = 'assets/var/a-' + b.getAttribute('data-f') + '.webp';
+    imgB.src = 'assets/var/b-' + b.getAttribute('data-f') + '.webp';
+    imgA.alt = 'Even G2 A en acabado ' + b.getAttribute('data-n');
+    imgB.alt = 'Even G2 B en acabado ' + b.getAttribute('data-n');
   }
-  function go(n) {
-    n = Math.max(0, Math.min(cards.length - 1, n));
-    track.scrollTo({ left: cards[n].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
-  }
-  track.addEventListener('scroll', paint, { passive: true });
-  document.getElementById('gal-prev').addEventListener('click', function () { go(idx - 1); });
-  document.getElementById('gal-next').addEventListener('click', function () { go(idx + 1); });
-  track.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () { setFinish(this); });
+  window.addEventListener('load', function () {
+    for (var k = 0; k < btns.length; k++) {
+      new Image().src = 'assets/var/a-' + btns[k].getAttribute('data-f') + '.webp';
+      new Image().src = 'assets/var/b-' + btns[k].getAttribute('data-f') + '.webp';
+    }
   });
-  paint();
+
+  // Balance: pestañas en móvil, dos columnas en escritorio
+  var tabs = document.querySelectorAll('.tabs [role=tab]');
+  var panels = { 'tab-pro': document.getElementById('pan-pro'), 'tab-con': document.getElementById('pan-con') };
+  function showTab(t) {
+    for (var k = 0; k < tabs.length; k++) {
+      var on = tabs[k] === t;
+      tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[k].tabIndex = on ? 0 : -1;
+      panels[tabs[k].id].hidden = !on;
+    }
+  }
+  for (var j = 0; j < tabs.length; j++) {
+    tabs[j].addEventListener('click', function () { showTab(this); });
+    tabs[j].addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var other = tabs[0] === this ? tabs[1] : tabs[0];
+        showTab(other); other.focus();
+      }
+    });
+  }
+  showTab(tabs[0]);
 })();
 </script>
 </body>
