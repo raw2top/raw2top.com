@@ -3,118 +3,208 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANTES · Robótica de vanguardia y hardware exclusivo</title>
-<meta name="description" content="Robótica de vanguardia y hardware exclusivo. Cinco piezas elegidas a mano. Número 00, diciembre de 2026.">
-<meta name="theme-color" content="#F7F7F5">
-<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_ES">
-<meta property="og:site_name" content="ANTES">
-<meta property="og:title" content="ANTES · Robótica de vanguardia y hardware exclusivo">
-<meta property="og:description" content="Robótica de vanguardia y hardware exclusivo. Cinco piezas elegidas a mano. Número 00, diciembre de 2026.">
-<meta property="og:image" content="./assets/neo.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./assets/styles.css">
+<title>ANTES · Archivo de robótica y hardware singular</title>
+<meta name="description" content="Fichas fechadas sobre robótica y hardware singular, publicadas solo cuando una pieza lo merece. Última: Even G2, unas gafas que no te miran.">
+<meta name="theme-color" content="#F5F4F0">
+<link rel="canonical" href="https://raw2top.com/antes/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/InstrumentSerif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/InterTight.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/InterTight.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("assets/fonts/InstrumentSerif.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+
+:root{
+  --paper:#F5F4F0; --ink:#111110; --stone:#6E6D68; --rule:#E2E0D8; --rule-strong:#CFCCC2; --plate:#ECEBE6;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Plex Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--ink);color:var(--paper)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- cabecera mínima ---------- */
+.top{height:54px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.top a{padding:14px 0;transition:opacity .2s}
+.top a:hover{opacity:.6}
+.mark{font-weight:600;letter-spacing:.18em;font-size:13px}
+.top .note{display:none;color:var(--stone)}
+.top .sub{padding:0;border-bottom:1px solid var(--ink);line-height:1.3}
+.top .sub:focus-visible,.mark:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* ---------- apertura (portada) ---------- */
+.lead{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy";padding-top:0}
+.lead-photo{display:block;grid-area:photo;margin:0 calc(var(--pad) * -1);overflow:hidden;background:var(--plate)}
+.lead-photo img{aspect-ratio:1/1;object-fit:cover;object-position:47% 30%}
+.lead-copy{grid-area:copy;padding-top:26px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,16.5vw,136px);line-height:.92;letter-spacing:-.02em;text-wrap:balance}
+.deck{font-size:19px;line-height:1.55;max-width:44ch;margin-top:20px}
+.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:22px;color:var(--stone)}
+.byline .sep{color:var(--rule-strong)}
+.more{display:inline-block;color:var(--ink);border-bottom:1px solid var(--ink);line-height:1.4;transition:opacity .2s}
+.more:hover,.more:focus-visible{opacity:.6}
+h1{text-wrap:pretty}
+.bk-d{display:none}
+@media (min-width:600px) and (max-width:899px){
+  .lead-photo img{aspect-ratio:3/2;object-position:50% 26%}
+  h1{font-size:clamp(64px,10.5vw,96px)}
+}
+.lead a:focus-visible,.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* ---------- archivo ---------- */
+.archive{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule-strong)}
+.arc-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.arc-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,8vw,44px);line-height:1.08;letter-spacing:-.01em}
+.arc-head .mono{color:var(--stone)}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:28px 0 32px;border-bottom:1px solid var(--rule)}
+.row .ph{grid-area:ph;aspect-ratio:3/2;overflow:hidden;background:var(--plate)}
+.row .ph img{height:100%;object-fit:cover}
+.row .meta{grid-area:meta;margin-top:16px;color:var(--stone);display:flex;flex-wrap:wrap;gap:0 14px}
+.row .meta time{color:var(--ink)}
+.row .txt{grid-area:txt}
+.row h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,7.2vw,36px);line-height:1.1;letter-spacing:-.005em;margin-top:8px;text-wrap:balance}
+.row .txt p{font-size:16.5px;line-height:1.55;color:#3d3c39;margin-top:10px;max-width:50ch}
+.row{grid-template-areas:"ph" "meta" "txt"}
+.row:last-child{border-bottom:0}
+.row:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* ---------- newsletter ---------- */
+.news-wrap{margin-top:88px;scroll-margin-top:24px}
+.news{border-top:1px solid var(--ink);padding:36px 0 72px}
+.news .mono{color:var(--stone)}
+.news .say{font-family:var(--serif);font-weight:400;font-size:clamp(30px,8vw,46px);line-height:1.1;letter-spacing:-.01em;margin-top:14px;max-width:20ch;text-wrap:balance}
+#newsletter-form{display:flex;flex-direction:column;gap:10px;margin-top:28px;max-width:520px}
+#newsletter-form input{width:100%;height:52px;padding:0 16px;border:1px solid var(--rule-strong);border-radius:2px;background:transparent;font-size:16px}
+#newsletter-form input::placeholder{color:var(--stone)}
+#newsletter-form input:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-color:var(--ink)}
+#newsletter-form button{height:52px;padding:0 24px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:600;cursor:pointer;transition:opacity .2s}
+#newsletter-form button:hover{opacity:.82}
+#newsletter-form button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fine{margin-top:14px;font-size:13.5px;line-height:1.5;color:var(--stone);max-width:52ch;min-height:1.5em}
+.fine.is-ok{color:var(--ink)}
+.fine.is-error{color:#8a2a1c}
+
+footer{border-top:1px solid var(--rule);padding:22px var(--pad) 30px;color:var(--stone);text-align:center;font-size:13px;line-height:1.5}
+
+/* ---------- escritorio ---------- */
+@media (min-width:900px){
+  body{font-size:18px}
+  .top{height:56px}
+  .top .note{display:block}
+  .top .left{display:flex;align-items:baseline;gap:28px}
+  .lead{padding-top:48px;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:56px;grid-template-areas:"copy photo";align-items:center}
+  .bk-d{display:block}
+  .bk-m{display:none}
+  h1{font-size:clamp(84px,8.4vw,124px);line-height:.9}
+  .lead-copy{padding-top:0}
+  .lead-photo{margin:0}
+  .lead-photo img{aspect-ratio:1/1;object-position:50% 30%}
+  .deck{font-size:21px;margin-top:28px}
+  .byline{margin-top:28px}
+  .archive{margin-top:104px;padding-top:56px}
+  .row{grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr);grid-template-areas:"meta txt ph";column-gap:40px;padding:40px 0 44px;align-items:start}
+  .row .meta{margin-top:6px;flex-direction:column;gap:2px}
+  .row h3{margin-top:0;font-size:clamp(32px,3.2vw,44px)}
+  .row .txt p{font-size:17px;margin-top:14px}
+  .news-wrap{margin-top:120px}
+  .news{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:72px;align-items:end;padding-bottom:96px}
+  .news .say{max-width:18ch}
+  #newsletter-form{margin-top:0}
+  .news .col-b{align-self:end}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-<header class="bar">
+<header class="top">
   <div class="wrap">
-    <a class="mark" href="./index.html">ANTES</a>
-    <nav class="nav">
-      <a href="./ediciones.html">Ediciones</a>
-      <a href="./manifiesto.html">Manifiesto</a>
-      <a href="./index.html#newsletter">Newsletter</a>
-      <a class="pill" href="./index.html#newsletter">Suscribirse</a>
-    </nav>
+    <div class="left"><a class="mark" href="./" aria-label="ANTES, inicio">ANTES</a><span class="note mono">Robótica y hardware singular</span></div>
+    <a class="sub" href="#newsletter">Suscribirse</a>
   </div>
 </header>
+
 <main>
-<section class="intro wrap">
-  <span class="label">Número 00 · Diciembre 2026</span>
-  <p>Robótica de vanguardia y hardware exclusivo. Cinco piezas elegidas a mano.</p>
-</section>
-
-<section class="hero wrap" id="ediciones">
-  <div class="meta-top">
-    <span class="label">Pieza 01 de 05 · La más fuerte del número</span>
-  </div>
-  <a class="hero-link" href="./piezas/neo.html">
-  <div class="hero-head">
-    <div>
-      <div class="label maker"><span class="cat">Robótica</span><span class="sep">/</span>1X Technologies</div>
-      <h1>NEO</h1>
-    </div>
-    <p class="verdict">El único humanoide doméstico con precio y reserva abierta. <em>Hoy es una reserva y un acceso anticipado: esperaría a ver entregas independientes antes de pagar.</em></p>
-  </div>
-  <div class="hero-img"><img src="./assets/neo.jpg" alt="NEO, el humanoide doméstico de 1X, junto a un hombre mayor"></div>
+<section class="wrap lead" aria-labelledby="lead-title">
+  <a class="lead-photo" href="piezas/even-g2/" tabindex="-1" aria-hidden="true">
+    <img src="assets/g2-retrato.jpg" alt="" width="1800" height="1013" fetchpriority="high">
   </a>
-  <div class="specs">
-    <span class="price">20.000 $ o 499 $/mes</span>
-    <span class="state">Reserva 200 $ · EE. UU. 2026, otros mercados 2027</span>
-    <a href="./piezas/neo.html">Ver ficha</a>
+  <div class="lead-copy">
+    <h1 id="lead-title"><a class="lead-link" href="piezas/even-g2/">Unas gafas<span class="bk bk-d"></span> que<br class="bk bk-m"> no<span class="bk bk-d"></span> te miran</a></h1>
+    <p class="deck">Even Realities ha quitado la cámara y los altavoces de sus G2. Lo que queda pesa 36 gramos, admite graduación y pone texto verde delante de tus ojos sin que nadie lo note.</p>
+    <p class="byline mono"><time datetime="2026-12-10">10 dic 2026</time><span class="sep" aria-hidden="true">·</span><span>Óptica · IA</span><span class="sep" aria-hidden="true">·</span><a class="more" href="piezas/even-g2/">Leer ficha →</a></p>
   </div>
 </section>
 
-<section class="wrap" id="piezas">
-  <div class="section-head">
-    <h2>Cuatro piezas más.</h2>
-    <span class="label">Robótica · Óptica · Audio · Hardware</span>
+<section class="wrap archive" aria-labelledby="arc-title">
+  <div class="arc-head">
+    <h2 id="arc-title">Archivo</h2>
+    <span class="mono">De más reciente a más antigua</span>
   </div>
-  <div class="grid">
-    <a class="piece" href="./piezas/mori.html">
-      <div class="frame"><img src="./assets/mori.jpg" alt="Mori, de OKA, en cuatro colores sobre una repisa" style="object-position:50% 60%"></div>
-      <div class="num"><span class="label"><span class="cat">Robótica</span><span class="sep">/</span>OKA</span><span class="label">02</span></div>
-      <h3>Mori</h3>
-      <p>Un robot de salón que parece una lámpara de diseño. No hace tareas: se compra por el objeto.</p>
-      <div class="foot"><b>599 € · primer acceso UE</b><span>Entrega estimada a finales de 2026 · envío a España sin confirmar</span></div>
-    </a>
-    <a class="piece" href="./piezas/even-g2.html">
-      <div class="frame"><img src="./assets/g2.jpg" alt="Even G2, gafas inteligentes de Even Realities" style="object-position:50% 50%"></div>
-      <div class="num"><span class="label"><span class="cat">Óptica · IA</span><span class="sep">/</span>Even Realities</span><span class="label">03</span></div>
-      <h3>Even G2</h3>
-      <p>Gafas de verdad, con una pantalla que solo ve quien las lleva. Sin cámara y 36 gramos.</p>
-      <div class="foot"><b>699 €</b><span>En stock en España · con o sin graduación</span></div>
-    </a>
-    <a class="piece" href="./piezas/op-xy.html">
-      <div class="frame"><img src="./assets/opxy.jpg" alt="OP-XY, de Teenage Engineering" style="object-position:50% 50%"></div>
-      <div class="num"><span class="label"><span class="cat">Audio · Diseño</span><span class="sep">/</span>Teenage Engineering</span><span class="label">04</span></div>
-      <h3>OP–XY</h3>
-      <p>Un instrumento de bolsillo que se ve como una pieza de museo. Secuenciador, sintetizador y sampler.</p>
-      <div class="foot"><b>2.299 € de lanzamiento</b><span>Desde 1.903 € en tiendas de España · en stock</span></div>
-    </a>
-    <a class="piece" href="./piezas/light-phone-iii.html">
-      <div class="frame"><img src="./assets/lp3.jpg" alt="Light Phone III, de Light" style="object-position:50% 50%"></div>
-      <div class="num"><span class="label"><span class="cat">Hardware</span><span class="sep">/</span>Light</span><span class="label">05</span></div>
-      <h3>Light Phone III</h3>
-      <p>Un teléfono pensado para usarse poco. 5G, cámara y poco más. Caro para lo que hace.</p>
-      <div class="foot"><b>899 $</b><span>Preventa · entrega en febrero de 2027 · sin precio en euros</span></div>
-    </a>
-  </div>
+
+  <a class="row" href="piezas/1x-neo/">
+    <div class="ph"><img src="assets/neo.jpg" alt="NEO, de 1X, junto a un hombre mayor que le rodea el hombro con el brazo" width="945" height="630" loading="lazy"></div>
+    <p class="meta mono"><time datetime="2026-12-07">7 dic 2026</time><span>Robótica</span><span>1X · NEO</span></p>
+    <div class="txt">
+      <h3>Un humanoide hecho para la casa</h3>
+      <p>Mide 1,68 m, pesa 30 kg y viste un traje de punto. Cuesta 20.000 $ o 499 $ al mes; en España, no antes de 2027.</p>
+    </div>
+  </a>
+
+  <a class="row" href="piezas/oka-mori/">
+    <div class="ph"><img src="assets/mori.jpg" alt="Cuatro unidades de Mori, de OKA, en distintos colores sobre una repisa junto a una ventana" width="1116" height="744" loading="lazy"></div>
+    <p class="meta mono"><time datetime="2026-12-04">4 dic 2026</time><span>Objeto · Robótica</span><span>OKA · Mori</span></p>
+    <div class="txt">
+      <h3>Una lámpara que levanta la mirada</h3>
+      <p>Forma de seta, entre 26 y 30 cm y 2,5 kg. No habla y responde con luz, sonido y pequeños movimientos. Desde 599 € en la UE, agotado.</p>
+    </div>
+  </a>
+
+  <a class="row" href="piezas/op-xy/">
+    <div class="ph"><img src="assets/opxy.jpg" alt="OP–XY, de Teenage Engineering, visto desde arriba sobre fondo negro" width="1400" height="933" loading="lazy"></div>
+    <p class="meta mono"><time datetime="2026-12-01">1 dic 2026</time><span>Audio · Síntesis</span><span>Teenage Engineering · OP–XY</span></p>
+    <div class="txt">
+      <h3>Composición en escala de grises</h3>
+      <p>Sintetizador, sampler y secuenciador de 16 pistas en un solo instrumento portátil, con hasta 16 horas de batería. Cuesta 2.299 €; en Thomann España, 1.964 €.</p>
+    </div>
+  </a>
+
+  <a class="row" href="piezas/light-phone-iii/">
+    <div class="ph"><img src="assets/lp3.jpg" alt="Light Phone III, de Light, visto de frente sobre fondo gris claro" width="1400" height="933" loading="lazy"></div>
+    <p class="meta mono"><time datetime="2026-11-27">27 nov 2026</time><span>Telefonía</span><span>Light · Light Phone III</span></p>
+    <div class="txt">
+      <h3>Un teléfono en blanco y negro</h3>
+      <p>Pantalla OLED mate, cámara, 5G y una rueda física; sin navegador, correo ni redes. Cuesta 899 $ sin impuestos; desde España, con IVA y aduana aparte.</p>
+    </div>
+  </a>
 </section>
 
-<section class="news" id="newsletter">
-  <div class="wrap">
-    <div>
-      <div class="label">Newsletter</div>
-      <h2>Antes que<br>el resto.</h2>
-    </div>
-    <div>
-      <p>Cada quince días, cinco piezas que importan. Sin ruido ni enlaces de relleno.</p>
-      <form id="newsletter-form" novalidate>
-        <input type="email" placeholder="Tu correo electrónico" aria-label="Correo electrónico" autocomplete="email" required>
-        <button type="submit">Recibir ANTES</button>
-      </form>
-      <div class="fine" id="newsletter-msg" role="status" aria-live="polite">Gratis. Un número cada dos jueves. Te das de baja cuando quieras.</div>
-    </div>
+<section class="wrap news-wrap" id="newsletter" aria-labelledby="news-title"><div class="news">
+  <div class="col-a">
+    <p class="mono">Suscripción</p>
+    <h2 class="say" id="news-title">Sin calendario fijo. Un correo cuando publiquemos una nueva ficha.</h2>
   </div>
-</section>
-<script src="./assets/newsletter.js"></script>
+  <div class="col-b">
+    <form id="newsletter-form" novalidate>
+      <input type="email" placeholder="Tu correo electrónico" aria-label="Correo electrónico" autocomplete="email" required>
+      <button type="submit">Suscribirme</button>
+    </form>
+    <p class="fine" id="newsletter-msg" role="status" aria-live="polite">Un solo correo por ficha.</p>
+  </div>
+</div></section>
 </main>
-<footer>
-  <div class="wrap">
-    <span><strong>ANTES</strong> Robótica de vanguardia y hardware exclusivo · España · 2026</span>
-    <span>Imágenes: fabricantes</span>
-  </div>
-</footer>
+
+<footer>ANTES · Archivo de robótica y hardware singular</footer>
+<script src="assets/newsletter.js"></script>
 </body>
 </html>

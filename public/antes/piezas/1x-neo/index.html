@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un humanoide hecho para la casa · 1X NEO · ANTES</title>
+<meta name="description" content="1X presenta NEO como el primer humanoide doméstico listo para el consumidor. Mide 1,68 metros, pesa 30 kilos y viste un traje de punto. Lo que todavía no sabe hacer lo guía, a distancia, un empleado de la empresa.">
+<link rel="canonical" href="https://raw2top.com/antes/piezas/1x-neo/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="preload" href="assets/fonts/InstrumentSerif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/InterTight.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/InterTight.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("assets/fonts/InstrumentSerif.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+
+:root{
+  --paper:#F5F4F0; --ink:#111110; --stone:#6E6D68; --rule:#E2E0D8; --rule-strong:#CFCCC2; --plate:#ECEBE6;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Plex Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,5vw,48px);
+  --col:62ch;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ink);color:var(--paper)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+
+/* ---------- cabecera mínima ---------- */
+.top{height:54px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.top .in{max-width:1100px;margin:0 auto;padding:0 var(--pad);height:100%;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.top a{color:var(--ink);padding:14px 0;transition:opacity .2s}
+.top a:hover{opacity:.6}
+.top .back{font-weight:600;letter-spacing:.18em;font-size:13px}
+.top .sub{border-bottom:1px solid var(--ink);padding:0;line-height:1.3}
+
+/* ---------- apertura ---------- */
+.opener{max-width:1100px;margin:0 auto;padding:36px var(--pad) 0}
+.opener .head{max-width:760px}
+.tag{color:var(--stone)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,11.5vw,92px);line-height:1;letter-spacing:-.015em;margin-top:18px;text-wrap:balance}
+.deck{font-size:19px;line-height:1.55;color:var(--ink);margin-top:20px;max-width:46ch}
+.hero{margin:32px calc(var(--pad) * -1) 0}
+.hero img{aspect-ratio:4/3;object-fit:cover;object-position:46% 28%;background:var(--plate)}
+.hero-cap{margin-top:8px;font-size:13px;line-height:1.5;color:var(--stone)}
+.keyline{margin-top:16px;color:var(--ink);font-size:14px;line-height:1.5;font-weight:500}
+
+/* ---------- artículo ---------- */
+.article{max-width:calc(var(--col) + var(--pad) * 2);margin:0 auto;padding:0 var(--pad)}
+.article section{padding-top:64px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,8vw,44px);line-height:1.08;letter-spacing:-.01em;margin-bottom:20px;text-wrap:balance}
+.article p+p{margin-top:1.1em}
+.article p a{border-bottom:1px solid var(--rule-strong)}
+sup{font-size:.65em;line-height:0;vertical-align:super;margin-left:1px}
+sup a{font-family:var(--mono);color:var(--stone);border:0!important;padding:0 2px}
+.wide{max-width:1100px;margin:0 auto;padding:72px var(--pad) 0}
+
+/* fotos con aire */
+.photo{margin:48px 0 0}
+.photo img,.photo video{background:var(--plate)}
+.photo video{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#0c0d0c}
+.photo.sq{max-width:420px;margin-left:auto;margin-right:auto}
+.photo figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--stone);max-width:52ch}
+.photo.bleed{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1)}
+.photo.bleed figcaption{padding:0 var(--pad)}
+.after{margin-top:36px}
+
+/* ---------- formas y acabados ---------- */
+.vars{margin-top:32px}
+.vrow{border-top:1px solid var(--rule)}
+.vrow:last-of-type{border-bottom:1px solid var(--rule)}
+.vrow .lab{display:flex;justify-content:space-between;gap:12px;padding-top:12px;color:var(--stone)}
+.vrow .lab b{font-weight:500;color:var(--ink)}
+.vrow img{aspect-ratio:1000/330;object-fit:contain;padding:6px 4px 10px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.pick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 10px;border:1px solid var(--rule-strong);border-radius:2px;font-size:13px;line-height:1.2;color:var(--stone);transition:border-color .2s,color .2s}
+.pick button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.pick button[aria-checked=true]{border-color:var(--ink);color:var(--ink)}
+.pick button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sw-grey{background:#4a4b4e}.sw-brown1{background:#5e4f48}.sw-brown2{background:linear-gradient(135deg,#8a4a2e,#3a1f17 55%,#7a4129)}.sw-green{background:#3f5042}
+.vnote{margin-top:12px;font-size:13px;line-height:1.5;color:var(--stone)}
+
+/* ---------- enlace a vídeo externo ---------- */
+.vlink{display:block;margin-top:40px;padding:18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.vlink .mono{display:block;color:var(--stone)}
+.vlink strong{display:block;font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.15;margin-top:6px}
+.vlink .vd{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--stone)}
+.vlink .go{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;border-bottom:1px solid var(--ink)}
+
+/* ---------- carruseles (galería y ficha técnica) ---------- */
+.gal{max-width:1100px;margin:0 auto;padding-top:80px}
+.gal-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--pad);margin-bottom:18px}
+.gal-head h2{margin:0}
+.gal-tools{display:flex;align-items:center;gap:14px;color:var(--stone)}
+.gal-tools .arrows{display:none;gap:6px}
+.gal-tools .arrows button{width:34px;height:34px;border:1px solid var(--rule-strong);border-radius:50%;font-size:15px;line-height:1;color:var(--ink);transition:background .2s,color .2s}
+.gal-tools .arrows button:hover{background:var(--ink);color:var(--paper)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:0 var(--pad) 4px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.card{flex:0 0 88%;scroll-snap-align:start;scroll-snap-stop:always}
+.card .ph{aspect-ratio:1/1;overflow:hidden;background:var(--plate)}
+.card .ph img{height:100%;object-fit:cover}
+.card h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;margin-top:14px}
+.card p{font-size:15px;line-height:1.5;color:var(--stone);margin-top:6px}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:16px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--rule-strong);transition:background .2s}
+.dots i.on{background:var(--ink)}
+
+/* ---------- balance ---------- */
+.balance .intro-h{padding:0}
+.tabs{display:none}
+.js .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule-strong);margin-bottom:6px}
+.tabs button{padding:12px 0;font-family:var(--serif);font-size:26px;line-height:1.1;color:var(--stone);border-bottom:2px solid transparent;margin-bottom:-1px;text-align:left;transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:10px}
+.js .panel h3{display:none}
+.panel ul{list-style:none;border-top:1px solid var(--ink)}
+.js .panel ul{border-top:0}
+.panel li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.55}
+.panel.con ul{border-top-color:var(--rule-strong)}
+.panel+.panel{margin-top:34px}
+.js .panel[hidden]{display:none}
+.js .panel+.panel{margin-top:0}
+
+/* ---------- ficha técnica ---------- */
+.specs .intro{font-size:14.5px;line-height:1.5;color:var(--stone);margin-bottom:22px;max-width:62ch}
+.scard{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always;border:1px solid var(--rule-strong);padding:20px 20px 8px;background:var(--paper)}
+.scard h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;margin-bottom:12px}
+.scard dl{border-top:1px solid var(--ink)}
+.scard .r{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4}
+.scard .r:last-child{border-bottom:0}
+.scard dt{color:var(--stone)}
+.scard dd{text-align:right;font-variant-numeric:tabular-nums}
+.scard small{display:block;font-size:12.5px;line-height:1.4;color:var(--stone);margin-top:2px}
+.specs .gal-head{padding:0}
+.specs .track{margin:0 calc(var(--pad) * -1);padding-inline:var(--pad);align-items:stretch}
+
+/* ---------- método y fuentes ---------- */
+.method{margin-top:72px;padding-top:22px;border-top:1px solid var(--rule)}
+.method summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--ink);padding:6px 0}
+.method summary::-webkit-details-marker{display:none}
+.method summary::after{content:"+";font-family:var(--mono);font-size:18px}
+.method[open] summary::after{content:"–"}
+.method summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.method .body{margin-top:16px;font-size:14.5px;line-height:1.6;color:#3d3c39}
+.method .body p+p{margin-top:.8em}
+.reflist{list-style:none;margin-top:18px;border-top:1px solid var(--rule)}
+.reflist li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.45}
+.reflist li>span:first-child{color:var(--stone);min-width:1em}
+.reflist a,.method .body p a{border-bottom:1px solid var(--rule-strong)}
+:target{scroll-margin-top:24px}
+.end{margin-top:56px;padding-bottom:64px}
+.end a{font-weight:600;letter-spacing:.18em;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:3px}
+footer{border-top:1px solid var(--rule);padding:20px var(--pad) 28px;color:var(--stone);text-align:center}
+
+/* ---------- escritorio ---------- */
+@media (min-width:900px){
+  body{font-size:18px}
+  .top{height:56px}
+  .opener{padding-top:64px}
+  .deck{font-size:22px}
+  .hero{margin:48px 0 0}
+  .hero img{aspect-ratio:16/9;object-position:50% 30%}
+  .article section{padding-top:80px}
+  .wide{padding-top:96px}
+  .photo{margin-top:56px}
+  .photo.bleed{margin-left:0;margin-right:0}
+  .photo.bleed figcaption{padding:0}
+  .gal{padding-top:96px}
+  .gal-tools .arrows{display:flex}
+  .card{flex-basis:min(500px,44%)}
+  .dots{display:none}
+  .tabs,.js .tabs{display:none}
+  .balance .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .js .panel[hidden]{display:block}
+  .js .panel h3{display:block}
+  .js .panel ul{border-top:1px solid var(--ink)}
+  .js .panel.con ul{border-top-color:var(--rule-strong)}
+  .panel+.panel,.js .panel+.panel{margin-top:0}
+  .specs .track{display:grid;grid-template-columns:1fr 1fr;gap:20px;overflow:visible;margin:0;padding:0}
+  .scard{padding:24px 24px 10px}
+  .specs .count{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- acabados en dos vistas (fichas v3) ---------- */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0 6px}
+.vgrid .lab{display:flex;flex-direction:column;gap:0;color:var(--stone)}
+.vgrid .lab b{font-weight:500;color:var(--ink)}
+.vgrid img{aspect-ratio:4/5;object-fit:contain;margin-top:6px;background:var(--paper)}
+.pick.three{grid-template-columns:repeat(3,1fr)}
+.photo video.v169{aspect-ratio:16/9}
+@media (min-width:900px){.vgrid .lab{flex-direction:row;justify-content:space-between;gap:8px}}
+.sw-tan{background:#d8d1c4}.sw-gray{background:#a7aaad}.sw-brown{background:#3a312c}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="back" href="../../">← ANTES</a>
+    <a class="sub" href="../../#newsletter">Suscribirse</a>
+  </div>
+</header>
+
+<main>
+<article>
+<section class="opener">
+    <div class="head">
+      <p class="tag mono">Robótica · 7 dic 2026</p>
+      <h1>Un humanoide hecho para la casa</h1>
+      <p class="deck">1X presenta NEO como el primer humanoide doméstico listo para el consumidor. Mide 1,68 metros, pesa 30 kilos y viste un traje de punto. Lo que todavía no sabe hacer lo guía, a distancia, un empleado de la empresa.</p>
+    </div>
+    <figure class="hero">
+      <img src="assets/hero.jpg" alt="Hombre mayor con jersey de punto que rodea con el brazo los hombros de un NEO de color crudo, sobre fondo azul grisáceo" width="2400" height="1600" fetchpriority="high">
+    </figure>
+    <p class="keyline">20.000 $ en propiedad · 499 $ al mes · Reserva de 200 $</p>
+    <p class="hero-cap">NEO en acabado Tan. Fotografía: 1X.</p>
+  </section>
+
+  <div class="article">
+
+    <section>
+      <h2>Arquitectura blanda</h2>
+      <p>NEO sucede a los prototipos NEO Beta y NEO Gamma.<sup><a href="#r1">1</a></sup> En lugar de reductoras, sus articulaciones tiran de tendones movidos por motores de alta densidad de par, un sistema que 1X ha patentado con el nombre de Tendon Drive. El movimiento resultante es suave, se puede revertir con la mano y, según la marca, no supera los 22 decibelios: menos que un frigorífico moderno.</p>
+      <p>Bajo el traje, una celosía de polímero impresa en 3D envuelve toda la estructura y amortigua los golpes. Las articulaciones quedan cubiertas, de modo que no hay huecos donde atrapar un dedo. El traje y las zapatillas son de nailon y se lavan a máquina.<sup><a href="#r2">2</a></sup></p>
+
+      <figure class="photo bleed">
+        <img src="assets/reticula.jpg" alt="Primer plano de la celosía hexagonal de polímero que recubre el interior de NEO" width="1600" height="900" loading="lazy">
+        <figcaption>La celosía de polímero que recubre los componentes internos. 1X la describe como deformable: cede al contacto y reparte la presión. Imagen: 1X.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Fuerza a escala humana</h2>
+      <p>La ligereza es una decisión de seguridad. NEO levanta 70 kilos y transporta 25, pero la fuerza de sus dedos es, según Bernt Børnich, consejero delegado de 1X, parecida a la de una persona.<sup><a href="#r3">3</a></sup> Camina a 1,4 metros por segundo, suma 75 grados de libertad —22 en cada mano— y, cuando necesita batería, se conecta solo a su cargador de pared.<sup><a href="#r2">2</a></sup> En julio, la empresa mostró unas manos nuevas con 25 grados de libertad que la ficha de pedido todavía no recoge.<sup><a href="#r5">5</a></sup></p>
+    </section>
+
+    <section>
+      <h2>Tres acabados</h2>
+      <p>1X ofrece NEO en tres colores: Tan, Gray y Dark Brown.<sup><a href="#r1">1</a></sup> El color cubre el traje completo, cabeza incluida. En los tres se mantienen los aros luminosos de los costados de la cabeza, con los que el robot indica su estado.</p>
+
+      <div class="vars" id="vars">
+        <div class="vgrid">
+          <figure>
+            <p class="lab mono"><b>Perfil</b><span>Cabeza y torso</span></p>
+            <img src="assets/var/tan-busto.webp" data-pat="assets/var/{f}-busto.webp" data-alt="Perfil de NEO en acabado {n}" alt="Perfil de NEO en acabado Tan" width="800" height="1000" loading="lazy">
+          </figure>
+          <figure>
+            <p class="lab mono"><b>Cuerpo</b><span>1,68 m</span></p>
+            <img src="assets/var/tan-cuerpo.webp" data-pat="assets/var/{f}-cuerpo.webp" data-alt="NEO de cuerpo entero en acabado {n}" alt="NEO de cuerpo entero en acabado Tan" width="800" height="1000" loading="lazy">
+          </figure>
+        </div>
+        <div class="pick three" id="pick" role="radiogroup" aria-label="Acabado">
+          <button type="button" role="radio" aria-checked="true" data-f="tan" data-n="Tan"><i class="sw-tan"></i>Tan</button>
+          <button type="button" role="radio" aria-checked="false" data-f="gray" data-n="Gray"><i class="sw-gray"></i>Gray</button>
+          <button type="button" role="radio" aria-checked="false" data-f="brown" data-n="Dark Brown"><i class="sw-brown"></i>Dark Brown</button>
+        </div>
+        <p class="vnote">Nombres de acabado del comunicado de lanzamiento de 1X. Imágenes de la marca.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Autonomía y modo Experto</h2>
+      <p>El comportamiento de NEO depende de Redwood, el modelo de IA de 1X, que funciona sobre un chip Nvidia Jetson Thor integrado en el robot. La empresa afirma que NEO trabaja de forma autónoma por defecto, pero también que las primeras unidades llegan con una «autonomía básica»: abrir la puerta a una visita, traer objetos o apagar las luces por la noche.<sup><a href="#r1">1</a></sup></p>
+      <p>Para todo lo demás existe el modo Experto. El propietario reserva una sesión y un empleado de 1X, desde Estados Unidos, maneja el robot a distancia con un visor de realidad virtual mientras ve lo que captan sus cámaras. Cada sesión sirve, además, como dato de entrenamiento.<sup><a href="#r2">2</a></sup> <sup><a href="#r3">3</a></sup> En el podcast Hard Fork, de The New York Times, Børnich reconoció que incluso el NEO de su propia casa trabaja con una mezcla de autonomía y teleoperación.<sup><a href="#r8">8</a></sup> La colada es el ejemplo que la empresa usa para presentar este modo.</p>
+
+      <figure class="photo bleed">
+        <video class="v169" controls playsinline preload="metadata" poster="assets/media/colada.jpg" width="1280" height="720" aria-label="Vídeo de 1X grabado desde las cámaras de NEO: las manos del robot sacan ropa de un cesto y la meten en una lavadora">
+          <source src="assets/media/colada.mp4" type="video/mp4">
+          Tu navegador no reproduce este vídeo. Está disponible en <a href="assets/media/colada.mp4">assets/media/colada.mp4</a>.
+        </video>
+        <figcaption>La colada vista desde las cámaras de NEO, en el vídeo con el que 1X ilustra el modo Experto. Es material de la marca, sin sonido; 1X no indica si la secuencia es autónoma o guiada a distancia.</figcaption>
+      </figure>
+
+      <p class="after">1X fija condiciones para estas sesiones. Ningún operador puede conectarse sin que el propietario lo acepte por voz o desde la aplicación, y los aros de la cabeza cambian de color mientras dura la conexión.<sup><a href="#r2">2</a></sup> Børnich añade que el operador ve a las personas difuminadas y que se pueden fijar zonas de la casa vedadas. También fue explícito ante The Wall Street Journal: quien compre NEO en 2026 acepta ese contrato social, porque sin los datos del hogar el producto no mejora.<sup><a href="#r3">3</a></sup></p>
+
+      <a class="vlink" href="https://www.youtube.com/watch?v=f3c4mQty_so" target="_blank" rel="noopener">
+        <span class="mono">Vídeo · YouTube · 9 min</span>
+        <strong>Una jornada con NEO en la sede de 1X</strong>
+        <span class="vd">Joanna Stern, de The Wall Street Journal, prueba NEO y llega a pilotarlo con el visor. Todo lo que vio hacer al robot lo dirigía un operador. Reportaje del periódico; no consta patrocinio.</span>
+        <span class="go">Ver en YouTube →</span>
+      </a>
+    </section>
+
+    <section>
+      <h2>Límites en la práctica</h2>
+      <p>Las pruebas independientes son escasas y anteriores a la versión comercial. En la demostración de octubre de 2025, NEO tardó algo más de un minuto en traer una botella de un frigorífico situado a tres metros, y cinco minutos en meter tres objetos en el lavavajillas. Aquella unidad, advierte el propio reportaje, no es la que se entregará: el modelo final promete más seguridad y destreza, y el probado necesitaba pausas para cargar y enfriarse.<sup><a href="#r3">3</a></sup></p>
+      <p>La ficha de 1X marca otros márgenes. Cocinar queda bloqueado en las primeras unidades, solo las manos son sumergibles —el cuerpo resiste salpicaduras— y el robot está pensado para el interior y el suelo firme.<sup><a href="#r2">2</a></sup> El 3 de diciembre, Børnich publicó un vídeo de NEO dando un salto mortal hacia atrás; la empresa no ha explicado cómo se entrenó ni cómo se controló ese movimiento.<sup><a href="#r6">6</a></sup></p>
+
+      <figure class="photo">
+        <img src="assets/casa.jpg" alt="NEO de pie en el pasillo de una casa, junto a una mujer mayor sentada ante un escritorio y un hombre al fondo" width="1600" height="899" loading="lazy">
+        <figcaption>Escena doméstica de la campaña de NEO. La convivencia diaria con el robot aún no se ha documentado fuera de los programas de 1X. Fotografía: 1X.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Disponibilidad y encaje</h2>
+      <p>1X abrió los pedidos el 28 de octubre de 2025 y, según la empresa, las reservas cubrieron en cinco días toda la producción del año siguiente: 10.000 unidades. La fábrica de Hayward, en California, funciona desde abril con más de 200 empleados, aunque las primeras unidades se destinan a pruebas en casas de la propia plantilla.<sup><a href="#r4">4</a></sup> En una charla del 1 de octubre, Børnich anunció envíos en diciembre «a desarrolladores y a algunos consumidores», sin dar cifras.<sup><a href="#r7">7</a></sup> Hasta la fecha de esta pieza, ninguna fuente independiente ha documentado una entrega a un cliente.</p>
+      <p>La compra en propiedad no exige suscripción, y la modalidad mensual se entregará más tarde. Las entregas empiezan en Estados Unidos; para otros mercados, 1X solo habla de 2027, sin países ni precios.<sup><a href="#r1">1</a></sup> Para un comprador en España, eso sitúa cualquier entrega, como pronto, en ese año.</p>
+      <p>NEO es hoy un programa de acceso anticipado: un robot que aprende en casa de quien lo compra, con ayuda humana, mientras la empresa demuestra que puede fabricarlo y entregarlo.</p>
+    </section>
+
+  </div>
+
+  <section class="gal" aria-labelledby="gal-h">
+    <div class="gal-head">
+      <h2 id="gal-h">En detalle</h2>
+      <div class="gal-tools">
+        <span class="mono" aria-live="polite"><span id="gal-now">1</span> / 4</span>
+        <span class="arrows">
+          <button type="button" id="gal-prev" aria-label="Vista anterior">←</button>
+          <button type="button" id="gal-next" aria-label="Vista siguiente">→</button>
+        </span>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" role="group" aria-label="Galería de cuatro vistas, desliza para ver más">
+      <figure class="card">
+        <div class="ph"><img src="assets/tendon.jpg" alt="Actuador Tendon Drive de 1X, con un motor de rotor rojizo y poleas que guían un tendón trenzado" width="540" height="540" loading="lazy"></div>
+        <h3>Tendon Drive</h3>
+        <p>El actuador de 1X: un motor de alta densidad de par tira de un tendón trenzado a través de poleas, en lugar de mover la articulación con engranajes.</p>
+      </figure>
+      <figure class="card">
+        <div class="ph"><img src="assets/puerto.jpg" alt="Conector metálico circular de carga integrado en el tejido de punto de NEO" width="1350" height="1350" loading="lazy"></div>
+        <h3>Puerto de carga</h3>
+        <p>Conector metálico integrado en el traje de punto. Es el punto por el que NEO se enchufa a su cargador.</p>
+      </figure>
+      <figure class="card">
+        <div class="ph"><img src="assets/cargador.jpg" alt="Cargador de pared de NEO, una placa de color corcho con un cable trenzado que cuelga" width="1350" height="1350" loading="lazy"></div>
+        <h3>Cargador de pared</h3>
+        <p>Se conecta a un enchufe doméstico estándar. Viene en la caja junto a un rodillo quitapelusas para el traje y un estuche.</p>
+      </figure>
+      <figure class="card">
+        <div class="ph"><img src="assets/calzado.jpg" alt="Pies de NEO calzados con zapatillas blandas de color crudo" width="1350" height="1350" loading="lazy"></div>
+        <h3>Calzado</h3>
+        <p>Zapatillas de suela gruesa y blanda, en el mismo tono que el traje. Completan la superficie textil que cubre todo el cuerpo.</p>
+      </figure>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </section>
+
+  <div class="wide">
+
+    <section class="balance" aria-labelledby="bal-h">
+      <h2 id="bal-h">Balance</h2>
+      <div class="tabs" role="tablist" aria-label="Balance de 1X NEO">
+        <button type="button" role="tab" id="tab-pro" aria-controls="pan-pro" aria-selected="true">A favor</button>
+        <button type="button" role="tab" id="tab-con" aria-controls="pan-con" aria-selected="false" tabindex="-1">En contra</button>
+      </div>
+      <div class="cols">
+        <div class="panel pro" id="pan-pro" role="tabpanel" aria-labelledby="tab-pro">
+          <h3>A favor</h3>
+          <ul>
+            <li>Un cuerpo blando y cubierto, diseñado desde el principio para convivir con personas.</li>
+            <li>Funcionamiento silencioso y un traje que se lava en casa.</li>
+            <li>La compra incluye tres años de garantía y no obliga a suscribirse.</li>
+          </ul>
+        </div>
+        <div class="panel con" id="pan-con" role="tabpanel" aria-labelledby="tab-con">
+          <h3>En contra</h3>
+          <ul>
+            <li>Las tareas que no conoce dependen de un operador remoto con acceso a sus cámaras.</li>
+            <li>La única prueba independiente muestra un prototipo lento y anterior al modelo comercial.</li>
+            <li>Sin entregas documentadas a clientes ni fecha para Europa.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="wide">
+    <section class="specs" aria-labelledby="specs-h">
+      <div class="gal-head specs-head">
+        <h2 id="specs-h">Ficha técnica</h2>
+        <span class="mono count" aria-live="polite"><span id="spec-now">1</span> / 4</span>
+      </div>
+      <p class="intro">Datos de 1X salvo indicación, consultados en 1x.tech el 10 de diciembre de 2026. Conversiones al sistema métrico de ANTES.</p>
+
+      <div class="track" id="specs-track" tabindex="0" role="group" aria-label="Ficha técnica en cuatro bloques, desliza para ver más">
+        <section class="scard" aria-labelledby="s1">
+          <h3 id="s1">Cuerpo</h3>
+          <dl>
+            <div class="r"><dt>Altura</dt><dd>1,68 m</dd></div>
+            <div class="r"><dt>Peso</dt><dd>30 kg</dd></div>
+            <div class="r"><dt>Grados de libertad</dt><dd>75<small>22 en cada mano</small></dd></div>
+            <div class="r"><dt>Estructura</dt><dd>Celosía de polímero 3D</dd></div>
+            <div class="r"><dt>Traje y calzado</dt><dd>Nailon lavable</dd></div>
+            <div class="r"><dt>Ruido</dt><dd>22 dB</dd></div>
+            <div class="r"><dt>Protección</dt><dd>IP44<small>Manos IP68</small></dd></div>
+          </dl>
+        </section>
+        <section class="scard" aria-labelledby="s2">
+          <h3 id="s2">Fuerza y movimiento</h3>
+          <dl>
+            <div class="r"><dt>Actuación</dt><dd>Tendon Drive</dd></div>
+            <div class="r"><dt>Levanta</dt><dd>70 kg</dd></div>
+            <div class="r"><dt>Transporta</dt><dd>25 kg</dd></div>
+            <div class="r"><dt>Carga por brazo</dt><dd>8 kg</dd></div>
+            <div class="r"><dt>Marcha</dt><dd>1,4 m/s</dd></div>
+            <div class="r"><dt>Carrera máxima</dt><dd>6,2 m/s</dd></div>
+            <div class="r"><dt>Repetibilidad</dt><dd>0,1 mm</dd></div>
+          </dl>
+        </section>
+        <section class="scard" aria-labelledby="s3">
+          <h3 id="s3">Cálculo y energía</h3>
+          <dl>
+            <div class="r"><dt>Procesador</dt><dd>Nvidia Jetson Thor<small>Hasta 2.070 TFLOPS FP4</small></dd></div>
+            <div class="r"><dt>Visión</dt><dd>2 × 8,85 MP<small>Estéreo, ojo de pez, 90 Hz</small></dd></div>
+            <div class="r"><dt>Audio</dt><dd>4 micrófonos<small>Altavoz en pecho y pelvis</small></dd></div>
+            <div class="r"><dt>Conexión</dt><dd>Wi-Fi · Bluetooth · 5G</dd></div>
+            <div class="r"><dt>Batería</dt><dd>842 Wh<small>Las FAQ de 1X indican 0,75 kWh</small></dd></div>
+            <div class="r"><dt>Autonomía</dt><dd>4 h</dd></div>
+            <div class="r"><dt>Carga rápida</dt><dd>6 min por hora de uso</dd></div>
+          </dl>
+        </section>
+        <section class="scard" aria-labelledby="s4">
+          <h3 id="s4">Precio y condiciones</h3>
+          <dl>
+            <div class="r"><dt>En propiedad</dt><dd>20.000 $<small>Acceso anticipado, entrega prioritaria</small></dd></div>
+            <div class="r"><dt>Suscripción</dt><dd>499 $ al mes<small>Entrega posterior</small></dd></div>
+            <div class="r"><dt>Reserva</dt><dd>200 $<small>Reembolsable</small></dd></div>
+            <div class="r"><dt>Garantía</dt><dd>3 años<small>En propiedad</small></dd></div>
+            <div class="r"><dt>Entregas</dt><dd>EE. UU., 2026<small>Otros mercados desde 2027</small></dd></div>
+            <div class="r"><dt>En la caja</dt><dd>Cargador · rodillo · estuche</dd></div>
+            <div class="r"><dt>Fabricación</dt><dd>California</dd></div>
+          </dl>
+        </section>
+      </div>
+      <div class="dots count" id="spec-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </section>
+
+    <details class="method">
+      <summary class="mono">Método y fuentes</summary>
+      <div class="body">
+        <p>ANTES no ha visto ni probado NEO. Esta pieza se basa en las páginas oficiales de 1X, en la prueba de The Wall Street Journal y en la cobertura de The New York Times, The Verge y Humanoids Daily publicada entre octubre de 2025 y diciembre de 2026.</p>
+        <p>Las cifras del robot son las que publica 1X y nadie las ha verificado de forma independiente. La marca da dos capacidades de batería distintas: 842 Wh en la ficha técnica y 0,75 kWh en sus preguntas frecuentes. Hasta la fecha de esta pieza, 1X no ha publicado cuántas unidades ha fabricado ni entregado.</p>
+        <p>Las fotografías, los acabados y el vídeo de la colada son material oficial de 1X.</p>
+        <ol class="reflist">
+          <li id="r1"><span class="mono">1</span><span><a href="https://www.1x.tech/discover/neo-home-robot">1X</a>, comunicado de lanzamiento de NEO, 28 de octubre de 2025, y <a href="https://www.1x.tech/neo">página de producto</a></span></li>
+          <li id="r2"><span class="mono">2</span><span><a href="https://www.1x.tech/order">1X</a>, página de pedido, ficha técnica y preguntas frecuentes, consultadas el 10 de diciembre de 2026</span></li>
+          <li id="r3"><span class="mono">3</span><span><a href="https://www.wsj.com/tech/personal-tech/i-tried-the-robot-thats-coming-to-live-with-you-its-still-part-human-68515d44">The Wall Street Journal</a>, Joanna Stern, octubre de 2025, y su <a href="https://www.youtube.com/watch?v=f3c4mQty_so">vídeo</a></span></li>
+          <li id="r4"><span class="mono">4</span><span><a href="https://www.1x.tech/discover/neo-factory">1X</a>, «NEO Factory: Building Your NEO», 30 de abril de 2026</span></li>
+          <li id="r5"><span class="mono">5</span><span><a href="https://www.theverge.com/tech/963618/1x-neo-home-robot-dexterous-hands-fingers-thumb">The Verge</a>, julio de 2026</span></li>
+          <li id="r6"><span class="mono">6</span><span><a href="https://www.humanoidsdaily.com/news/1x-neo-backflip-bornich-safe-does-not-mean-less-capable">Humanoids Daily</a>, 3 de diciembre de 2026</span></li>
+          <li id="r7"><span class="mono">7</span><span><a href="https://www.humanoidsdaily.com/news/1x-neo-developers-december-runtime-2026-bornich">Humanoids Daily</a>, 20 de noviembre de 2026, sobre la charla de Børnich en Runtime 2026</span></li>
+          <li id="r8"><span class="mono">8</span><span><a href="https://www.nytimes.com/2025/11/07/podcasts/hardfork-neo-humanoid-robot.html">The New York Times</a>, podcast Hard Fork, noviembre de 2025</span></li>
+        </ol>
+      </div>
+    </details>
+
+    <p class="end"><a href="../../">← Volver a ANTES</a></p>
+
+  </div>
+</article>
+</main>
+
+<footer class="mono">ANTES · Diciembre 2026</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  function carousel(track, cardSel, nowEl, dotsEl, prevBtn, nextBtn) {
+    var cards = track.querySelectorAll(cardSel);
+    var dots = dotsEl ? dotsEl.querySelectorAll('i') : [];
+    var idx = 0;
+    function current() {
+      var best = 0, d = Infinity, left = track.scrollLeft;
+      for (var k = 0; k < cards.length; k++) {
+        var diff = Math.abs(cards[k].offsetLeft - cards[0].offsetLeft - left);
+        if (diff < d) { d = diff; best = k; }
+      }
+      if (left + track.clientWidth >= track.scrollWidth - 2) best = cards.length - 1;
+      return best;
+    }
+    function paint() {
+      idx = current();
+      nowEl.textContent = idx + 1;
+      for (var k = 0; k < dots.length; k++) dots[k].className = k === idx ? 'on' : '';
+    }
+    function go(n) {
+      n = Math.max(0, Math.min(cards.length - 1, n));
+      track.scrollTo({ left: cards[n].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+    }
+    track.addEventListener('scroll', paint, { passive: true });
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(idx + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
+    paint();
+  }
+
+  carousel(document.getElementById('track'), '.card', document.getElementById('gal-now'),
+    document.getElementById('dots'), document.getElementById('gal-prev'), document.getElementById('gal-next'));
+  carousel(document.getElementById('specs-track'), '.scard', document.getElementById('spec-now'),
+    document.getElementById('spec-dots'), null, null);
+
+  // Acabados: cambian a la vez las dos vistas
+  var pick = document.getElementById('pick');
+  var btns = pick.querySelectorAll('button');
+  var views = document.querySelectorAll('img[data-pat]');
+  function src(img, f) { return img.getAttribute('data-pat').replace('{f}', f); }
+  function setFinish(b) {
+    for (var k = 0; k < btns.length; k++) btns[k].setAttribute('aria-checked', btns[k] === b ? 'true' : 'false');
+    for (var v = 0; v < views.length; v++) {
+      views[v].src = src(views[v], b.getAttribute('data-f'));
+      views[v].alt = views[v].getAttribute('data-alt').replace('{n}', b.getAttribute('data-n'));
+    }
+  }
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () { setFinish(this); });
+  window.addEventListener('load', function () {
+    for (var k = 0; k < btns.length; k++)
+      for (var v = 0; v < views.length; v++) new Image().src = src(views[v], btns[k].getAttribute('data-f'));
+  });
+
+  // Balance: pestañas en móvil, dos columnas en escritorio
+  var tabs = document.querySelectorAll('.tabs [role=tab]');
+  var panels = { 'tab-pro': document.getElementById('pan-pro'), 'tab-con': document.getElementById('pan-con') };
+  function showTab(t) {
+    for (var k = 0; k < tabs.length; k++) {
+      var on = tabs[k] === t;
+      tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[k].tabIndex = on ? 0 : -1;
+      panels[tabs[k].id].hidden = !on;
+    }
+  }
+  for (var j = 0; j < tabs.length; j++) {
+    tabs[j].addEventListener('click', function () { showTab(this); });
+    tabs[j].addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var other = tabs[0] === this ? tabs[1] : tabs[0];
+        showTab(other); other.focus();
+      }
+    });
+  }
+  showTab(tabs[0]);
+})();
+</script>
+</body>
+</html>

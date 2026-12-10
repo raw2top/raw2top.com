@@ -24,7 +24,7 @@ var NEWSLETTER_FIELD = "email";
     }
     if (NEWSLETTER_ACTION) return; /* envío real */
     e.preventDefault();
-    msg.textContent = "Anotado el formato: la lista de suscripción se abre en cuanto publiquemos el Número 00.";
+    msg.textContent = "Gracias. El envío se activará en cuanto se conecte el formulario; tu correo todavía no se ha guardado.";
     msg.className = "fine is-ok";
     form.reset();
   });
