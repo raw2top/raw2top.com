@@ -38,7 +38,8 @@ button,input{font:inherit;color:inherit}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;font-size:14px}
 .top a{padding:14px 0;transition:opacity .2s}
 .top a:hover{opacity:.6}
-.mark{font-weight:600;letter-spacing:.18em;font-size:13px}
+.mark{display:flex;align-items:center}
+.logo{display:block;height:23px;width:auto}
 .top .note{display:none;color:var(--stone)}
 .top .sub{padding:0;border-bottom:1px solid var(--ink);line-height:1.3}
 .top .sub:focus-visible,.mark:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -135,7 +136,7 @@ footer{border-top:1px solid var(--rule);padding:22px var(--pad) 30px;color:var(-
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="left"><a class="mark" href="./" aria-label="ANTES, inicio">ANTES</a><span class="note mono">Robótica y hardware singular</span></div>
+    <div class="left"><a class="mark" href="./" aria-label="Antes?, inicio"><img class="logo" src="assets/logo-antes.svg" alt="Antes?" width="80" height="23"></a><span class="note mono">Robótica y hardware singular</span></div>
     <a class="sub" href="#newsletter">Suscribirse</a>
   </div>
 </header>
