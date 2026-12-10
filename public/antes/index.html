@@ -47,7 +47,8 @@ button,input{font:inherit;color:inherit}
 .lead{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy";padding-top:0}
 .lead-photo{display:block;grid-area:photo;margin:0 calc(var(--pad) * -1);overflow:hidden;background:var(--plate)}
 .lead-photo img{aspect-ratio:1/1;object-fit:cover;object-position:47% 30%}
-.lead-copy{grid-area:copy;padding-top:26px}
+.lead-copy{grid-area:copy;padding-top:16px}
+.lead-name{margin-bottom:8px;color:var(--stone);font-family:var(--sans);font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:0;text-transform:none}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,10.8vw,60px);line-height:1.0;letter-spacing:-.02em;text-wrap:balance}
 .deck{font-size:19px;line-height:1.55;max-width:44ch;margin-top:20px}
 .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:22px;color:var(--stone);font-family:var(--sans);font-size:13px;line-height:1.4;letter-spacing:0;text-transform:none}
@@ -145,6 +146,7 @@ footer{border-top:1px solid var(--rule);padding:22px var(--pad) 30px;color:var(-
     <img src="assets/g2-retrato.jpg" alt="" width="1800" height="1013" fetchpriority="high">
   </a>
   <div class="lead-copy">
+    <p class="lead-name">Even G2</p>
     <h1 id="lead-title"><a class="lead-link" href="piezas/even-g2/">Texto en suspensión</a></h1>
     <p class="deck">Even Realities ha quitado la cámara y los altavoces de sus G2. Lo que queda pesa 36 gramos, admite graduación y proyecta texto verde ante la vista sin que nadie alrededor lo perciba.</p>
     <p class="byline"><time datetime="2026-12-10">10 dic 2026</time><span class="sep" aria-hidden="true">·</span><span>Óptica</span><span class="sep" aria-hidden="true">·</span><a class="more" href="piezas/even-g2/">Leer ficha →</a></p>
