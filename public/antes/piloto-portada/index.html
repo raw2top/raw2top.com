@@ -42,24 +42,27 @@ button,input{font:inherit;color:inherit}
 .top .sub{padding:0;border-bottom:1px solid var(--ink);line-height:1.3}
 .top .sub:focus-visible,.mark:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
-/* ---------- apertura ---------- */
-.lead{padding-top:32px}
-.lead-link{display:block}
-.lead-head{grid-area:head}
-.lead-photo{display:block;align-self:start;grid-area:photo;margin:28px calc(var(--pad) * -1) 0;overflow:hidden;background:var(--plate)}
-.lead-photo img{aspect-ratio:4/3;object-fit:cover;object-position:46% 28%}
-.lead-body{grid-area:body;margin-top:22px}
-.lead{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "body"}
-.tag{color:var(--stone);display:flex;flex-wrap:wrap;gap:0 14px}
-.tag time{color:var(--ink)}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,11.5vw,96px);line-height:1;letter-spacing:-.015em;margin-top:16px;text-wrap:balance}
-.deck{font-size:19px;line-height:1.55;max-width:46ch}
-.more{display:inline-block;margin-top:18px;font-size:14px;font-weight:600;border-bottom:1px solid var(--ink);line-height:1.35;transition:opacity .2s}
-.lead-link:hover .more,.more:focus-visible{opacity:.6}
+/* ---------- apertura (portada) ---------- */
+.lead{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy";padding-top:0}
+.lead-photo{display:block;grid-area:photo;margin:0 calc(var(--pad) * -1);overflow:hidden;background:var(--plate)}
+.lead-photo img{aspect-ratio:1/1;object-fit:cover;object-position:47% 30%}
+.lead-copy{grid-area:copy;padding-top:26px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,16.5vw,136px);line-height:.92;letter-spacing:-.02em;text-wrap:balance}
+.deck{font-size:19px;line-height:1.55;max-width:44ch;margin-top:20px}
+.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:22px;color:var(--stone)}
+.byline .sep{color:var(--rule-strong)}
+.more{display:inline-block;color:var(--ink);border-bottom:1px solid var(--ink);line-height:1.4;transition:opacity .2s}
+.more:hover,.more:focus-visible{opacity:.6}
+h1{text-wrap:pretty}
+.bk-d{display:none}
+@media (min-width:600px) and (max-width:899px){
+  .lead-photo img{aspect-ratio:3/2;object-position:50% 26%}
+  h1{font-size:clamp(64px,10.5vw,96px)}
+}
 .lead a:focus-visible,.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
 /* ---------- archivo ---------- */
-.archive{padding-top:80px}
+.archive{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule-strong)}
 .arc-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px}
 .arc-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,8vw,44px);line-height:1.08;letter-spacing:-.01em}
 .arc-head .mono{color:var(--stone)}
@@ -99,13 +102,16 @@ footer{border-top:1px solid var(--rule);padding:22px var(--pad) 30px;color:var(-
   .top{height:56px}
   .top .note{display:block}
   .top .left{display:flex;align-items:baseline;gap:28px}
-  .lead{padding-top:72px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:72px;grid-template-rows:1fr 1fr;grid-template-areas:"head photo" "body photo"}
-  .lead-head{align-self:end}
-  .lead-body{align-self:start;margin-top:28px}
+  .lead{padding-top:48px;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:56px;grid-template-areas:"copy photo";align-items:center}
+  .bk-d{display:block}
+  .bk-m{display:none}
+  h1{font-size:clamp(84px,8.4vw,124px);line-height:.9}
+  .lead-copy{padding-top:0}
   .lead-photo{margin:0}
-  .lead-photo img{aspect-ratio:1/1;object-position:47% 30%}
-  .deck{font-size:21px}
-  .archive{padding-top:120px}
+  .lead-photo img{aspect-ratio:1/1;object-position:50% 30%}
+  .deck{font-size:21px;margin-top:28px}
+  .byline{margin-top:28px}
+  .archive{margin-top:104px;padding-top:56px}
   .row{grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr);grid-template-areas:"meta txt ph";column-gap:40px;padding:40px 0 44px;align-items:start}
   .row .meta{margin-top:6px;flex-direction:column;gap:2px}
   .row h3{margin-top:0;font-size:clamp(32px,3.2vw,44px)}
@@ -129,16 +135,13 @@ footer{border-top:1px solid var(--rule);padding:22px var(--pad) 30px;color:var(-
 
 <main>
 <section class="wrap lead" aria-labelledby="lead-title">
-  <div class="lead-head">
-    <p class="tag mono"><time datetime="2026-12-10">10 dic 2026</time><span>Even Realities · Even G2</span></p>
-    <h1 id="lead-title"><a class="lead-link" href="../piloto-g2/">Unas gafas que no te miran</a></h1>
-  </div>
   <a class="lead-photo" href="../piloto-g2/" tabindex="-1" aria-hidden="true">
     <img src="assets/g2-retrato.jpg" alt="" width="1800" height="1013" fetchpriority="high">
   </a>
-  <div class="lead-body">
+  <div class="lead-copy">
+    <h1 id="lead-title"><a class="lead-link" href="../piloto-g2/">Unas gafas<span class="bk bk-d"></span> que<br class="bk bk-m"> no<span class="bk bk-d"></span> te miran</a></h1>
     <p class="deck">Even Realities ha quitado la cámara y los altavoces de sus G2. Lo que queda pesa 36 gramos, admite graduación y pone texto verde delante de tus ojos sin que nadie lo note.</p>
-    <a class="more" href="../piloto-g2/">Leer la ficha</a>
+    <p class="byline mono"><span>Even Realities</span><span class="sep" aria-hidden="true">·</span><a class="more" href="../piloto-g2/">Leer ficha →</a></p>
   </div>
 </section>
 
