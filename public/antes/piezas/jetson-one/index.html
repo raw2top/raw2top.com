@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volar a solas · Jetson ONE · ANTES</title>
+<meta name="description" content="El Jetson ONE es una aeronave eléctrica de una plaza que despega y aterriza en vertical con ocho hélices. Pesa 115 kilos, vuela unos 20 minutos y cuesta 148.000 dólares sin impuestos.">
+<link rel="canonical" href="https://raw2top.com/antes/piezas/jetson-one/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Antes?">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://raw2top.com/antes/piezas/jetson-one/">
+<meta property="og:title" content="Volar a solas · Jetson ONE — Antes?">
+<meta property="og:description" content="El Jetson ONE es una aeronave eléctrica de una plaza que despega y aterriza en vertical con ocho hélices. Pesa 115 kilos, vuela unos 20 minutos y cuesta 148.000 dólares sin impuestos.">
+<meta property="og:image" content="https://raw2top.com/antes/piezas/jetson-one/assets/hero.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Un Jetson ONE blanco con piloto vuela a ras de unas dunas al atardecer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Volar a solas · Jetson ONE — Antes?">
+<meta name="twitter:description" content="El Jetson ONE es una aeronave eléctrica de una plaza que despega y aterriza en vertical con ocho hélices. Pesa 115 kilos, vuela unos 20 minutos y cuesta 148.000 dólares sin impuestos.">
+<meta name="twitter:image" content="https://raw2top.com/antes/piezas/jetson-one/assets/hero.jpg">
+<meta name="twitter:image:alt" content="Un Jetson ONE blanco con piloto vuela a ras de unas dunas al atardecer">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="preload" href="assets/fonts/InstrumentSerif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/InterTight.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Inter Tight";src:url("assets/fonts/InterTight.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("assets/fonts/InstrumentSerif.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+
+:root{
+  --paper:#F5F4F0; --ink:#111110; --stone:#6E6D68; --rule:#E2E0D8; --rule-strong:#CFCCC2; --plate:#ECEBE6;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Plex Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,5vw,48px);
+  --col:62ch;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ink);color:var(--paper)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+
+/* ---------- cabecera mínima ---------- */
+.top{height:54px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.top .in{max-width:1100px;margin:0 auto;padding:0 var(--pad);height:100%;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.top a{color:var(--ink);padding:14px 0;transition:opacity .2s}
+.top a:hover{opacity:.6}
+.top .back{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.top .back .logo{display:block;height:17px;width:auto}
+.top .sub{border-bottom:1px solid var(--ink);padding:0;line-height:1.3}
+
+/* ---------- apertura ---------- */
+.opener{max-width:1100px;margin:0 auto;padding:36px var(--pad) 0}
+.opener .head{max-width:760px}
+.tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;color:var(--stone);font-family:var(--sans);font-size:13px;line-height:1.4;letter-spacing:0;text-transform:none}
+.tag time{color:var(--ink)}
+.tag .sep{color:var(--rule-strong)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,10.2vw,68px);line-height:1.02;letter-spacing:-.015em;margin-top:18px;text-wrap:balance}
+.deck{font-size:19px;line-height:1.55;color:var(--ink);margin-top:20px;max-width:46ch}
+.hero{margin:32px calc(var(--pad) * -1) 0}
+.hero img{aspect-ratio:4/3;object-fit:cover;object-position:46% 28%;background:var(--plate)}
+.hero-cap{margin-top:8px;font-size:13px;line-height:1.5;color:var(--stone)}
+.keyline{margin-top:16px;color:var(--ink);font-size:14px;line-height:1.5;font-weight:500}
+
+/* ---------- artículo ---------- */
+.article{max-width:calc(var(--col) + var(--pad) * 2);margin:0 auto;padding:0 var(--pad)}
+.article section{padding-top:64px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,8vw,44px);line-height:1.08;letter-spacing:-.01em;margin-bottom:20px;text-wrap:balance}
+.article p+p{margin-top:1.1em}
+.article p a{border-bottom:1px solid var(--rule-strong)}
+sup{font-size:.65em;line-height:0;vertical-align:super;margin-left:1px}
+sup a{font-family:var(--mono);color:var(--stone);border:0!important;padding:0 2px}
+.wide{max-width:1100px;margin:0 auto;padding:72px var(--pad) 0}
+
+/* fotos con aire */
+.photo{margin:48px 0 0}
+.photo img,.photo video{background:var(--plate)}
+.photo video{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#0c0d0c}
+.photo.sq{max-width:420px;margin-left:auto;margin-right:auto}
+.photo figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--stone);max-width:52ch}
+.photo.bleed{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1)}
+.photo.bleed figcaption{padding:0 var(--pad)}
+.after{margin-top:36px}
+
+/* ---------- formas y acabados ---------- */
+.vars{margin-top:32px}
+.vrow{border-top:1px solid var(--rule)}
+.vrow:last-of-type{border-bottom:1px solid var(--rule)}
+.vrow .lab{display:flex;justify-content:space-between;gap:12px;padding-top:12px;color:var(--stone)}
+.vrow .lab b{font-weight:500;color:var(--ink)}
+.vrow img{aspect-ratio:1000/330;object-fit:contain;padding:6px 4px 10px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.pick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 10px;border:1px solid var(--rule-strong);border-radius:2px;font-size:13px;line-height:1.2;color:var(--stone);transition:border-color .2s,color .2s}
+.pick button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.pick button[aria-checked=true]{border-color:var(--ink);color:var(--ink)}
+.pick button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sw-grey{background:#4a4b4e}.sw-brown1{background:#5e4f48}.sw-brown2{background:linear-gradient(135deg,#8a4a2e,#3a1f17 55%,#7a4129)}.sw-green{background:#3f5042}
+.vnote{margin-top:12px;font-size:13px;line-height:1.5;color:var(--stone)}
+
+/* ---------- enlace a vídeo externo ---------- */
+.vlink{display:block;margin-top:40px;padding:18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.vlink .mono{display:block;color:var(--stone)}
+.vlink strong{display:block;font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.15;margin-top:6px}
+.vlink .vd{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--stone)}
+.vlink .go{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;border-bottom:1px solid var(--ink)}
+
+/* ---------- carruseles (galería y ficha técnica) ---------- */
+.gal{max-width:1100px;margin:0 auto;padding-top:80px}
+.gal-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--pad);margin-bottom:18px}
+.gal-head h2{margin:0}
+.gal-tools{display:flex;align-items:center;gap:14px;color:var(--stone)}
+.gal-tools .arrows{display:none;gap:6px}
+.gal-tools .arrows button{width:34px;height:34px;border:1px solid var(--rule-strong);border-radius:50%;font-size:15px;line-height:1;color:var(--ink);transition:background .2s,color .2s}
+.gal-tools .arrows button:hover{background:var(--ink);color:var(--paper)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:0 var(--pad) 4px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.card{flex:0 0 88%;scroll-snap-align:start;scroll-snap-stop:always}
+.card .ph{aspect-ratio:1/1;overflow:hidden;background:var(--plate)}
+.card .ph img{height:100%;object-fit:cover}
+.card h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;margin-top:14px}
+.card p{font-size:15px;line-height:1.5;color:var(--stone);margin-top:6px}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:16px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--rule-strong);transition:background .2s}
+.dots i.on{background:var(--ink)}
+
+/* ---------- balance ---------- */
+.balance .intro-h{padding:0}
+.tabs{display:none}
+.js .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule-strong);margin-bottom:6px}
+.tabs button{padding:12px 0;font-family:var(--serif);font-size:26px;line-height:1.1;color:var(--stone);border-bottom:2px solid transparent;margin-bottom:-1px;text-align:left;transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:10px}
+.js .panel h3{display:none}
+.panel ul{list-style:none;border-top:1px solid var(--ink)}
+.js .panel ul{border-top:0}
+.panel li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.55}
+.panel.con ul{border-top-color:var(--rule-strong)}
+.panel+.panel{margin-top:34px}
+.js .panel[hidden]{display:none}
+.js .panel+.panel{margin-top:0}
+
+/* ---------- ficha técnica ---------- */
+.specs .intro{font-size:14.5px;line-height:1.5;color:var(--stone);margin-bottom:22px;max-width:62ch}
+.scard{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always;border:1px solid var(--rule-strong);padding:20px 20px 8px;background:var(--paper)}
+.scard h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;margin-bottom:12px}
+.scard dl{border-top:1px solid var(--ink)}
+.scard .r{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4}
+.scard .r:last-child{border-bottom:0}
+.scard dt{color:var(--stone)}
+.scard dd{text-align:right;font-variant-numeric:tabular-nums}
+.scard small{display:block;font-size:12.5px;line-height:1.4;color:var(--stone);margin-top:2px}
+.specs .gal-head{padding:0}
+.specs .track{margin:0 calc(var(--pad) * -1);padding-inline:var(--pad);align-items:stretch}
+
+/* ---------- método y fuentes ---------- */
+.method{margin-top:72px;padding-top:22px;border-top:1px solid var(--rule)}
+.method summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--ink);padding:6px 0}
+.method summary::-webkit-details-marker{display:none}
+.method summary::after{content:"+";font-family:var(--mono);font-size:18px}
+.method[open] summary::after{content:"–"}
+.method summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.method .body{margin-top:16px;font-size:14.5px;line-height:1.6;color:#3d3c39}
+.method .body p+p{margin-top:.8em}
+.reflist{list-style:none;margin-top:18px;border-top:1px solid var(--rule)}
+.reflist li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.45}
+.reflist li>span:first-child{color:var(--stone);min-width:1em}
+.reflist a,.method .body p a{border-bottom:1px solid var(--rule-strong)}
+:target{scroll-margin-top:24px}
+.end{margin-top:56px;padding-top:28px;padding-bottom:32px;display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid var(--rule)}
+.end-next{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;max-width:100%;min-width:0}
+.end-k{color:var(--stone);font-family:var(--sans);font-weight:400;font-size:12.5px;line-height:1.4;letter-spacing:0}
+.end-t{font-family:var(--serif);font-weight:400;font-size:clamp(24px,6.4vw,30px);line-height:1.12;letter-spacing:-.01em;color:var(--ink);text-wrap:balance;transition:opacity 160ms cubic-bezier(0.22,1,0.36,1)}
+.end-t .arr{display:inline-block;font-family:var(--sans);font-size:.72em;vertical-align:.08em;margin-left:.18em;transition:transform 180ms cubic-bezier(0.22,1,0.36,1)}
+.end-next:hover .end-t{opacity:.62}
+.end-next:hover .end-t .arr{transform:translateX(3px)}
+.end-back{margin-top:22px;color:var(--stone);font-family:var(--sans);font-size:13px;line-height:1.4;white-space:nowrap;transition:color 160ms cubic-bezier(0.22,1,0.36,1),opacity 140ms cubic-bezier(0.22,1,0.36,1)}
+.end-back:hover{color:var(--ink)}
+.end a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+footer{background:var(--ink);border-top:0;padding:18px var(--pad);display:flex;justify-content:center;align-items:center}
+footer .foot-logo{display:block;height:14px;width:auto;opacity:.85}
+footer a{color:#F5F4F0}
+
+/* ---------- escritorio ---------- */
+@media (min-width:900px){
+  body{font-size:18px}
+  .top{height:56px}
+  .opener{padding-top:64px}
+  .deck{font-size:22px}
+  .hero{margin:48px 0 0}
+  .hero img{aspect-ratio:16/9;object-position:50% 30%}
+  .article section{padding-top:80px}
+  .wide{padding-top:96px}
+  .photo{margin-top:56px}
+  .photo.bleed{margin-left:0;margin-right:0}
+  .photo.bleed figcaption{padding:0}
+  .gal{padding-top:96px}
+  .gal-tools .arrows{display:flex}
+  .card{flex-basis:min(500px,44%)}
+  .dots{display:none}
+  .tabs,.js .tabs{display:none}
+  .balance .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .js .panel[hidden]{display:block}
+  .js .panel h3{display:block}
+  .js .panel ul{border-top:1px solid var(--ink)}
+  .js .panel.con ul{border-top-color:var(--rule-strong)}
+  .panel+.panel,.js .panel+.panel{margin-top:0}
+  .specs .track{display:grid;grid-template-columns:1fr 1fr;gap:20px;overflow:visible;margin:0;padding:0}
+  .scard{padding:24px 24px 10px}
+  .specs .count{display:none}
+}
+
+/* ---------- transición continua portada ↔ ficha ---------- */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:360ms;animation-timing-function:cubic-bezier(0.22,1,0.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:220ms;animation-timing-function:ease-out}
+::view-transition-image-pair(*){isolation:auto}
+::view-transition-old(*),::view-transition-new(*){mix-blend-mode:normal;height:100%;object-fit:cover}
+.hero.vt-jetson-one{view-transition-name:vt-jetson-one}
+.hero.vt-jetson-one img{aspect-ratio:16/10;object-position:50% 50%}
+@media (min-width:900px){.hero.vt-jetson-one img{aspect-ratio:16/9;object-position:50% 55%}}
+
+/* ---------- tacto al pulsar ---------- */
+a,button,summary{-webkit-tap-highlight-color:transparent}
+.top a,.end a,.vlink,.article p a,sup a,.reflist a,.method .body p a{transition:opacity 140ms cubic-bezier(0.22,1,0.36,1)}
+.top a:active,.end a:active,.vlink:active,.article p a:active,sup a:active,.reflist a:active,.method .body p a:active{opacity:.65}
+button,.pick button,.tabs button,.gal-tools .arrows button,.method summary{transition:transform 140ms cubic-bezier(0.22,1,0.36,1),opacity .2s,border-color .2s,color .2s,background .2s}
+button:active{transform:scale(0.986)}
+
+/* ---------- hilo de lectura ---------- */
+.read-progress{position:fixed;top:0;left:0;width:100%;height:1.5px;background:var(--ink);opacity:.85;transform-origin:0 50%;transform:scaleX(0);z-index:100;pointer-events:none}
+@supports (animation-timeline:scroll()){
+  @keyframes read-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .read-progress{animation:read-progress linear both;animation-timeline:scroll(root block)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}button:active{transform:none}@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* ---------- acabados en dos vistas (fichas v3) ---------- */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0 6px}
+.vgrid .lab{display:flex;flex-direction:column;gap:0;color:var(--stone)}
+.vgrid .lab b{font-weight:500;color:var(--ink)}
+.vgrid img{aspect-ratio:4/5;object-fit:contain;margin-top:6px;background:var(--paper)}
+.pick.three{grid-template-columns:repeat(3,1fr)}
+.photo video.v169{aspect-ratio:16/9}
+@media (min-width:900px){.vgrid .lab{flex-direction:row;justify-content:space-between;gap:8px}}
+.sw-pebble{background:#e3e1dd}.sw-moss{background:#dfe3c6}.sw-fog{background:#c6dcf0}.sw-timber{background:#a8968a}
+/* ---------- foto ampliada (lightbox) ---------- */
+figure img.zoomable{cursor:zoom-in}
+figure img.zoomable:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lightbox{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;color:#F5F4F0;overflow:auto;cursor:zoom-out;-webkit-tap-highlight-color:transparent}
+.lightbox[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(20px,env(safe-area-inset-top)) 3vw max(20px,env(safe-area-inset-bottom))}
+.lightbox::backdrop{background:rgba(17,17,16,.94)}
+.lightbox img{display:block;width:auto;height:auto;max-width:min(94vw,1280px);max-height:88vh;object-fit:contain;cursor:zoom-out;flex:0 1 auto;min-height:0}
+.lightbox-cap{color:#A3A199;font-size:12px;line-height:1.5;max-width:min(88vw,60ch);text-align:center;text-wrap:balance;flex:none}
+.lightbox-cap[hidden]{display:none}
+.lightbox-close{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.lightbox :focus-visible{outline:1px solid #A3A199;outline-offset:4px}
+html:has(.lightbox[open]){overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .lightbox[open]{animation:lb-in 180ms cubic-bezier(0.22,1,0.36,1) both}
+  .lightbox[open]::backdrop{animation:lb-fade 180ms ease both}
+  @keyframes lb-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+  @keyframes lb-fade{from{opacity:0}to{opacity:1}}
+}
+</style>
+</head>
+<body>
+<div class="read-progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="in">
+    <a class="back" href="../../" aria-label="Antes?, inicio"><span class="arrow" aria-hidden="true">←</span><img class="logo" src="../../assets/logo-antes.svg" alt="Antes?" width="60" height="17"></a>
+    <a class="sub" href="../../#newsletter">Suscribirse</a>
+  </div>
+</header>
+
+<main>
+<article>
+<section class="opener">
+    <div class="head">
+      <p class="tag"><span class="cat">Movilidad</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-11">11 dic 2026</time></p>
+      <h1>Volar a solas</h1>
+      <p class="deck">El Jetson ONE es una aeronave eléctrica para una sola persona que despega y aterriza en vertical, como un helicóptero, gracias a ocho hélices. Está hecha de aluminio y fibra de carbono, pesa 115 kilos con baterías y vuela unos 20 minutos. Cuesta 148.000 dólares sin impuestos, y ya hay 28 entregadas.</p>
+    </div>
+    <figure class="hero vt-jetson-one">
+      <img src="assets/hero.jpg" alt="Un Jetson ONE blanco con piloto vuela a ras de unas dunas de arena al atardecer" width="1280" height="720" fetchpriority="high">
+    </figure>
+    <p class="keyline">Ocho hélices · Unos 20 min de vuelo · 148.000 $ sin impuestos</p>
+    <p class="hero-cap">Un Jetson ONE en vuelo bajo sobre la arena. Imagen: Jetson.</p>
+  </section>
+
+  <div class="article">
+
+    <section>
+      <h2>Un coche de carreras sin suelo</h2>
+      <p>La industria lo llama eVTOL, siglas en inglés de aeronave eléctrica de despegue y aterrizaje vertical. Dicho en llano: un dron lo bastante grande para llevar a una persona dentro. El Jetson ONE tiene una jaula de aluminio que protege al piloto como la célula de un coche de carreras, ocho motores eléctricos con sus ocho hélices en cuatro brazos plegables y un asiento abierto al aire.<sup><a href="#r1">1</a></sup></p>
+      <p>Se pilota con una sola mano, con un mando de cuatro ejes que controla altura y dirección. Un ordenador de vuelo lo mantiene quieto en el aire si se suelta el mando y lo aterriza solo con ayuda de un radar. Jetson asegura que puede seguir volando si falla un motor y que lleva un paracaídas balístico, uno que se dispara con una carga y se abre en un instante.<sup><a href="#r1">1</a></sup> <sup><a href="#r4">4</a></sup></p>
+
+      <figure class="photo bleed">
+        <img src="assets/vuelo.jpg" alt="Dos Jetson ONE blancos con piloto suspendidos en el aire sobre un campo verde, con colinas al fondo" width="2400" height="1600" loading="lazy">
+        <figcaption>Dos Jetson ONE en vuelo estacionario. La empresa fabrica y prueba sus aparatos cerca de Arezzo, en la Toscana. Imagen: Jetson.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Volar sin licencia, solo allí</h2>
+      <p>Su diseño gira en torno a una norma. En Estados Unidos, la regla de la aviación federal para ultraligeros, la llamada Part 103, deja volar sin licencia de piloto, sin matrícula y sin certificado a una aeronave de una plaza que pese menos de 254 libras, unos 115 kilos, y no pase de unos 100 km/h. El Jetson ONE pesa justo 253 libras con baterías y su velocidad está limitada por software a 102 km/h. El margen es de medio kilo.<sup><a href="#r1">1</a></sup> <sup><a href="#r4">4</a></sup></p>
+      <p>A cambio, esa misma norma solo permite volar de día, por ocio o deporte, lejos de ciudades y multitudes. Es una máquina para un rancho, una playa privada o un circuito, no para ir a la oficina. Por eso la policía del campus de la Florida Polytechnic University, que presentó en octubre de 2026 su versión patrulla, Astro, aún esperaba a finales de mes el permiso de la aviación federal para usarla en servicio.<sup><a href="#r4">4</a></sup> <sup><a href="#r5">5</a></sup> <sup><a href="#r9">9</a></sup></p>
+
+      <figure class="photo">
+        <img src="assets/estudio.jpg" alt="Detalle en estudio, sobre fondo negro, de las carcasas blancas y los brazos de fibra de carbono de dos Jetson ONE" width="2400" height="1800" loading="lazy">
+        <figcaption>Carcasas blancas, brazos de fibra de carbono y estructura de aluminio, vistas en estudio. Imagen: Jetson.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>¿Y en España?</h2>
+      <p>Aquí no basta con comprarlo. Como explicaba Motorpasión en noviembre de 2026, un Jetson ONE tendría que encajar como ultraligero según el Real Decreto 765/2022, y solo podría llevarlo un piloto con licencia y certificado médico, y solo para vuelo recreativo. La licencia de ultraligero exige tener 18 años, un curso en una escuela autorizada por la Agencia Estatal de Seguridad Aérea, un examen teórico, una prueba de vuelo y un certificado médico aeronáutico.<sup><a href="#r5">5</a></sup> <sup><a href="#r6">6</a></sup> <sup><a href="#r7">7</a></sup></p>
+      <p>Italia ya ha abierto camino. El 17 de junio de 2026 el Aero Club d'Italia dio al Jetson ONE la primera identificación de ultraligero no experimental para un aparato de este tipo en Europa, también con licencia y certificado médico obligatorios. El primer cliente europeo, el profesor Gabriele Cruciani, de la Universidad de Perugia, ya ha recibido el suyo.<sup><a href="#r3">3</a></sup> <sup><a href="#r4">4</a></sup></p>
+      <p>Y hay españoles esperando. El tablero público de pedidos de Jetson muestra ocho huecos de fabricación reservados para clientes en España: uno en Córdoba, cuatro en Madrid, dos en Barcelona y otro sin ciudad.<sup><a href="#r2">2</a></sup></p>
+
+      <figure class="photo">
+        <img src="assets/prado.jpg" alt="Un Jetson ONE posado sobre un prado de margaritas frente a un edificio de ladrillo con una chimenea alta" width="2400" height="1600" loading="lazy">
+        <figcaption>Un Jetson ONE en tierra. Con los brazos plegados mide menos de un metro de ancho. Imagen: Jetson.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Límites en la práctica</h2>
+      <p>Veinte minutos de vuelo es muy poco. Jetson no publica autonomía en kilómetros ni tiempo de carga. El piloto no puede pesar más de 95 kilos. Y las entregas van lentas: en marzo de 2026 la empresa preveía cien en el año y en octubre hablaba de «hasta 50». A 11 de diciembre de 2026, su tablero marca 28 aparatos entregados de casi 700 reservas.<sup><a href="#r1">1</a></sup> <sup><a href="#r2">2</a></sup> <sup><a href="#r4">4</a></sup></p>
+      <p>El precio también ha subido: unos 92.000 dólares en 2022, 128.000 en 2025 y 148.000 desde noviembre de 2025, unos 133.000 euros al cambio. El paracaídas llegó tarde: hasta 2025 no lo llevaba. Low Altitude Economy no encontró hasta finales de octubre de 2026 ningún accidente, retirada ni sanción, pero es una máquina joven con pocos aparatos volando.<sup><a href="#r4">4</a></sup> <sup><a href="#r5">5</a></sup> <sup><a href="#r8">8</a></sup></p>
+    </section>
+
+    <section>
+      <h2>Acceso y horizonte</h2>
+      <p>Se encarga en la web de Jetson con una entrada de 8.000 dólares que no se devuelve; los otros 140.000 se pagan al recogerlo en fábrica. La producción de 2026 y 2027 está vendida, y un pedido nuevo se entregaría en 2028. Jetson dice haber formado a más de 125 pilotos y que su primer cliente, Palmer Luckey, completó la formación en tierra en menos de una hora.<sup><a href="#r2">2</a></sup> <sup><a href="#r4">4</a></sup></p>
+      <p>No es un coche volador para todos ni lo será pronto. Es algo más modesto y más real: el primer aparato de vuelo personal eléctrico que se compra con tarjeta, se fabrica en serie y se entrega a particulares. Como lo fueron las primeras motos, es caro, corto de autonomía y algo excesivo. Pero cuando volar uno mismo deje de exigir un aeródromo y una licencia de años, este será el objeto que vino «antes».</p>
+    </section>
+
+  </div>
+
+  <div class="wide">
+
+    <section class="balance" aria-labelledby="bal-h">
+      <h2 id="bal-h">Balance</h2>
+      <div class="tabs" role="tablist" aria-label="Balance del Jetson ONE">
+        <button type="button" role="tab" id="tab-pro" aria-controls="pan-pro" aria-selected="true">A favor</button>
+        <button type="button" role="tab" id="tab-con" aria-controls="pan-con" aria-selected="false" tabindex="-1">En contra</button>
+      </div>
+      <div class="cols">
+        <div class="panel pro" id="pan-pro" role="tabpanel" aria-labelledby="tab-pro">
+          <h3>A favor</h3>
+          <ul>
+            <li>Vuelo personal real, ya entregado a clientes, no un prototipo de feria.</li>
+            <li>Muy fácil de pilotar: una mano, vuelo estacionario automático y aterrizaje asistido.</li>
+            <li>Sigue volando si falla un motor y lleva paracaídas balístico.</li>
+            <li>Primer reconocimiento oficial en Europa, en Italia, en junio de 2026.</li>
+          </ul>
+        </div>
+        <div class="panel con" id="pan-con" role="tabpanel" aria-labelledby="tab-con">
+          <h3>En contra</h3>
+          <ul>
+            <li>Unos 20 minutos de vuelo y sin datos de alcance ni de carga.</li>
+            <li>148.000 $ sin impuestos y entrega no antes de 2028.</li>
+            <li>Solo ocio, de día y lejos de zonas pobladas.</li>
+            <li>En España exige licencia de ultraligero y certificado médico.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="wide">
+    <section class="specs" aria-labelledby="specs-h">
+      <div class="gal-head specs-head">
+        <h2 id="specs-h">Ficha técnica</h2>
+        <span class="mono count" aria-live="polite"><span id="spec-now">1</span> / 4</span>
+      </div>
+      <p class="intro">Datos de Jetson salvo indicación, consultados el 11 de diciembre de 2026.</p>
+
+      <div class="track" id="specs-track" tabindex="0" role="group" aria-label="Ficha técnica en cuatro bloques, desliza para ver más">
+        <section class="scard" aria-labelledby="s1">
+          <h3 id="s1">Cuerpo</h3>
+          <dl>
+            <div class="r"><dt>Plazas</dt><dd>1</dd></div>
+            <div class="r"><dt>Peso con baterías</dt><dd>115 kg</dd></div>
+            <div class="r"><dt>Peso sin baterías</dt><dd>55 kg</dd></div>
+            <div class="r"><dt>Medidas</dt><dd>2,70 × 1,60 × 1,12 m</dd></div>
+            <div class="r"><dt>Plegado</dt><dd>98 cm de ancho</dd></div>
+            <div class="r"><dt>Estructura</dt><dd>Aluminio · fibra de carbono</dd></div>
+          </dl>
+        </section>
+        <section class="scard" aria-labelledby="s2">
+          <h3 id="s2">Vuelo</h3>
+          <dl>
+            <div class="r"><dt>Propulsión</dt><dd>8 motores eléctricos<small>Sin escobillas, 8 hélices</small></dd></div>
+            <div class="r"><dt>Autonomía</dt><dd>Unos 20 min</dd></div>
+            <div class="r"><dt>Velocidad</dt><dd>102 km/h<small>Limitada por software</small></dd></div>
+            <div class="r"><dt>Altura de servicio</dt><dd>Unos 300 m sobre el suelo<small>1.000 pies</small></dd></div>
+            <div class="r"><dt>Batería</dt><dd>Iones de litio</dd></div>
+            <div class="r"><dt>Piloto</dt><dd>Hasta 95 kg</dd></div>
+          </dl>
+        </section>
+        <section class="scard" aria-labelledby="s3">
+          <h3 id="s3">Seguridad y normas</h3>
+          <dl>
+            <div class="r"><dt>Mando</dt><dd>Joystick de 4 ejes</dd></div>
+            <div class="r"><dt>Ayudas</dt><dd>Estacionario automático<small>Aterrizaje por radar</small></dd></div>
+            <div class="r"><dt>Emergencia</dt><dd>Paracaídas balístico</dd></div>
+            <div class="r"><dt>Estados Unidos</dt><dd>Part 103<small>Sin licencia, solo ocio y de día</small></dd></div>
+            <div class="r"><dt>Italia</dt><dd>Ultraligero, junio de 2026<small>Con licencia y certificado médico</small></dd></div>
+            <div class="r"><dt>España</dt><dd>Encajaría como ultraligero<small>Licencia y certificado médico</small></dd></div>
+          </dl>
+        </section>
+        <section class="scard" aria-labelledby="s4">
+          <h3 id="s4">Compra</h3>
+          <dl>
+            <div class="r"><dt>Precio</dt><dd>148.000 $<small>Sin impuestos ni otros gastos</small></dd></div>
+            <div class="r"><dt>Entrada</dt><dd>8.000 $<small>No reembolsable</small></dd></div>
+            <div class="r"><dt>Entrega</dt><dd>2028<small>2026 y 2027 vendidos</small></dd></div>
+            <div class="r"><dt>Entregados</dt><dd>28<small>Tablero de pedidos, 11 dic 2026</small></dd></div>
+            <div class="r"><dt>Reservas en España</dt><dd>8 huecos<small>Córdoba, Madrid, Barcelona</small></dd></div>
+          </dl>
+        </section>
+      </div>
+      <div class="dots count" id="spec-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </section>
+
+    <details class="method">
+      <summary class="mono">Método y fuentes</summary>
+      <div class="body">
+        <p>ANTES no ha visto ni pilotado un Jetson ONE. Esta pieza se basa en la web de Jetson y su tablero público de pedidos, consultados el 11 de diciembre de 2026, en la normativa de AESA y el BOE, y en Motorpasión y Low Altitude Economy.</p>
+        <p>Las cifras de entregas cambian a menudo: Low Altitude Economy contaba 27 el 29 de octubre de 2026 y el tablero marca 28 a 11 de diciembre. Jetson ha publicado pesos distintos en su web a lo largo de 2026; usamos los de su ficha técnica actual. Que en España encajaría como ultraligero es la lectura de Motorpasión: AESA no se ha pronunciado sobre este aparato. Una reserva no da permiso para volar en ningún país.</p>
+        <p>Las imágenes son material oficial de Jetson.</p>
+        <ol class="reflist">
+          <li id="r1"><span class="mono">1</span><span><a href="https://jetson.com/jetson-one">Jetson</a>, página y ficha técnica del Jetson ONE</span></li>
+          <li id="r2"><span class="mono">2</span><span><a href="https://jetson.com/order">Jetson</a>, página de pedido y tablero de reservas, consultada el 11 de diciembre de 2026</span></li>
+          <li id="r3"><span class="mono">3</span><span><a href="https://jetson.com/news/europe-certification">Jetson</a>, comunicado sobre la identificación en Italia, 13 de agosto de 2026</span></li>
+          <li id="r4"><span class="mono">4</span><span><a href="https://lowaltitudeeconomy.aero/en/jetson">Low Altitude Economy</a>, precio, ficha y normativa del Jetson ONE, 29 de octubre de 2026</span></li>
+          <li id="r5"><span class="mono">5</span><span><a href="https://www.motorpasion.com/industria/policia-patrulla-dron-monoplaza-pesa-80-kg-alcanza-102-km-h-solo-puede-volar-durante-20-minutos">Motorpasión</a>, Daniel Murias, 2 de noviembre de 2026</span></li>
+          <li id="r6"><span class="mono">6</span><span><a href="https://www.seguridadaerea.gob.es/es/ambitos/licencias-y-medicina-aeronautica/licencias-al-personal-de-vuelo/licencia-de-piloto-de-ulm">AESA</a>, licencia de piloto de ultraligero</span></li>
+          <li id="r7"><span class="mono">7</span><span><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2022-16402">BOE</a>, Real Decreto 765/2022 sobre ultraligeros</span></li>
+          <li id="r8"><span class="mono">8</span><span><a href="https://www.motorpasion.com/videos-de-coches/parece-escena-star-wars-video-hecho-ia-primera-competicion-coches-electricos-voladores-mundo-muy-real">Motorpasión</a>, subida de precio a 148.000 $, 18 de octubre de 2025</span></li>
+          <li id="r9"><span class="mono">9</span><span><a href="https://jetson.com/news/jetson-florida-polytechnic">Jetson</a>, comunicado sobre Florida Polytechnic University, 20 de octubre de 2026</span></li>
+        </ol>
+      </div>
+    </details>
+
+    <nav class="end" aria-label="Navegación entre piezas">
+      <a class="end-next" href="../cortical-cl1/">
+        <span class="end-k">Siguiente · Cortical Labs CL1</span>
+        <span class="end-t">Pensamiento celular <span class="arr" aria-hidden="true">→</span></span>
+      </a>
+      <a class="end-back" href="../../"><span aria-hidden="true">←</span> Volver a portada</a>
+    </nav>
+
+  </div>
+</article>
+</main>
+
+<footer>
+  <img class="foot-logo" src="../../assets/logo-antes-light.svg" alt="Antes?" width="49" height="14">
+</footer>
+
+<script src="../../assets/photo-zoom.js" defer></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  function carousel(track, cardSel, nowEl, dotsEl, prevBtn, nextBtn) {
+    var cards = track.querySelectorAll(cardSel);
+    var dots = dotsEl ? dotsEl.querySelectorAll('i') : [];
+    var idx = 0;
+    function current() {
+      var best = 0, d = Infinity, left = track.scrollLeft;
+      for (var k = 0; k < cards.length; k++) {
+        var diff = Math.abs(cards[k].offsetLeft - cards[0].offsetLeft - left);
+        if (diff < d) { d = diff; best = k; }
+      }
+      if (left + track.clientWidth >= track.scrollWidth - 2) best = cards.length - 1;
+      return best;
+    }
+    function paint() {
+      idx = current();
+      nowEl.textContent = idx + 1;
+      for (var k = 0; k < dots.length; k++) dots[k].className = k === idx ? 'on' : '';
+    }
+    function go(n) {
+      n = Math.max(0, Math.min(cards.length - 1, n));
+      track.scrollTo({ left: cards[n].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+    }
+    track.addEventListener('scroll', paint, { passive: true });
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(idx + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
+    paint();
+  }
+
+  carousel(document.getElementById('specs-track'), '.scard', document.getElementById('spec-now'),
+    document.getElementById('spec-dots'), null, null);
+
+  // Balance: pestañas en móvil, dos columnas en escritorio
+  var tabs = document.querySelectorAll('.tabs [role=tab]');
+  var panels = { 'tab-pro': document.getElementById('pan-pro'), 'tab-con': document.getElementById('pan-con') };
+  function showTab(t) {
+    for (var k = 0; k < tabs.length; k++) {
+      var on = tabs[k] === t;
+      tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[k].tabIndex = on ? 0 : -1;
+      panels[tabs[k].id].hidden = !on;
+    }
+  }
+  for (var j = 0; j < tabs.length; j++) {
+    tabs[j].addEventListener('click', function () { showTab(this); });
+    tabs[j].addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var other = tabs[0] === this ? tabs[1] : tabs[0];
+        showTab(other); other.focus();
+      }
+    });
+  }
+  showTab(tabs[0]);
+})();
+</script>
+</body>
+</html>
