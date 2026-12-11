@@ -179,7 +179,29 @@ footer a{color:#F5F4F0}
   .scard{padding:24px 24px 10px}
   .specs .count{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- transición continua portada ↔ ficha ---------- */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:360ms;animation-timing-function:cubic-bezier(0.22,1,0.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:220ms;animation-timing-function:ease-out}
+::view-transition-image-pair(*){isolation:auto}
+::view-transition-old(*),::view-transition-new(*){mix-blend-mode:normal;height:100%;object-fit:cover}
+.hero.vt-op-xy{view-transition-name:vt-op-xy}
+
+/* ---------- tacto al pulsar ---------- */
+a,button,summary{-webkit-tap-highlight-color:transparent}
+.top a,.end a,.vlink,.article p a,sup a,.reflist a,.method .body p a{transition:opacity 140ms cubic-bezier(0.22,1,0.36,1)}
+.top a:active,.end a:active,.vlink:active,.article p a:active,sup a:active,.reflist a:active,.method .body p a:active{opacity:.65}
+button,.pick button,.tabs button,.gal-tools .arrows button,.method summary{transition:transform 140ms cubic-bezier(0.22,1,0.36,1),opacity .2s,border-color .2s,color .2s,background .2s}
+button:active{transform:scale(0.986)}
+
+/* ---------- hilo de lectura ---------- */
+.read-progress{position:fixed;top:0;left:0;width:100%;height:1.5px;background:var(--ink);opacity:.85;transform-origin:0 50%;transform:scaleX(0);z-index:100;pointer-events:none}
+@supports (animation-timeline:scroll()){
+  @keyframes read-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .read-progress{animation:read-progress linear both;animation-timeline:scroll(root block)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}button:active{transform:none}@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* ---------- OP–XY: placas negras sobre papel ---------- */
 .hero img{object-position:50% 50%;background:#000}
 .photo img,.photo video{background:#000}
@@ -192,6 +214,7 @@ footer a{color:#F5F4F0}
 </style>
 </head>
 <body>
+<div class="read-progress" aria-hidden="true"></div>
 
 <header class="top">
   <div class="in">
@@ -209,7 +232,7 @@ footer a{color:#F5F4F0}
       <h1>Composición en escala de grises</h1>
       <p class="deck">El OP–XY de Teenage Engineering reúne sintetizador, sampler y un secuenciador de dieciséis pistas en un solo instrumento portátil, con batería para dieciséis horas.</p>
     </div>
-    <figure class="hero">
+    <figure class="hero vt-op-xy">
       <img src="assets/hero.jpg" alt="Teenage Engineering OP–XY visto desde arriba sobre fondo negro: pantalla, cuatro encoders y teclas en degradado de grises" width="2048" height="1536" fetchpriority="high">
     </figure>
     <p class="keyline">2.299 € · 900 g · 288 × 102 × 29 mm</p>

@@ -194,7 +194,29 @@ footer a{color:#F5F4F0}
   .scard{padding:24px 24px 10px}
   .specs .count{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- transición continua portada ↔ ficha ---------- */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:360ms;animation-timing-function:cubic-bezier(0.22,1,0.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:220ms;animation-timing-function:ease-out}
+::view-transition-image-pair(*){isolation:auto}
+::view-transition-old(*),::view-transition-new(*){mix-blend-mode:normal;height:100%;object-fit:cover}
+.hero.vt-1x-neo{view-transition-name:vt-1x-neo}
+
+/* ---------- tacto al pulsar ---------- */
+a,button,summary{-webkit-tap-highlight-color:transparent}
+.top a,.end a,.vlink,.article p a,sup a,.reflist a,.method .body p a{transition:opacity 140ms cubic-bezier(0.22,1,0.36,1)}
+.top a:active,.end a:active,.vlink:active,.article p a:active,sup a:active,.reflist a:active,.method .body p a:active{opacity:.65}
+button,.pick button,.tabs button,.gal-tools .arrows button,.method summary{transition:transform 140ms cubic-bezier(0.22,1,0.36,1),opacity .2s,border-color .2s,color .2s,background .2s}
+button:active{transform:scale(0.986)}
+
+/* ---------- hilo de lectura ---------- */
+.read-progress{position:fixed;top:0;left:0;width:100%;height:1.5px;background:var(--ink);opacity:.85;transform-origin:0 50%;transform:scaleX(0);z-index:100;pointer-events:none}
+@supports (animation-timeline:scroll()){
+  @keyframes read-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .read-progress{animation:read-progress linear both;animation-timeline:scroll(root block)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}button:active{transform:none}@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* ---------- acabados en dos vistas (fichas v3) ---------- */
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0 6px}
 .vgrid .lab{display:flex;flex-direction:column;gap:0;color:var(--stone)}
@@ -207,6 +229,7 @@ footer a{color:#F5F4F0}
 </style>
 </head>
 <body>
+<div class="read-progress" aria-hidden="true"></div>
 
 <header class="top">
   <div class="in">
@@ -223,7 +246,7 @@ footer a{color:#F5F4F0}
       <h1>Presencia prestada</h1>
       <p class="deck">1X presenta NEO como el primer humanoide doméstico listo para el consumidor. Mide 1,68 metros, pesa 30 kilos y viste un traje de punto. Lo que todavía no sabe hacer lo guía, a distancia, un empleado de la empresa.</p>
     </div>
-    <figure class="hero">
+    <figure class="hero vt-1x-neo">
       <img src="assets/hero.jpg" alt="Hombre mayor con jersey de punto que rodea con el brazo los hombros de un NEO de color crudo, sobre fondo azul grisáceo" width="2400" height="1600" fetchpriority="high">
     </figure>
     <p class="keyline">20.000 $ en propiedad · 499 $ al mes · Reserva de 200 $</p>

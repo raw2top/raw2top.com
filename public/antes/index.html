@@ -132,7 +132,26 @@ footer a{color:#F5F4F0}
   #newsletter-form{margin-top:0}
   .news .col-b{align-self:end}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- transición continua portada ↔ ficha ---------- */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:360ms;animation-timing-function:cubic-bezier(0.22,1,0.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:220ms;animation-timing-function:ease-out}
+::view-transition-image-pair(*){isolation:auto}
+::view-transition-old(*),::view-transition-new(*){mix-blend-mode:normal;height:100%;object-fit:cover}
+.lead-photo.vt-even-g2{view-transition-name:vt-even-g2}
+.row.vt-1x-neo .ph{view-transition-name:vt-1x-neo}
+.row.vt-oka-mori .ph{view-transition-name:vt-oka-mori}
+.row.vt-op-xy .ph{view-transition-name:vt-op-xy}
+.row.vt-light-phone-iii .ph{view-transition-name:vt-light-phone-iii}
+
+/* ---------- tacto al pulsar ---------- */
+a,button{-webkit-tap-highlight-color:transparent}
+.lead-photo,.row,#newsletter-form button{transition:transform 140ms cubic-bezier(0.22,1,0.36,1),opacity .2s}
+.lead-photo:active,.row:active,#newsletter-form button:active{transform:scale(0.986)}
+.top a,.more,.lead-link{transition:opacity 140ms cubic-bezier(0.22,1,0.36,1)}
+.top a:active,.more:active,.lead-link:active{opacity:.65}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.lead-photo:active,.row:active,#newsletter-form button:active{transform:none}@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
@@ -145,7 +164,7 @@ footer a{color:#F5F4F0}
 
 <main>
 <section class="wrap lead" aria-labelledby="lead-title">
-  <a class="lead-photo" href="piezas/even-g2/" tabindex="-1" aria-hidden="true">
+  <a class="lead-photo vt-even-g2" href="piezas/even-g2/" tabindex="-1" aria-hidden="true">
     <img src="assets/g2-retrato.jpg" alt="" width="1800" height="1013" fetchpriority="high">
   </a>
   <div class="lead-copy">
@@ -162,7 +181,7 @@ footer a{color:#F5F4F0}
     <span class="mono">De más reciente a más antigua</span>
   </div>
 
-  <a class="row" href="piezas/1x-neo/">
+  <a class="row vt-1x-neo" href="piezas/1x-neo/">
     <div class="ph"><img src="assets/neo.jpg" alt="NEO, de 1X, junto a un hombre mayor que le rodea el hombro con el brazo" width="945" height="630" loading="lazy"></div>
     <p class="meta">1X NEO</p>
     <div class="txt">
@@ -172,7 +191,7 @@ footer a{color:#F5F4F0}
     </div>
   </a>
 
-  <a class="row" href="piezas/oka-mori/">
+  <a class="row vt-oka-mori" href="piezas/oka-mori/">
     <div class="ph"><img src="assets/mori.jpg" alt="Cuatro unidades de Mori, de OKA, en distintos colores sobre una repisa junto a una ventana" width="1116" height="744" loading="lazy"></div>
     <p class="meta">OKA Mori</p>
     <div class="txt">
@@ -182,7 +201,7 @@ footer a{color:#F5F4F0}
     </div>
   </a>
 
-  <a class="row" href="piezas/op-xy/">
+  <a class="row vt-op-xy" href="piezas/op-xy/">
     <div class="ph"><img src="assets/opxy.jpg" alt="OP–XY, de Teenage Engineering, visto desde arriba sobre fondo negro" width="1400" height="933" loading="lazy"></div>
     <p class="meta">Teenage Engineering <span class="nw">OP–XY</span></p>
     <div class="txt">
@@ -192,7 +211,7 @@ footer a{color:#F5F4F0}
     </div>
   </a>
 
-  <a class="row" href="piezas/light-phone-iii/">
+  <a class="row vt-light-phone-iii" href="piezas/light-phone-iii/">
     <div class="ph"><img src="assets/lp3.jpg" alt="Light Phone III, de Light, visto de frente sobre fondo gris claro" width="1400" height="933" loading="lazy"></div>
     <p class="meta">Light Phone III</p>
     <div class="txt">
