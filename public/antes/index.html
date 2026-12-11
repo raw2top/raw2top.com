@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANTES · Archivo de robótica y hardware singular</title>
-<meta name="description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Último: Even G2, texto en suspensión.">
+<meta name="description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Último: Sigma BF, siete horas de aluminio.">
 <meta name="theme-color" content="#F5F4F0">
 <link rel="canonical" href="https://raw2top.com/antes/">
 <meta property="og:type" content="website">
@@ -12,16 +12,16 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://raw2top.com/antes/">
 <meta property="og:title" content="Antes? · Robótica y hardware singular">
-<meta property="og:description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Último: Even G2, texto en suspensión.">
-<meta property="og:image" content="https://raw2top.com/antes/assets/g2-retrato.jpg">
-<meta property="og:image:width" content="1800">
-<meta property="og:image:height" content="1013">
-<meta property="og:image:alt" content="Even G2 sobre fondo gris, la pieza destacada de Antes?">
+<meta property="og:description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Último: Sigma BF, siete horas de aluminio.">
+<meta property="og:image" content="https://raw2top.com/antes/assets/sigma-bf-hero.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1600">
+<meta property="og:image:alt" content="Dos Sigma BF negras con objetivo sobre fondo gris claro, la pieza destacada de Antes?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Antes? · Robótica y hardware singular">
-<meta name="twitter:description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Último: Even G2, texto en suspensión.">
-<meta name="twitter:image" content="https://raw2top.com/antes/assets/g2-retrato.jpg">
-<meta name="twitter:image:alt" content="Even G2 sobre fondo gris, la pieza destacada de Antes?">
+<meta name="twitter:description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Último: Sigma BF, siete horas de aluminio.">
+<meta name="twitter:image" content="https://raw2top.com/antes/assets/sigma-bf-hero.jpg">
+<meta name="twitter:image:alt" content="Dos Sigma BF negras con objetivo sobre fondo gris claro, la pieza destacada de Antes?">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/InstrumentSerif.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/InterTight.ttf" as="font" type="font/ttf" crossorigin>
@@ -62,7 +62,7 @@ button,input{font:inherit;color:inherit}
 /* ---------- apertura (portada) ---------- */
 .lead{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy";padding-top:0}
 .lead-photo{display:block;grid-area:photo;margin:0 calc(var(--pad) * -1);overflow:hidden;background:var(--plate)}
-.lead-photo img{aspect-ratio:1/1;object-fit:cover;object-position:47% 30%}
+.lead-photo img{aspect-ratio:1/1;object-fit:cover;object-position:50% 50%}
 .lead-copy{grid-area:copy;padding-top:16px}
 .lead-name{margin-bottom:8px;color:var(--stone);font-family:var(--sans);font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:0;text-transform:none}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,10.8vw,60px);line-height:1.0;letter-spacing:-.02em;text-wrap:balance}
@@ -75,7 +75,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,10.8vw,60px);li
 h1{text-wrap:pretty}
 .bk-d{display:none}
 @media (min-width:600px) and (max-width:899px){
-  .lead-photo img{aspect-ratio:3/2;object-position:50% 26%}
+  .lead-photo img{aspect-ratio:3/2;object-position:50% 50%}
   h1{font-size:clamp(54px,5.2vw,74px)}
 }
 .lead a:focus-visible,.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -133,7 +133,7 @@ footer a{color:#F5F4F0}
   h1{font-size:clamp(54px,5.2vw,74px);line-height:0.98}
   .lead-copy{padding-top:0}
   .lead-photo{margin:0}
-  .lead-photo img{aspect-ratio:1/1;object-position:50% 30%}
+  .lead-photo img{aspect-ratio:1/1;object-position:50% 50%}
   .deck{font-size:21px;margin-top:28px}
   .byline{margin-top:28px}
   .archive{margin-top:104px;padding-top:56px}
@@ -155,7 +155,8 @@ footer a{color:#F5F4F0}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:220ms;animation-timing-function:ease-out}
 ::view-transition-image-pair(*){isolation:auto}
 ::view-transition-old(*),::view-transition-new(*){mix-blend-mode:normal;height:100%;object-fit:cover}
-.lead-photo.vt-even-g2{view-transition-name:vt-even-g2}
+.lead-photo.vt-sigma{view-transition-name:vt-sigma}
+.row.vt-even-g2 .ph{view-transition-name:vt-even-g2}
 .row.vt-1x-neo .ph{view-transition-name:vt-1x-neo}
 .row.vt-oka-mori .ph{view-transition-name:vt-oka-mori}
 .row.vt-op-xy .ph{view-transition-name:vt-op-xy}
@@ -180,14 +181,14 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 <main>
 <section class="wrap lead" aria-labelledby="lead-title">
-  <a class="lead-photo vt-even-g2" href="piezas/even-g2/" tabindex="-1" aria-hidden="true">
-    <img src="assets/g2-retrato.jpg" alt="" width="1800" height="1013" fetchpriority="high">
+  <a class="lead-photo vt-sigma" href="piezas/sigma-bf/" tabindex="-1" aria-hidden="true">
+    <img src="assets/sigma-bf-hero.jpg" alt="" width="2400" height="1600" fetchpriority="high">
   </a>
   <div class="lead-copy">
-    <p class="lead-name">Even G2</p>
-    <h1 id="lead-title"><a class="lead-link" href="piezas/even-g2/">Texto en suspensión</a></h1>
-    <p class="deck">Even Realities ha quitado la cámara y los altavoces de sus G2. Lo que queda pesa 36 gramos, admite graduación y proyecta texto verde ante la vista sin que nadie alrededor lo perciba.</p>
-    <p class="byline"><time datetime="2026-12-10">10 dic 2026</time><span class="sep" aria-hidden="true">·</span><span>Óptica</span><span class="sep" aria-hidden="true">·</span><a class="more" href="piezas/even-g2/">Leer →</a></p>
+    <p class="lead-name">Sigma BF</p>
+    <h1 id="lead-title"><a class="lead-link" href="piezas/sigma-bf/">Siete horas de aluminio</a></h1>
+    <p class="deck">La cámara Sigma BF tarda siete horas en tallarse a partir de un solo bloque de aluminio. Dentro lleva un sensor de formato completo de 24,6 megapíxeles y 230 GB de memoria; fuera, tres botones, un dial y ninguna rueda de modos ni ranura para tarjetas.</p>
+    <p class="byline"><time datetime="2026-12-11">11 dic 2026</time><span class="sep" aria-hidden="true">·</span><span>Fotografía</span><span class="sep" aria-hidden="true">·</span><a class="more" href="piezas/sigma-bf/">Leer →</a></p>
   </div>
 </section>
 
@@ -196,6 +197,16 @@ a,button{-webkit-tap-highlight-color:transparent}
     <h2 id="arc-title">Archivo</h2>
     <span class="mono">De más reciente a más antigua</span>
   </div>
+
+  <a class="row vt-even-g2" href="piezas/even-g2/">
+    <div class="ph"><img src="assets/g2-retrato.jpg" alt="Hombre con unas Even G2 de montura redondeada en acabado marrón, sobre fondo gris" width="1800" height="1013" loading="lazy"></div>
+    <p class="meta">Even G2</p>
+    <div class="txt">
+      <h3>Texto en suspensión</h3>
+      <p>Pesan 36 gramos, no llevan cámara ni altavoces y proyectan texto verde ante la vista. Desde 699 €, con graduación.</p>
+      <p class="foot"><span>Óptica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-10">10 dic 2026</time></p>
+    </div>
+  </a>
 
   <a class="row vt-1x-neo" href="piezas/1x-neo/">
     <div class="ph"><img src="assets/neo.jpg" alt="NEO, de 1X, junto a un hombre mayor que le rodea el hombro con el brazo" width="945" height="630" loading="lazy"></div>
