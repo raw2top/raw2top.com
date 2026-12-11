@@ -204,9 +204,11 @@ footer a{color:#F5F4F0}
 .photo video.v169{aspect-ratio:16/9}
 @media (min-width:900px){.vgrid .lab{flex-direction:row;justify-content:space-between;gap:8px}}
 .sw-pebble{background:#e3e1dd}.sw-moss{background:#dfe3c6}.sw-fog{background:#c6dcf0}.sw-timber{background:#a8968a}
+.touch-ripple-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
 </style>
 </head>
 <body>
+<canvas class="touch-ripple-layer" aria-hidden="true"></canvas>
 
 <header class="top">
   <div class="in">
@@ -538,5 +540,6 @@ footer a{color:#F5F4F0}
   showTab(tabs[0]);
 })();
 </script>
+<script src="/antes/assets/touch-ripple.js" defer></script>
 </body>
 </html>
