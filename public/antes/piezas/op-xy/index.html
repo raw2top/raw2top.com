@@ -160,21 +160,16 @@ sup a{font-family:var(--mono);color:var(--stone);border:0!important;padding:0 2p
 .reflist li>span:first-child{color:var(--stone);min-width:1em}
 .reflist a,.method .body p a{border-bottom:1px solid var(--rule-strong)}
 :target{scroll-margin-top:24px}
-.end{margin-top:56px;padding-bottom:64px;display:flex;justify-content:space-between;align-items:baseline;gap:28px 24px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:28px}
-.end-back{color:var(--stone);font-size:14.5px;line-height:1.4;white-space:nowrap;transition:color 160ms cubic-bezier(0.22,1,0.36,1),opacity 140ms cubic-bezier(0.22,1,0.36,1)}
-.end-back:hover{color:var(--ink)}
-.end-next{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:6px;max-width:100%;min-width:0}
-.end-k{color:var(--stone);font-size:12.5px;line-height:1.4;letter-spacing:0}
+.end{margin-top:56px;padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid var(--rule)}
+.end-next{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;max-width:100%;min-width:0}
+.end-k{color:var(--stone);font-family:var(--sans);font-weight:400;font-size:12.5px;line-height:1.4;letter-spacing:0}
 .end-t{font-family:var(--serif);font-weight:400;font-size:clamp(24px,6.4vw,30px);line-height:1.12;letter-spacing:-.01em;color:var(--ink);text-wrap:balance;transition:opacity 160ms cubic-bezier(0.22,1,0.36,1)}
 .end-t .arr{display:inline-block;font-family:var(--sans);font-size:.72em;vertical-align:.08em;margin-left:.18em;transition:transform 180ms cubic-bezier(0.22,1,0.36,1)}
 .end-next:hover .end-t{opacity:.62}
 .end-next:hover .end-t .arr{transform:translateX(3px)}
+.end-back{margin-top:22px;color:var(--stone);font-family:var(--sans);font-size:13px;line-height:1.4;white-space:nowrap;transition:color 160ms cubic-bezier(0.22,1,0.36,1),opacity 140ms cubic-bezier(0.22,1,0.36,1)}
+.end-back:hover{color:var(--ink)}
 .end a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-@media (max-width:599px){
-  .end{flex-direction:column;align-items:stretch;gap:26px}
-  .end-back{align-self:flex-start}
-  .end-next{align-self:flex-end;max-width:30ch}
-}
 footer{background:var(--ink);border-top:0;padding:18px var(--pad);display:flex;justify-content:center;align-items:center}
 footer .foot-logo{display:block;height:14px;width:auto;opacity:.85}
 footer a{color:#F5F4F0}
@@ -496,11 +491,11 @@ html:has(.lightbox[open]){overflow:hidden}
     </details>
 
     <nav class="end" aria-label="Navegación entre piezas">
-      <a class="end-back" href="../../"><span aria-hidden="true">←</span> Volver al archivo</a>
       <a class="end-next" href="../light-phone-iii/">
-        <span class="end-k">Siguiente</span>
+        <span class="end-k">Siguiente · Light Phone III</span>
         <span class="end-t">Elogio de la resta <span class="arr" aria-hidden="true">→</span></span>
       </a>
+      <a class="end-back" href="../../"><span aria-hidden="true">←</span> Volver a portada</a>
     </nav>
 
   </div>
