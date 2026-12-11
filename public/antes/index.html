@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANTES · Archivo de robótica y hardware singular</title>
-<meta name="description" content="Robótica y hardware singular, publicados solo cuando algo merece la pena. Último: Even G2, texto en suspensión.">
+<meta name="description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Último: Even G2, texto en suspensión.">
 <meta name="theme-color" content="#F5F4F0">
 <link rel="canonical" href="https://raw2top.com/antes/">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -89,6 +89,7 @@ h1{text-wrap:pretty}
 .news-wrap{margin-top:88px;scroll-margin-top:24px;max-width:none;padding:0;background:var(--ink);color:var(--paper)}
 .news{max-width:1240px;margin:0 auto;padding:56px var(--pad) 64px}
 .news .mono{color:#A3A199}
+.news .say .say-logo{display:inline-block;width:auto;height:.73em;vertical-align:0;margin:0 .04em}
 .news .say{font-family:var(--serif);font-weight:400;font-size:clamp(30px,8vw,46px);line-height:1.1;letter-spacing:-.01em;margin-top:14px;max-width:20ch;text-wrap:balance;color:#F5F4F0}
 #newsletter-form{display:flex;flex-direction:column;gap:10px;margin-top:28px;max-width:520px}
 #newsletter-form input{width:100%;height:52px;padding:0 16px;border:1px solid rgba(245,244,240,.24);border-radius:2px;background:rgba(245,244,240,.06);color:#F5F4F0;font-size:16px;caret-color:#F5F4F0;transition:border-color .2s}
@@ -102,8 +103,10 @@ h1{text-wrap:pretty}
 .fine.is-ok{color:#F5F4F0}
 .fine.is-error{color:#F2A896}
 
-footer{background:var(--ink);border-top:1px solid rgba(245,244,240,.12);padding:17px var(--pad) 18px;display:flex;justify-content:center;align-items:center}
+footer{background:var(--ink);border-top:1px solid rgba(245,244,240,.12);padding:17px var(--pad) 18px;display:flex;gap:11px;justify-content:center;align-items:center}
 footer .foot-logo{display:block;height:14px;width:auto;opacity:.85}
+footer .foot-sep{font-family:var(--sans);font-size:12px;line-height:1;color:rgba(245,244,240,.28);transform:translateY(-.5px)}
+footer .foot-since{font-family:var(--sans);font-size:12px;font-weight:400;line-height:1;letter-spacing:.01em;color:rgba(245,244,240,.5);transform:translateY(.5px)}
 footer a{color:#F5F4F0}
 
 /* ---------- escritorio ---------- */
@@ -226,20 +229,22 @@ a,button{-webkit-tap-highlight-color:transparent}
 <section class="wrap news-wrap" id="newsletter" aria-labelledby="news-title"><div class="news">
   <div class="col-a">
     <p class="mono">Suscripción</p>
-    <h2 class="say" id="news-title">Una edición al mes con todo lo publicado en Antes?.</h2>
+    <h2 class="say" id="news-title">Lee <img class="say-logo" src="assets/logo-antes-light.svg" alt="Antes?" width="105" height="30"> una vez al mes.</h2>
   </div>
   <div class="col-b">
     <form id="newsletter-form" novalidate>
       <input type="email" placeholder="Tu correo electrónico" aria-label="Correo electrónico" autocomplete="email" required>
       <button type="submit">Suscribirme</button>
     </form>
-    <p class="fine" id="newsletter-msg" role="status" aria-live="polite">Lo mejor del mes en un solo correo, más dos o tres apuntes breves que no salen en portada.</p>
+    <p class="fine" id="newsletter-msg" role="status" aria-live="polite">Todo lo publicado, más notas exclusivas.</p>
   </div>
 </div></section>
 </main>
 
 <footer>
   <img class="foot-logo" src="assets/logo-antes-light.svg" alt="Antes?" width="49" height="14">
+  <span class="foot-sep" aria-hidden="true">·</span>
+  <span class="foot-since">Desde 2027</span>
 </footer>
 <script src="assets/newsletter.js"></script>
 </body>
