@@ -260,7 +260,7 @@ figure img.zoomable:focus-visible{outline:2px solid var(--ink);outline-offset:3p
 .lightbox img{display:block;width:auto;height:auto;max-width:min(94vw,1280px);max-height:88vh;object-fit:contain;cursor:zoom-out;flex:0 1 auto;min-height:0}
 .lightbox-cap{color:#A3A199;font-size:12px;line-height:1.5;max-width:min(88vw,60ch);text-align:center;text-wrap:balance;flex:none}
 .lightbox-cap[hidden]{display:none}
-.lightbox-close{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.lightbox-close{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:3;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:1px solid rgba(245,244,240,.38);border-radius:50%;background:rgba(17,17,16,.78);color:#F5F4F0;font:300 30px/1 var(--sans);cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .2s,border-color .2s}.lightbox-close:hover{background:rgba(245,244,240,.16);border-color:rgba(245,244,240,.7)}
 .lightbox :focus-visible{outline:1px solid #A3A199;outline-offset:4px}
 html:has(.lightbox[open]){overflow:hidden}
 @media (prefers-reduced-motion:no-preference){

@@ -21,7 +21,8 @@
   var close = document.createElement('button');
   close.type = 'button';
   close.className = 'lightbox-close';
-  close.textContent = 'Cerrar foto ampliada';
+  close.textContent = '×';
+  close.setAttribute('aria-label', 'Cerrar foto ampliada');
   dlg.appendChild(big);
   dlg.appendChild(cap);
   dlg.appendChild(close);
