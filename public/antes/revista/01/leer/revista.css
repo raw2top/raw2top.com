@@ -40,6 +40,11 @@
 }
 
 :root {
+  --radio-pequeno:6px;
+  --radio-control:10px;
+  --radio-foto:12px;
+  --radio-grande:18px;
+  --radio-circulo:50%;
   --paper: #F5F3EE;
   --paper-sand: #ECE6DA;
   --paper-porcelain: #ECEFF1;
@@ -166,7 +171,7 @@ button {
   letter-spacing: 0.03em;
   padding: 5px 11px;
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius:var(--radio-control);
   background: transparent;
   color: var(--ink);
   transition: background 0.15s, color 0.15s;
@@ -217,7 +222,7 @@ button {
   letter-spacing: 0.03em;
   padding: 7px 14px;
   border: 1px solid rgba(245, 243, 238, 0.28);
-  border-radius: 2px;
+  border-radius:var(--radio-control);
   color: var(--paper);
 }
 
@@ -249,7 +254,7 @@ button {
   background: rgba(245, 243, 238, 0.1);
   color: var(--paper);
   border: 1px solid rgba(245, 243, 238, 0.25);
-  border-radius: 2px;
+  border-radius:var(--radio-control);
   padding: 6px 8px;
   max-width: 240px;
 }
@@ -1551,4 +1556,11 @@ button {
     break-after: auto;
     page-break-after: auto;
   }
+}
+
+/* ---------- esquinas suaves ---------- */
+@media screen{
+  .reader-btn,.nav-btn,.nav-select{border-radius:var(--radio-control)}
+  .reader-back:focus-visible{border-radius:var(--radio-pequeno)}
+  .mag-page{border-radius:0}
 }
