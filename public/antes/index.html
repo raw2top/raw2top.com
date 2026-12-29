@@ -216,6 +216,55 @@ a,button{-webkit-tap-highlight-color:transparent}
 .edicion-link.primario,#newsletter-form input,#newsletter-form button{border-radius:var(--radio-control)}
 .edicion-media,.edicion-media img{border-radius:0}
 .row:focus-visible{border-radius:var(--radio-foto)}
+
+/* ---------- archivo: prueba de fichas estilo Apple ---------- */
+.archive{position:relative;--radio-ficha:20px;--acento-ficha:#B54712}
+.archive .arc-track{position:relative;display:flex;align-items:stretch;gap:12px;margin:0 calc(var(--pad) * -1);padding:28px var(--pad) 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.archive .arc-track::-webkit-scrollbar{display:none}
+.archive .arc-track:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.archive .row{position:relative;display:flex;flex-direction:column;align-items:stretch;flex:0 0 85vw;min-width:0;padding:0;border:0;border-radius:var(--radio-ficha);overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(17,17,16,.025),0 10px 28px rgba(17,17,16,.065);scroll-snap-align:start;scroll-snap-stop:always;-webkit-tap-highlight-color:transparent}
+.archive .row .ph{width:100%;flex:none;aspect-ratio:4/3;border-radius:0;overflow:hidden;background:var(--plate)}
+.archive .row .ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.archive .row .txt{width:100%;display:flex;flex:1;flex-direction:column;padding:24px}
+.archive .row .card-cat{margin:0;color:var(--acento-ficha);font-family:var(--sans);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:0}
+.archive .row h3{margin:5px 0 0;font-family:var(--sans);font-size:23px;font-weight:600;line-height:1.17;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.archive .row:hover h3{text-decoration:none}
+.archive .row .meta{display:block;margin:9px 0 0;color:var(--stone);font-family:var(--sans);font-size:15px;font-weight:400;line-height:1.4}
+.archive .row .foot{width:100%;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:28px;color:var(--stone);font-size:14px;line-height:1.4}
+.archive .row .foot time{color:#3d3c39}
+.archive svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.archive .row .card-go{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:var(--radio-circulo);background:#f0f0ee;color:#555550;transition:background .18s,color .18s}
+.archive .row .card-go svg{width:15px;height:15px}
+.archive .row:focus-visible{border-radius:var(--radio-ficha);outline:3px solid var(--ink);outline-offset:-5px}
+.archive .arc-controls{display:flex;justify-content:flex-end;gap:12px;margin-top:8px}
+.archive .arc-controls[hidden]{display:none}
+.archive .arc-controls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--radio-circulo);background:#e5e4df;color:#3d3c39;cursor:pointer;transition:background .18s,opacity .18s}
+.archive .arc-controls button[aria-disabled="true"]{opacity:.38;cursor:default}
+.archive .arc-controls button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.archive .arc-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:899px){
+  .archive .row:last-child{margin-right:max(0px,calc(15vw - 2 * var(--pad)))}
+}
+@media (min-width:600px) and (max-width:899px){
+  .archive .row{flex-basis:66%}
+  .archive .row:last-child{margin-right:max(0px,calc(34% - var(--pad)))}
+}
+@media (min-width:900px){
+  .archive{--radio-ficha:24px}
+  .archive .arc-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:36px 0 0;overflow:visible;scroll-snap-type:none}
+  .archive .row{width:auto;flex:initial}
+  .archive .row .txt{padding:28px}
+  .archive .arc-controls{display:none!important}
+  .archive .row:focus-visible{outline-offset:4px}
+}
+@media (hover:hover){
+  .archive .row:hover .card-go{background:var(--ink);color:#fff}
+  .archive .arc-controls button:hover:not([aria-disabled="true"]){background:#d8d7d1}
+}
+@media (prefers-reduced-motion:reduce){
+  .archive .arc-track{scroll-behavior:auto}
+  .archive .row,.archive .row:active,.archive .card-go,.archive .arc-controls button{transition:none!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -253,96 +302,94 @@ a,button{-webkit-tap-highlight-color:transparent}
     <span class="mono">De más reciente a más antigua</span>
   </div>
 
-  <a class="row vt-uni-doggie" href="piezas/uni-doggie/">
-    <div class="ph"><img src="piezas/uni-doggie/assets/bufanda.jpg" alt="El UNI-DOGGIE, un perro robot blanco de Unitree, sentado sobre una mesa con una bufanda a cuadros" width="1280" height="770" loading="lazy"></div>
-    <p class="meta">UNI-DOGGIE</p>
-    <div class="txt">
-      <h3>Compañía de edición limitada</h3>
-      <p>Un perro robot de compañía y colección creado por Unitree y Star Plus Legend. Precio anunciado: 43.900 yuanes. Todavía no se vende en España.</p>
-      <p class="foot"><span>Robótica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-28">28 dic 2026</time></p>
-    </div>
-  </a>
-
-  <a class="row vt-uscan" href="piezas/u-scan/">
-    <div class="ph"><img src="assets/u-scan-hero.jpg" alt="El Withings U-Scan, un disco blanco en forma de guijarro, colgado del borde interior de un inodoro de porcelana" width="1800" height="1200" loading="lazy"></div>
-    <p class="meta">Withings U-Scan</p>
-    <div class="txt">
-      <h3>Laboratorio en porcelana</h3>
-      <p>Un laboratorio de análisis de orina que se cuelga por dentro del inodoro y manda el resultado al móvil por wifi. Desde 327,95 €.</p>
-      <p class="foot"><span>Salud doméstica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-22">22 dic 2026</time></p>
-    </div>
-  </a>
-
-  <a class="row vt-hypershell" href="piezas/hypershell/">
-    <div class="ph"><img src="assets/hypershell-hero.jpg" alt="Un hombre mayor cruza un paso de cebra con un exoesqueleto Hypershell X abrochado a la cintura y a los muslos" width="1600" height="1600" loading="lazy"></div>
-    <p class="meta">Hypershell X</p>
-    <div class="txt">
-      <h3>La cuesta más corta</h3>
-      <p>Un exoesqueleto con dos motores que se abrocha a la cintura y a los muslos y empuja las piernas al andar o subir cuestas. Desde 999 €.</p>
-      <p class="foot"><span>Biónica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-17">17 dic 2026</time></p>
-    </div>
-  </a>
-
-  <a class="row vt-wolf-ranch" href="piezas/wolf-ranch/">
-    <div class="ph"><img src="assets/wolf-ranch-hero.jpg" alt="Salón de una casa de Wolf Ranch con paredes blancas de hormigón impreso en franjas horizontales" width="1800" height="1125" loading="lazy"></div>
-    <p class="meta">ICON Wolf Ranch</p>
-    <div class="txt">
-      <h3>Muros de pana</h3>
-      <p>Cien casas impresas en 3D en Texas, con paredes de hormigón levantadas capa a capa por impresoras robóticas. Ya tienen familias dentro.</p>
-      <p class="foot"><span>Habitar</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-11">11 dic 2026</time></p>
-    </div>
-  </a>
-
-  <a class="row vt-jetson-one" href="piezas/jetson-one/">
-    <div class="ph"><img src="assets/jetson-one-hero.jpg" alt="Un Jetson ONE con piloto vuela a ras de unas dunas al atardecer" width="1152" height="720" loading="lazy"></div>
-    <p class="meta">Jetson ONE</p>
-    <div class="txt">
-      <h3>Volar a solas</h3>
-      <p>Aeronave eléctrica de una plaza que despega en vertical con ocho hélices. 115 kg y unos 20 minutos de vuelo. 148.000 $ sin impuestos.</p>
-      <p class="foot"><span>Movilidad</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-11">11 dic 2026</time></p>
-    </div>
-  </a>
-
-  <a class="row vt-cl1" href="piezas/cortical-cl1/">
-    <div class="ph"><img src="assets/cl1-hero.jpg" alt="Cortical Labs CL1 con la tapa abierta: tubos, bombas y el módulo del chip en una carcasa blanca" width="1800" height="1125" loading="lazy"></div>
-    <p class="meta">Cortical Labs CL1</p>
-    <div class="txt">
-      <h3>Pensamiento celular</h3>
-      <p>Un ordenador que calcula con unas 200.000 neuronas humanas vivas sobre un chip de silicio. Las mantiene con vida hasta seis meses.</p>
-      <p class="foot"><span>Computación biológica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-11">11 dic 2026</time></p>
-    </div>
-  </a>
-
-  <a class="row vt-even-g2" href="piezas/even-g2/">
-    <div class="ph"><img src="assets/g2-retrato.jpg" alt="Hombre con unas Even G2 de montura redondeada en acabado marrón, sobre fondo gris" width="1800" height="1013" loading="lazy"></div>
-    <p class="meta">Even G2</p>
-    <div class="txt">
-      <h3>Texto en suspensión</h3>
-      <p>36 gramos, sin cámara ni altavoces y con graduación. Proyectan texto verde que solo ve quien las lleva. Desde 699 €.</p>
-      <p class="foot"><span>Óptica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-10">10 dic 2026</time></p>
-    </div>
-  </a>
-
-  <a class="row vt-1x-neo" href="piezas/1x-neo/">
-    <div class="ph"><img src="assets/neo.jpg" alt="NEO, de 1X, junto a un hombre mayor que le rodea el hombro con el brazo" width="945" height="630" loading="lazy"></div>
-    <p class="meta">1X NEO</p>
-    <div class="txt">
-      <h3>Presencia prestada</h3>
-      <p>Mide 1,68 m, pesa 30 kg y viste un traje de punto. Cuesta 20.000 $ o 499 $ al mes en acceso anticipado, sin entregas documentadas todavía; en España, no antes de 2027.</p>
-      <p class="foot"><span>Robótica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-07">7 dic 2026</time></p>
-    </div>
-  </a>
-
-  <a class="row vt-oka-mori" href="piezas/oka-mori/">
-    <div class="ph"><img src="assets/mori.jpg" alt="Cuatro unidades de Mori, de OKA, en distintos colores sobre una repisa junto a una ventana" width="1116" height="744" loading="lazy"></div>
-    <p class="meta">OKA Mori</p>
-    <div class="txt">
-      <h3>Silencio con pulso</h3>
-      <p>Entre 26 y 30 cm y 2,5 kg. No habla y responde con luz, sonido y movimientos sutiles. 749 € en la UE (primer acceso agotado).</p>
-      <p class="foot"><span>Robótica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-04">4 dic 2026</time></p>
-    </div>
-  </a>
-
+  <div class="arc-track" id="arc-track" role="region" aria-roledescription="carrusel" aria-label="Piezas del archivo, de más reciente a más antigua" tabindex="0">
+    <a class="row vt-uni-doggie" href="piezas/uni-doggie/">
+      <div class="ph"><img src="piezas/uni-doggie/assets/bufanda.jpg" alt="El UNI-DOGGIE, un perro robot blanco de Unitree, sentado sobre una mesa con una bufanda a cuadros" width="1280" height="770" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robótica</p>
+        <h3>Compañía de edición limitada</h3>
+        <p class="meta">UNI-DOGGIE</p>
+        <div class="foot"><time datetime="2026-12-28">28 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="row vt-uscan" href="piezas/u-scan/">
+      <div class="ph"><img src="assets/u-scan-hero.jpg" alt="El Withings U-Scan, un disco blanco en forma de guijarro, colgado del borde interior de un inodoro de porcelana" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Salud doméstica</p>
+        <h3>Laboratorio en porcelana</h3>
+        <p class="meta">Withings U-Scan</p>
+        <div class="foot"><time datetime="2026-12-22">22 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="row vt-hypershell" href="piezas/hypershell/">
+      <div class="ph"><img src="assets/hypershell-hero.jpg" alt="Un hombre mayor cruza un paso de cebra con un exoesqueleto Hypershell X abrochado a la cintura y a los muslos" width="1600" height="1600" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Biónica</p>
+        <h3>La cuesta más corta</h3>
+        <p class="meta">Hypershell X</p>
+        <div class="foot"><time datetime="2026-12-17">17 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="row vt-wolf-ranch" href="piezas/wolf-ranch/">
+      <div class="ph"><img src="assets/wolf-ranch-hero.jpg" alt="Salón de una casa de Wolf Ranch con paredes blancas de hormigón impreso en franjas horizontales" width="1800" height="1125" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Habitar</p>
+        <h3>Muros de pana</h3>
+        <p class="meta">ICON Wolf Ranch</p>
+        <div class="foot"><time datetime="2026-12-11">11 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="row vt-jetson-one" href="piezas/jetson-one/">
+      <div class="ph"><img src="assets/jetson-one-hero.jpg" alt="Un Jetson ONE con piloto vuela a ras de unas dunas al atardecer" width="1152" height="720" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Movilidad</p>
+        <h3>Volar a solas</h3>
+        <p class="meta">Jetson ONE</p>
+        <div class="foot"><time datetime="2026-12-11">11 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="row vt-cl1" href="piezas/cortical-cl1/">
+      <div class="ph"><img src="assets/cl1-hero.jpg" alt="Cortical Labs CL1 con la tapa abierta: tubos, bombas y el módulo del chip en una carcasa blanca" width="1800" height="1125" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Computación biológica</p>
+        <h3>Pensamiento celular</h3>
+        <p class="meta">Cortical Labs CL1</p>
+        <div class="foot"><time datetime="2026-12-11">11 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="row vt-even-g2" href="piezas/even-g2/">
+      <div class="ph"><img src="assets/g2-retrato.jpg" alt="Hombre con unas Even G2 de montura redondeada en acabado marrón, sobre fondo gris" width="1800" height="1013" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Óptica</p>
+        <h3>Texto en suspensión</h3>
+        <p class="meta">Even G2</p>
+        <div class="foot"><time datetime="2026-12-10">10 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="row vt-1x-neo" href="piezas/1x-neo/">
+      <div class="ph"><img src="assets/neo.jpg" alt="NEO, de 1X, junto a un hombre mayor que le rodea el hombro con el brazo" width="945" height="630" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robótica</p>
+        <h3>Presencia prestada</h3>
+        <p class="meta">1X NEO</p>
+        <div class="foot"><time datetime="2026-12-07">7 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a class="row vt-oka-mori" href="piezas/oka-mori/">
+      <div class="ph"><img src="assets/mori.jpg" alt="Cuatro unidades de Mori, de OKA, en distintos colores sobre una repisa junto a una ventana" width="1116" height="744" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robótica</p>
+        <h3>Silencio con pulso</h3>
+        <p class="meta">OKA Mori</p>
+        <div class="foot"><time datetime="2026-12-04">4 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+  </div>
+  <div class="arc-controls" id="arc-controls" hidden>
+    <button type="button" aria-controls="arc-track" aria-label="Pieza anterior" id="arc-prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" aria-controls="arc-track" aria-label="Pieza siguiente" id="arc-next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p class="arc-status" id="arc-status" role="status" aria-live="polite" aria-atomic="true"></p>
 </section>
 
 <section class="wrap news-wrap" id="newsletter" aria-labelledby="news-title"><div class="news">
@@ -363,6 +410,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <footer>
   <img class="foot-logo" src="assets/logo-antes-light.svg" alt="Antes?" width="49" height="14">
 </footer>
+<script src="assets/archivo-carrusel.js"></script>
 <script src="assets/newsletter.js"></script>
 </body>
 </html>
