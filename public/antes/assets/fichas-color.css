@@ -1,0 +1,33 @@
+/* Antes? — fichas de «Lo nuevo» con colores extraídos de sus imágenes. */
+
+.archive .row.vt-uni-doggie{--ficha-fondo:#165066;--ficha-texto:#FFFFFF;--ficha-secundario:#DFEEF5;--ficha-categoria:#CAE7F4;--ficha-flecha:#326578}
+.archive .row.vt-uscan{--ficha-fondo:#B6D0E5;--ficha-texto:#151C21;--ficha-secundario:#28353F;--ficha-categoria:#16364C;--ficha-flecha:#A3BACD}
+.archive .row.vt-hypershell{--ficha-fondo:#E1AD97;--ficha-texto:#211815;--ficha-secundario:#3E2F29;--ficha-categoria:#4A291B;--ficha-flecha:#CA9B87}
+.archive .row.vt-wolf-ranch{--ficha-fondo:#304F37;--ficha-texto:#FFFFFF;--ficha-secundario:#E3EFE5;--ficha-categoria:#D2E8D6;--ficha-flecha:#49644F}
+.archive .row.vt-jetson-one{--ficha-fondo:#E8BE88;--ficha-texto:#1F1A13;--ficha-secundario:#3B3125;--ficha-categoria:#442E0F;--ficha-flecha:#D0AA7A}
+.archive .row.vt-cl1{--ficha-fondo:#CFC8ED;--ficha-texto:#1B1921;--ficha-secundario:#33313F;--ficha-categoria:#342D4C;--ficha-flecha:#B9B3D5}
+.archive .row.vt-even-g2{--ficha-fondo:#51372F;--ficha-texto:#FFFFFF;--ficha-secundario:#F7E7E3;--ficha-categoria:#F7DAD1;--ficha-flecha:#664F48}
+.archive .row.vt-1x-neo{--ficha-fondo:#3D4D72;--ficha-texto:#FFFFFF;--ficha-secundario:#E5EBF8;--ficha-categoria:#D6E1F9;--ficha-flecha:#546283}
+.archive .row.vt-oka-mori{--ficha-fondo:#C1D7BB;--ficha-texto:#171C16;--ficha-secundario:#2C362A;--ficha-categoria:#233A1E;--ficha-flecha:#ADC1A7}
+
+.archive .arc-track .row{background:var(--ficha-fondo,#fff);color:var(--ficha-texto,var(--ink))}
+.archive .arc-track .row .ph{background:var(--ficha-fondo,var(--plate))}
+.archive .arc-track .row .txt h3{color:var(--ficha-texto,var(--ink))}
+.archive .arc-track .row .txt .card-cat{color:var(--ficha-categoria,var(--acento-ficha))}
+.archive .arc-track .row .txt :is(.meta,.foot,.foot time){color:var(--ficha-secundario,var(--stone))}
+.archive .arc-track .row .card-go{background:var(--ficha-flecha,#f0f0ee);color:var(--ficha-texto,#555550)}
+.archive .arc-track .row ::selection{background:var(--ficha-texto,var(--ink));color:var(--ficha-fondo,var(--paper))}
+
+@media (max-width:899px){
+  .archive .arc-track .row:focus-visible{outline-color:var(--ficha-texto,var(--ink))}
+}
+@media (hover:hover){
+  .archive .arc-track .row:hover .card-go{background:var(--ficha-texto,var(--ink));color:var(--ficha-fondo,#fff)}
+}
+
+
+/* Integra la base clara de Cortical Labs CL1 con el fondo de su ficha. */
+.archive .arc-track .row.vt-cl1 .ph img{
+  -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);
+}
