@@ -57,7 +57,8 @@
     font-size:var(--tipo-mixta-h2-pieza) !important;
     margin-bottom:16px !important;
   }
-  .arc-head h2,.indice-head h2{font-size:var(--tipo-mixta-archivo) !important}
+  .indice-head h2{font-size:var(--tipo-mixta-archivo) !important}
+  .arc-head h2{font-size:clamp(26px,6.8vw,34px) !important;max-width:none !important}
   .edicion-desc{line-height:1.55}
 }
 @media screen and (min-width:900px){
