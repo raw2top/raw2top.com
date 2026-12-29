@@ -1,0 +1,59 @@
+/* Antes? — versión mixta. Complementa a tipo-sans.css.
+   Instrument Serif solo en los momentos de marca; Inter Tight en lo demás.
+   Para volver a la versión de palo seco, quitar el enlace a esta hoja. */
+:root{
+  --tipo-marca:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --tipo-marca-peso:400;
+  --tipo-marca-tracking:-0.015em;
+  --tipo-marca-interlineado:1.02;
+  --tipo-marca-logo-imagen:block;
+  --tipo-marca-pieza:clamp(43px,11.4vw,74px);
+  --tipo-mixta-h2-pieza:clamp(27px,6.6vw,34px);
+  --tipo-mixta-archivo:clamp(30px,7.4vw,36px);
+}
+@media screen{
+  img.logo{
+    display:var(--tipo-marca-logo-imagen) !important;
+  }
+  .top .mark::after,.top .back::after{
+    content:none !important;
+    display:none !important;
+  }
+  h1{
+    font-family:var(--tipo-marca) !important;
+    font-weight:var(--tipo-marca-peso) !important;
+    font-style:normal !important;
+    line-height:var(--tipo-marca-interlineado) !important;
+    letter-spacing:var(--tipo-marca-tracking) !important;
+  }
+  h1.ed-titulo{
+    line-height:.94 !important;
+    letter-spacing:-.02em !important;
+  }
+  .ed-titulo ~ .ed-num{
+    font-family:var(--tipo-familia) !important;
+    font-weight:var(--tipo-etiqueta) !important;
+    font-size:clamp(18px,4.5vw,21px) !important;
+    line-height:1.3 !important;
+    letter-spacing:0 !important;
+    margin-top:12px !important;
+  }
+}
+
+@media screen{
+  .opener h1{font-size:var(--tipo-marca-pieza) !important}
+  .opener .deck{
+    margin-top:18px !important;
+    line-height:1.5 !important;
+    text-wrap:pretty;
+  }
+  .article h2{
+    font-size:var(--tipo-mixta-h2-pieza) !important;
+    margin-bottom:14px !important;
+  }
+  .arc-head h2,.indice-head h2{font-size:var(--tipo-mixta-archivo) !important}
+  .edicion-desc{line-height:1.55}
+}
+@media screen and (min-width:900px){
+  .opener .deck{margin-top:24px !important}
+}
