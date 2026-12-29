@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANTES · Archivo de robótica y hardware singular</title>
-<meta name="description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Último: UNI-DOGGIE, compañía de edición limitada.">
+<meta name="description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Edición Nº 1, diciembre de 2026, para descargar o leer online.">
 <meta name="theme-color" content="#F5F4F0">
 <link rel="canonical" href="https://raw2top.com/antes/">
 <meta property="og:type" content="website">
@@ -12,14 +12,14 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://raw2top.com/antes/">
 <meta property="og:title" content="Antes? · Robótica y hardware singular">
-<meta property="og:description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Último: UNI-DOGGIE, compañía de edición limitada.">
+<meta property="og:description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Edición Nº 1, diciembre de 2026, para descargar o leer online.">
 <meta property="og:image" content="https://raw2top.com/antes/assets/uni-doggie-hero.jpg">
 <meta property="og:image:width" content="810">
 <meta property="og:image:height" content="810">
 <meta property="og:image:alt" content="El UNI-DOGGIE, un perro robot blanco de Unitree, junto a una caseta Dog Parking, la pieza destacada de Antes?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Antes? · Robótica y hardware singular">
-<meta name="twitter:description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Último: UNI-DOGGIE, compañía de edición limitada.">
+<meta name="twitter:description" content="Robótica y hardware singular. Revista digital y edición mensual con todas las piezas del mes. Edición Nº 1, diciembre de 2026, para descargar o leer online.">
 <meta name="twitter:image" content="https://raw2top.com/antes/assets/uni-doggie-hero.jpg">
 <meta name="twitter:image:alt" content="El UNI-DOGGIE, un perro robot blanco de Unitree, junto a una caseta Dog Parking, la pieza destacada de Antes?">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -59,44 +59,67 @@ button,input{font:inherit;color:inherit}
 .top .sub{padding:0;border-bottom:1px solid var(--ink);line-height:1.3}
 .top .sub:focus-visible,.mark:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
-/* ---------- apertura (portada) ---------- */
-.lead{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy";padding-top:0}
-.lead-photo{display:block;grid-area:photo;margin:0 calc(var(--pad) * -1);overflow:hidden;background:var(--plate)}
-.lead-photo img{aspect-ratio:1/1;object-fit:cover;object-position:47% 30%}
-.lead-copy{grid-area:copy;padding-top:16px}
-.lead-name{margin-bottom:8px;color:var(--stone);font-family:var(--sans);font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:0;text-transform:none}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,10.8vw,60px);line-height:1.0;letter-spacing:-.02em;text-wrap:balance}
-.deck{font-size:19px;line-height:1.55;max-width:44ch;margin-top:20px}
-.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:22px;color:var(--stone);font-family:var(--sans);font-size:13px;line-height:1.4;letter-spacing:0;text-transform:none}
-.byline time{color:var(--ink)}
-.byline .sep{color:var(--rule-strong)}
-.more{display:inline-block;color:var(--ink);border-bottom:1px solid var(--ink);line-height:1.4;transition:opacity .2s}
-.more:hover,.more:focus-visible{opacity:.6}
-h1{text-wrap:pretty}
-.bk-d{display:none}
-@media (min-width:600px) and (max-width:899px){
-  .lead-photo img{aspect-ratio:3/2;object-position:50% 26%}
-  h1{font-size:clamp(54px,5.2vw,74px)}
-}
-.lead a:focus-visible,.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+/* ---------- títulos ---------- */
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,10.8vw,60px);line-height:1.0;letter-spacing:-.02em;text-wrap:pretty}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
-/* ---------- edición impresa en PDF ---------- */
-.edicion{margin-top:56px;padding-top:40px;border-top:1px solid var(--rule-strong);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"media" "copy";gap:24px;align-items:center}
-.edicion-media{grid-area:media;display:block;transition:transform 160ms cubic-bezier(0.22,1,0.36,1),opacity .2s}
-.edicion-media:active{transform:scale(0.99)}
-.edicion-copy{grid-area:copy}
+/* ---------- apertura: edición de la revista ---------- */
+.edicion{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"folio" "media" "copy";padding-top:0;padding-bottom:8px}
+.edicion-folio{grid-area:folio;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--rule);color:var(--stone);font-size:12.5px;font-weight:500;line-height:1.4}
+.edicion-folio span:first-child{color:var(--ink)}
+.edicion-media{grid-area:media;display:block;position:relative;overflow:hidden;aspect-ratio:1120/1160;margin:0 calc(var(--pad) * -1);background:var(--paper)}
+.edicion-media img{position:absolute;display:block;width:142.857%;max-width:none;height:auto;left:-22.321%;top:-10.517%}
+.edicion-media:active{opacity:.85}
+.edicion-copy{grid-area:copy;padding-top:4px}
 .edicion-kicker{color:var(--stone);font-size:12.5px;font-weight:500;line-height:1.4}
-.edicion h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,9vw,56px);line-height:1.02;letter-spacing:-.015em;margin-top:8px;text-wrap:balance}
-.edicion h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-.edicion-desc{font-size:17.5px;line-height:1.55;color:#3d3c39;margin-top:14px;max-width:42ch}
-.edicion-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 28px;margin-top:22px}
-.edicion-link{display:inline-block;font-size:15px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px;line-height:1.4;transition:opacity .2s}
-.edicion-link:hover,.edicion-link:focus-visible{opacity:.6}
+.edicion h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,14.6vw,82px);line-height:.91;letter-spacing:-.025em;margin-top:12px;text-wrap:balance}
+.edicion-desc{font-size:17px;line-height:1.5;text-wrap:pretty;color:#3d3c39;margin-top:18px;max-width:34ch}
+.edicion-sumario{list-style:none;margin-top:28px;border-top:1px solid var(--ink)}
+.edicion-sumario li{border-bottom:1px solid var(--rule-strong)}
+.edicion-sumario a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:11px 0}
+.edicion-titular{font-family:var(--serif);font-size:25px;line-height:1.08;letter-spacing:-.005em}
+.edicion-sumario a:hover .edicion-titular{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.edicion-pag{color:var(--stone);font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.4}
+.edicion-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:24px}
+.edicion-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-size:15px;font-weight:500;line-height:1.3;color:var(--ink);transition:opacity .2s,transform .14s}
+.edicion-link.primario{padding:12px 24px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:2px}
+.edicion-link.secundario{min-height:0;border-bottom:1px solid var(--ink);padding:2px 0 4px;gap:8px}
+.edicion-link:hover{opacity:.78}
+.edicion-link:active{transform:scale(.986)}
+.edicion-archivo{color:var(--stone);font-size:12.5px;line-height:1.4;margin-top:12px}
 .edicion a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.edicion-media:focus-visible{outline-offset:-4px}
+
+@media (min-width:600px) and (max-width:899px){
+  .edicion h1{font-size:clamp(64px,11vw,90px)}
+}
 @media (min-width:900px){
-  .edicion{margin-top:96px;padding-top:64px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"copy media";column-gap:56px}
-  .edicion-desc{font-size:18.5px;margin-top:18px}
-  .edicion-links{margin-top:28px}
+  .edicion{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"folio folio" "copy media";column-gap:clamp(32px,4vw,64px);align-items:center;padding-bottom:8px}
+  .edicion-folio{padding:15px 0}
+  .edicion-media{margin:20px 0 0;width:100%;max-width:720px;justify-self:center}
+  .edicion-copy{padding-top:20px}
+  .edicion h1{font-size:clamp(46px,5.7vw,88px);line-height:.9;margin-top:16px}
+  .edicion-desc{font-size:18px;margin-top:24px}
+  .edicion-sumario{margin-top:32px}
+  .edicion-sumario a{padding:12px 0}
+  .edicion-titular{font-size:27px}
+  .edicion-links{margin-top:26px}
+}
+@media (min-width:900px) and (max-width:1099px){
+  .edicion{column-gap:28px}
+  .edicion-titular{font-size:23px}
+  .edicion-sumario a{padding:9px 0}
+  .edicion-desc{font-size:16.5px;margin-top:18px}
+  .edicion-links{margin-top:22px}
+  .edicion-sumario{margin-top:24px}
+}
+@keyframes edicion-entrada{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){
+  .edicion-media,.edicion-copy{animation:edicion-entrada 850ms cubic-bezier(.22,1,.36,1) backwards}
+  .edicion-copy{animation-delay:100ms}
+}
+@media (prefers-reduced-motion:reduce){
+  .edicion-media,.edicion-copy,.edicion-media img{animation:none!important;transition:none!important;transform:none!important}
 }
 
 /* ---------- archivo ---------- */
@@ -146,15 +169,7 @@ footer a{color:#F5F4F0}
   .top{height:56px}
   .top .note{display:block}
   .top .left{display:flex;align-items:baseline;gap:28px}
-  .lead{padding-top:48px;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:56px;grid-template-areas:"copy photo";align-items:center}
-  .bk-d{display:block}
-  .bk-m{display:none}
   h1{font-size:clamp(54px,5.2vw,74px);line-height:0.98}
-  .lead-copy{padding-top:0}
-  .lead-photo{margin:0}
-  .lead-photo img{aspect-ratio:1/1;object-position:50% 30%}
-  .deck{font-size:21px;margin-top:28px}
-  .byline{margin-top:28px}
   .archive{margin-top:104px;padding-top:56px}
   .row{grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr);grid-template-areas:"meta txt ph";column-gap:40px;padding:40px 0 44px;align-items:start}
   .row .meta{margin-top:6px;flex-direction:column;gap:2px}
@@ -174,8 +189,8 @@ footer a{color:#F5F4F0}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:220ms;animation-timing-function:ease-out}
 ::view-transition-image-pair(*){isolation:auto}
 ::view-transition-old(*),::view-transition-new(*){mix-blend-mode:normal;height:100%;object-fit:cover}
-.lead-photo.vt-uni-doggie{view-transition-name:vt-uni-doggie}
-.lead .lead-photo.vt-uni-doggie img{aspect-ratio:1/1;object-position:50% 50%}
+.row.vt-uni-doggie .ph{view-transition-name:vt-uni-doggie}
+.row.vt-uni-doggie .ph img{object-position:85% 50%}
 .row.vt-uscan .ph{view-transition-name:vt-uscan}
 .row.vt-hypershell .ph{view-transition-name:vt-hypershell}
 .row.vt-wolf-ranch .ph{view-transition-name:vt-wolf-ranch}
@@ -187,11 +202,11 @@ footer a{color:#F5F4F0}
 
 /* ---------- tacto al pulsar ---------- */
 a,button{-webkit-tap-highlight-color:transparent}
-.lead-photo,.row,#newsletter-form button{transition:transform 140ms cubic-bezier(0.22,1,0.36,1),opacity .2s}
-.lead-photo:active,.row:active,#newsletter-form button:active{transform:scale(0.986)}
-.top a,.more,.lead-link{transition:opacity 140ms cubic-bezier(0.22,1,0.36,1)}
-.top a:active,.more:active,.lead-link:active{opacity:.65}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.lead-photo:active,.row:active,#newsletter-form button:active{transform:none}@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.row,#newsletter-form button{transition:transform 140ms cubic-bezier(0.22,1,0.36,1),opacity .2s}
+.row:active,#newsletter-form button:active{transform:scale(0.986)}
+.top a{transition:opacity 140ms cubic-bezier(0.22,1,0.36,1)}
+.top a:active{opacity:.65}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.row:active,#newsletter-form button:active{transform:none}@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
@@ -203,34 +218,30 @@ a,button{-webkit-tap-highlight-color:transparent}
 </header>
 
 <main>
-<section class="wrap lead" aria-labelledby="lead-title">
-  <a class="lead-photo vt-uni-doggie" href="piezas/uni-doggie/" tabindex="-1" aria-hidden="true">
-    <img src="assets/uni-doggie-hero.jpg" alt="" width="810" height="810" fetchpriority="high">
-  </a>
-  <div class="lead-copy">
-    <p class="lead-name">UNI-DOGGIE</p>
-    <h1 id="lead-title"><a class="lead-link" href="piezas/uni-doggie/">Compañía de edición limitada</a></h1>
-    <p class="deck">El UNI-DOGGIE es un perro robot de compañía y colección creado por Unitree y Star Plus Legend. Precio anunciado: 43.900 yuanes. Todavía no se vende en España.</p>
-    <p class="byline"><time datetime="2026-12-28">28 dic 2026</time><span class="sep" aria-hidden="true">·</span><span>Robótica</span><span class="sep" aria-hidden="true">·</span><a class="more" href="piezas/uni-doggie/">Leer →</a></p>
-  </div>
-</section>
-
 <section class="wrap edicion" aria-labelledby="edicion-title">
-  <a class="edicion-media" href="revista/01/" aria-label="Antes? Nº 1 · Diciembre 2026. Abrir la página de la edición">
+  <div class="edicion-folio"><span>Antes? Nº 1 · Diciembre 2026</span><span>Nueve piezas</span></div>
+  <a class="edicion-media" href="/antes/revista/01/" aria-label="Antes? Nº 1 · Diciembre 2026. Abrir la página de la edición">
     <picture>
-      <source type="image/avif" srcset="revista/01/img/revista-n01-pie-800.avif 800w, revista/01/img/revista-n01-pie-1600.avif 1600w" sizes="(min-width:900px) 50vw, 94vw">
-      <source type="image/webp" srcset="revista/01/img/revista-n01-pie-800.webp 800w, revista/01/img/revista-n01-pie-1600.webp 1600w" sizes="(min-width:900px) 50vw, 94vw">
-      <img src="revista/01/img/revista-n01-pie.jpg" alt="Revista física Antes? Nº 1, diciembre de 2026, de pie sobre fondo crema" width="1600" height="1360" loading="lazy" decoding="async">
+      <source type="image/avif" srcset="revista/01/img/revista-n01-pie-800.avif 800w, revista/01/img/revista-n01-pie-1600.avif 1600w" sizes="(min-width:900px) 80vw, 143vw">
+      <source type="image/webp" srcset="revista/01/img/revista-n01-pie-800.webp 800w, revista/01/img/revista-n01-pie-1600.webp 1600w" sizes="(min-width:900px) 80vw, 143vw">
+      <img src="revista/01/img/revista-n01-pie.jpg" alt="Revista física Antes? Nº 1, diciembre de 2026, de pie sobre fondo crema" width="1600" height="1360" fetchpriority="high" decoding="async">
     </picture>
   </a>
   <div class="edicion-copy">
-    <p class="edicion-kicker">Primera edición · 9 piezas · 22 páginas</p>
-    <h2 id="edicion-title"><a href="revista/01/">Antes? Nº 1 · Diciembre 2026</a></h2>
-    <p class="edicion-desc">Las nueve piezas del mes reunidas y maquetadas como una revista impresa.</p>
+    <p class="edicion-kicker">Primera edición · Edición de coleccionista</p>
+    <h1 id="edicion-title">El futuro<br>todavía es nuevo</h1>
+    <p class="edicion-desc">Las nueve piezas de diciembre, reunidas en una revista para leer sin prisa.</p>
     <div class="edicion-links">
-      <a class="edicion-link" href="revista/01/antes-n01-diciembre-2026.pdf" download="antes-n01-diciembre-2026.pdf">Descargar PDF</a>
-      <a class="edicion-link" href="revista/01/leer/">Leer online</a>
+      <a class="edicion-link primario" href="revista/01/antes-n01-diciembre-2026.pdf" download="antes-n01-diciembre-2026.pdf">Descargar PDF</a>
+      <a class="edicion-link secundario" href="revista/01/leer/">Leer online <span aria-hidden="true">→</span></a>
     </div>
+    <p class="edicion-archivo">PDF · 22 páginas · 5,7 MB</p>
+    <ul class="edicion-sumario" aria-label="En esta edición">
+      <li><a href="revista/01/leer/#p-06"><span class="edicion-titular">Presencia prestada</span><span class="edicion-pag" aria-label="Página 6">06</span></a></li>
+      <li><a href="revista/01/leer/#p-10"><span class="edicion-titular">Pensamiento celular</span><span class="edicion-pag" aria-label="Página 10">10</span></a></li>
+      <li><a href="revista/01/leer/#p-12"><span class="edicion-titular">Muros de pana</span><span class="edicion-pag" aria-label="Página 12">12</span></a></li>
+      <li><a href="revista/01/leer/#p-20"><span class="edicion-titular">Compañía de edición limitada</span><span class="edicion-pag" aria-label="Página 20">20</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -239,6 +250,16 @@ a,button{-webkit-tap-highlight-color:transparent}
     <h2 id="arc-title">Archivo</h2>
     <span class="mono">De más reciente a más antigua</span>
   </div>
+
+  <a class="row vt-uni-doggie" href="piezas/uni-doggie/">
+    <div class="ph"><img src="piezas/uni-doggie/assets/bufanda.jpg" alt="El UNI-DOGGIE, un perro robot blanco de Unitree, sentado sobre una mesa con una bufanda a cuadros" width="1280" height="770" loading="lazy"></div>
+    <p class="meta">UNI-DOGGIE</p>
+    <div class="txt">
+      <h3>Compañía de edición limitada</h3>
+      <p>Un perro robot de compañía y colección creado por Unitree y Star Plus Legend. Precio anunciado: 43.900 yuanes. Todavía no se vende en España.</p>
+      <p class="foot"><span>Robótica</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-28">28 dic 2026</time></p>
+    </div>
+  </a>
 
   <a class="row vt-uscan" href="piezas/u-scan/">
     <div class="ph"><img src="assets/u-scan-hero.jpg" alt="El Withings U-Scan, un disco blanco en forma de guijarro, colgado del borde interior de un inodoro de porcelana" width="1800" height="1200" loading="lazy"></div>
