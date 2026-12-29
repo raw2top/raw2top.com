@@ -1,0 +1,123 @@
+/* Antes? — prueba de tipografía Inter Tight.
+   Estas reglas prevalecen sobre la tipografía original solo en pantalla.
+   Para volver a la tipografía anterior, quitar el enlace a esta hoja en cada página. */
+:root{
+  --tipo-familia:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --tipo-cuerpo:400;
+  --tipo-etiqueta:500;
+  --tipo-subtitulo:600;
+  --tipo-titulo:600;
+  --tipo-tracking:-0.02em;
+  --tipo-interlineado-titulo:1.1;
+  --tipo-interlineado-cuerpo:1.65;
+  --tipo-logo-imagen:none;
+  --tipo-logo-texto:inline-block;
+}
+@media screen{
+  :root{
+    --serif:var(--tipo-familia);
+    --sans:var(--tipo-familia);
+    --mono:var(--tipo-familia);
+    --display:var(--tipo-familia);
+    --book:var(--tipo-familia);
+  }
+  body{
+    font-family:var(--tipo-familia) !important;
+    font-weight:var(--tipo-cuerpo) !important;
+  }
+  h1,h2,h3,h4,
+  .news .say,.vlink strong,.tabs button,.end-t,
+  .edicion-titular,.idx-tit,.idx-num,
+  .headline,.headline-xl,.letter-title,.dropcap::first-letter,
+  .cita p,.cita-span p,.cover-lead-title,.cover-sec-title,
+  .toc-big-num,.toc-row-title,.back-quote{
+    font-family:var(--tipo-familia) !important;
+    font-weight:var(--tipo-subtitulo) !important;
+    line-height:var(--tipo-interlineado-titulo) !important;
+    letter-spacing:var(--tipo-tracking) !important;
+  }
+  h1,h2,.news .say,.headline,.headline-xl,.letter-title,.cover-lead-title{
+    font-weight:var(--tipo-titulo) !important;
+  }
+  .deck,.edicion-desc,.ed-desc,.news p:not(.say),.article section>p{
+    font-family:var(--tipo-familia) !important;
+    font-weight:var(--tipo-cuerpo) !important;
+  }
+  .mono,.tag,.end-k,.edicion-kicker,.ed-kicker,.top-ed{
+    font-family:var(--tipo-familia) !important;
+    font-weight:var(--tipo-etiqueta) !important;
+    text-transform:none !important;
+    letter-spacing:0 !important;
+  }
+  .mono{
+    font-size:12.5px !important;
+  }
+  .mono b{
+    font-weight:var(--tipo-subtitulo) !important;
+  }
+
+  img.logo,img.foot-logo{
+    display:var(--tipo-logo-imagen) !important;
+  }
+  .top .mark::after,.top .back::after,body > footer:has(> .foot-logo)::after{
+    content:"Antes?";
+    display:var(--tipo-logo-texto) !important;
+    font-family:var(--tipo-familia) !important;
+    font-size:22px !important;
+    font-weight:var(--tipo-titulo) !important;
+    line-height:1 !important;
+    letter-spacing:var(--tipo-tracking) !important;
+    white-space:nowrap !important;
+  }
+  body > footer:has(> .foot-logo)::after{font-size:17px !important;color:#F5F4F0;opacity:.85}
+  .reader-issue,.nav-counter,.reader-back,.reader-btn,.nav-btn,.nav-select{
+    font-family:var(--tipo-familia) !important;
+    font-style:normal !important;
+    font-weight:var(--tipo-etiqueta) !important;
+    letter-spacing:0 !important;
+  }
+  .mag-page{
+    font-family:var(--tipo-familia) !important;
+    font-weight:var(--tipo-cuerpo) !important;
+  }
+  .mag-page .entradilla,
+  .mag-page .cap,
+  .mag-page .ficha-rules-status,
+  .mag-page .cover-issue-stamp span,
+  .mag-page .cover-subline,
+  .mag-page .cover-lead-sub,
+  .mag-page .letter-sign,
+  .mag-page .toc-photo-caption,
+  .mag-page .toc-ed-line,
+  .mag-page .toc-row-sub{
+    font-style:normal !important;
+  }
+  .mag-page .cornisa,.mag-page .folio,.mag-page .kicker,
+  .mag-page .ficha-rules-title,.mag-page .ficha-k,.mag-page .ficha-sidebar-head,
+  .mag-page .cover-issue-stamp,.mag-page .cover-issue-stamp strong,
+  .mag-page .cover-lead-kicker,.mag-page .cover-price-line,
+  .mag-page .toc-row-meta,.mag-page .back-top,.mag-page .back-ed,.mag-page .back-foot{
+    font-family:var(--tipo-familia) !important;
+    font-weight:500 !important;
+    font-variant:normal !important;
+    text-transform:none !important;
+    letter-spacing:0 !important;
+  }
+  .mag-page .letter-sign{
+    font-weight:var(--tipo-subtitulo) !important;
+    letter-spacing:var(--tipo-tracking) !important;
+  }
+  .mag-page .dropcap::first-letter{
+    font-weight:var(--tipo-titulo) !important;
+    line-height:.85 !important;
+  }
+
+  .mag-page .letter-colophon strong{
+    font-family:var(--tipo-familia) !important;
+    font-weight:var(--tipo-etiqueta) !important;
+    font-variant:normal !important;
+    letter-spacing:0 !important;
+  }
+  .mag-page .dropcap{text-align:left !important}
+  .mag-page .cover-subline{letter-spacing:0 !important}
+}
