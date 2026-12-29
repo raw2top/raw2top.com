@@ -2,10 +2,10 @@
 @font-face{font-family:"Inter Tight";src:url("../../assets/fonts/InterTight.ttf") format("truetype");font-weight:100 900;font-display:swap}
 
 :root{
-  --radio-pequeno:6px;
-  --radio-control:10px;
-  --radio-foto:12px;
-  --radio-grande:18px;
+  --radio-pequeno:3px;
+  --radio-control:5px;
+  --radio-foto:6px;
+  --radio-grande:8px;
   --radio-circulo:50%;
   --paper:#F5F4F0;
   --ink:#111110;
