@@ -126,9 +126,11 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,10.8vw,60px);li
 }
 
 /* ---------- archivo ---------- */
-.archive{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule-strong)}
-.arc-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px}
-.arc-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,8vw,44px);line-height:1.08;letter-spacing:-.01em}
+.archive{margin-top:24px;padding-top:16px}
+.arc-head{display:block}
+.arc-head .arc-lead{color:var(--acento-ficha,#B54712)}
+.arc-head .arc-sub{color:#8a8983}
+.arc-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,7.6vw,44px);line-height:1.12;letter-spacing:-.01em;max-width:22ch;text-wrap:pretty}
 .arc-head .mono{color:var(--stone)}
 .row{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:28px 0 32px;border-bottom:1px solid var(--rule)}
 .row .ph{grid-area:ph;aspect-ratio:3/2;overflow:hidden;background:var(--plate)}
@@ -173,7 +175,7 @@ footer a{color:#F5F4F0}
   .top .note{display:block}
   .top .left{display:flex;align-items:baseline;gap:28px}
   h1{font-size:clamp(54px,5.2vw,74px);line-height:0.98}
-  .archive{margin-top:104px;padding-top:56px}
+  .archive{margin-top:40px;padding-top:24px}
   .row{grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr);grid-template-areas:"meta txt ph";column-gap:40px;padding:40px 0 44px;align-items:start}
   .row .meta{margin-top:6px;flex-direction:column;gap:2px}
   .row h3{margin-top:0;font-size:clamp(32px,3.2vw,44px)}
@@ -295,8 +297,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 <section class="wrap archive" aria-labelledby="arc-title">
   <div class="arc-head">
-    <h2 id="arc-title">Archivo</h2>
-    <span class="mono">De más reciente a más antigua</span>
+    <h2 id="arc-title"><span class="arc-lead">Lo nuevo.</span> <span class="arc-sub">Echa un ojo a todas las novedades.</span></h2>
   </div>
 
   <div class="arc-track" id="arc-track" role="region" aria-roledescription="carrusel" aria-label="Piezas del archivo, de más reciente a más antigua" tabindex="0">
