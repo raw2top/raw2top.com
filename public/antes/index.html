@@ -273,6 +273,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <link rel="stylesheet" href="assets/tipo-mixta.css">
 <link rel="stylesheet" href="assets/fichas-color.css">
 <link rel="stylesheet" href="assets/hero-carrusel.css">
+<link rel="stylesheet" href="assets/secciones.css">
 </head>
 <body>
 <header class="top">
@@ -315,13 +316,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 <p class="hero-estado" role="status" aria-live="polite" aria-atomic="true"></p>
 </section>
 
-<section class="wrap archive" aria-labelledby="arc-title">
+<section class="wrap archive" id="seccion-lo-nuevo" data-seccion="lo-nuevo" aria-labelledby="arc-title">
   <div class="arc-head">
     <h2 id="arc-title"><span class="arc-lead">Lo nuevo.</span> <span class="arc-sub">Echa un ojo a todas las novedades.</span></h2>
   </div>
 
-  <div class="arc-track" id="arc-track" role="region" aria-roledescription="carrusel" aria-label="Piezas del archivo, de más reciente a más antigua" tabindex="0">
-    <a class="row vt-uni-doggie" href="piezas/uni-doggie/">
+  <div class="arc-track" id="arc-track" role="region" aria-roledescription="carrusel" aria-label="Lo nuevo: piezas de más reciente a más antigua" tabindex="0">
+    <a data-seccion="objetos" class="row vt-uni-doggie" href="piezas/uni-doggie/">
       <div class="ph"><img src="piezas/uni-doggie/assets/bufanda.jpg" alt="El UNI-DOGGIE, un perro robot blanco de Unitree, sentado sobre una mesa con una bufanda a cuadros" width="1280" height="770" loading="lazy"></div>
       <div class="txt">
         <p class="card-cat">Robótica</p>
@@ -330,7 +331,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <div class="foot"><time datetime="2026-12-28">28 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
-    <a class="row vt-uscan" href="piezas/u-scan/">
+    <a data-seccion="objetos" class="row vt-uscan" href="piezas/u-scan/">
       <div class="ph"><img src="assets/u-scan-hero.jpg" alt="El Withings U-Scan, un disco blanco en forma de guijarro, colgado del borde interior de un inodoro de porcelana" width="1800" height="1200" loading="lazy"></div>
       <div class="txt">
         <p class="card-cat">Salud doméstica</p>
@@ -339,7 +340,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <div class="foot"><time datetime="2026-12-22">22 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
-    <a class="row vt-hypershell" href="piezas/hypershell/">
+    <a data-seccion="objetos" class="row vt-hypershell" href="piezas/hypershell/">
       <div class="ph"><img src="assets/hypershell-hero.jpg" alt="Un hombre mayor cruza un paso de cebra con un exoesqueleto Hypershell X abrochado a la cintura y a los muslos" width="1600" height="1600" loading="lazy"></div>
       <div class="txt">
         <p class="card-cat">Biónica</p>
@@ -348,7 +349,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <div class="foot"><time datetime="2026-12-17">17 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
-    <a class="row vt-wolf-ranch" href="piezas/wolf-ranch/">
+    <a data-seccion="objetos" class="row vt-wolf-ranch" href="piezas/wolf-ranch/">
       <div class="ph"><img src="assets/wolf-ranch-hero.jpg" alt="Salón de una casa de Wolf Ranch con paredes blancas de hormigón impreso en franjas horizontales" width="1800" height="1125" loading="lazy"></div>
       <div class="txt">
         <p class="card-cat">Habitar</p>
@@ -357,7 +358,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <div class="foot"><time datetime="2026-12-11">11 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
-    <a class="row vt-jetson-one" href="piezas/jetson-one/">
+    <a data-seccion="objetos" class="row vt-jetson-one" href="piezas/jetson-one/">
       <div class="ph"><img src="assets/jetson-one-hero.jpg" alt="Un Jetson ONE con piloto vuela a ras de unas dunas al atardecer" width="1152" height="720" loading="lazy"></div>
       <div class="txt">
         <p class="card-cat">Movilidad</p>
@@ -366,7 +367,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <div class="foot"><time datetime="2026-12-11">11 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
-    <a class="row vt-cl1" href="piezas/cortical-cl1/">
+    <a data-seccion="objetos" class="row vt-cl1" href="piezas/cortical-cl1/">
       <div class="ph"><img src="assets/cl1-hero.jpg" alt="Cortical Labs CL1 con la tapa abierta: tubos, bombas y el módulo del chip en una carcasa blanca" width="1800" height="1125" loading="lazy"></div>
       <div class="txt">
         <p class="card-cat">Computación biológica</p>
@@ -375,7 +376,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <div class="foot"><time datetime="2026-12-11">11 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
-    <a class="row vt-even-g2" href="piezas/even-g2/">
+    <a data-seccion="objetos" class="row vt-even-g2" href="piezas/even-g2/">
       <div class="ph"><img src="assets/g2-retrato.jpg" alt="Hombre con unas Even G2 de montura redondeada en acabado marrón, sobre fondo gris" width="1800" height="1013" loading="lazy"></div>
       <div class="txt">
         <p class="card-cat">Óptica</p>
@@ -384,7 +385,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <div class="foot"><time datetime="2026-12-10">10 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
-    <a class="row vt-1x-neo" href="piezas/1x-neo/">
+    <a data-seccion="objetos" class="row vt-1x-neo" href="piezas/1x-neo/">
       <div class="ph"><img src="assets/neo.jpg" alt="NEO, de 1X, junto a un hombre mayor que le rodea el hombro con el brazo" width="945" height="630" loading="lazy"></div>
       <div class="txt">
         <p class="card-cat">Robótica</p>
@@ -393,7 +394,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <div class="foot"><time datetime="2026-12-07">7 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
-    <a class="row vt-oka-mori" href="piezas/oka-mori/">
+    <a data-seccion="objetos" class="row vt-oka-mori" href="piezas/oka-mori/">
       <div class="ph"><img src="assets/mori.jpg" alt="Cuatro unidades de Mori, de OKA, en distintos colores sobre una repisa junto a una ventana" width="1116" height="744" loading="lazy"></div>
       <div class="txt">
         <p class="card-cat">Robótica</p>
@@ -404,10 +405,106 @@ a,button{-webkit-tap-highlight-color:transparent}
     </a>
   </div>
   <div class="arc-controls" id="arc-controls" hidden>
-    <button type="button" aria-controls="arc-track" aria-label="Pieza anterior" id="arc-prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
-    <button type="button" aria-controls="arc-track" aria-label="Pieza siguiente" id="arc-next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button type="button" class="arc-prev" aria-controls="arc-track" aria-label="Pieza anterior en Lo nuevo" id="arc-prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="arc-next" aria-controls="arc-track" aria-label="Pieza siguiente en Lo nuevo" id="arc-next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
   <p class="arc-status" id="arc-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<!-- Secciones temáticas. Para añadir otra (por ejemplo, Negocios), copia el bloque «objetos» completo y cambia data-seccion, los ids, sus referencias aria y los textos del encabezado y de los controles. -->
+<section class="wrap archive" id="seccion-objetos" data-seccion="objetos" aria-labelledby="arc-title-objetos">
+  <div class="arc-head">
+    <h2 id="arc-title-objetos"><span class="arc-lead">Objetos.</span> <span class="arc-sub">Máquinas, dispositivos y espacios poco comunes.</span></h2>
+  </div>
+
+  <div class="arc-track" id="arc-track-objetos" role="region" aria-roledescription="carrusel" aria-label="Objetos: piezas de más reciente a más antigua" tabindex="0">
+    <a data-seccion="objetos" class="row vt-uni-doggie" href="piezas/uni-doggie/">
+      <div class="ph"><img src="piezas/uni-doggie/assets/bufanda.jpg" alt="El UNI-DOGGIE, un perro robot blanco de Unitree, sentado sobre una mesa con una bufanda a cuadros" width="1280" height="770" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robótica</p>
+        <h3>Compañía de edición limitada</h3>
+        <p class="meta">UNI-DOGGIE</p>
+        <div class="foot"><time datetime="2026-12-28">28 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-uscan" href="piezas/u-scan/">
+      <div class="ph"><img src="assets/u-scan-hero.jpg" alt="El Withings U-Scan, un disco blanco en forma de guijarro, colgado del borde interior de un inodoro de porcelana" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Salud doméstica</p>
+        <h3>Laboratorio en porcelana</h3>
+        <p class="meta">Withings U-Scan</p>
+        <div class="foot"><time datetime="2026-12-22">22 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-hypershell" href="piezas/hypershell/">
+      <div class="ph"><img src="assets/hypershell-hero.jpg" alt="Un hombre mayor cruza un paso de cebra con un exoesqueleto Hypershell X abrochado a la cintura y a los muslos" width="1600" height="1600" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Biónica</p>
+        <h3>La cuesta más corta</h3>
+        <p class="meta">Hypershell X</p>
+        <div class="foot"><time datetime="2026-12-17">17 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-wolf-ranch" href="piezas/wolf-ranch/">
+      <div class="ph"><img src="assets/wolf-ranch-hero.jpg" alt="Salón de una casa de Wolf Ranch con paredes blancas de hormigón impreso en franjas horizontales" width="1800" height="1125" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Habitar</p>
+        <h3>Muros de pana</h3>
+        <p class="meta">ICON Wolf Ranch</p>
+        <div class="foot"><time datetime="2026-12-11">11 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-jetson-one" href="piezas/jetson-one/">
+      <div class="ph"><img src="assets/jetson-one-hero.jpg" alt="Un Jetson ONE con piloto vuela a ras de unas dunas al atardecer" width="1152" height="720" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Movilidad</p>
+        <h3>Volar a solas</h3>
+        <p class="meta">Jetson ONE</p>
+        <div class="foot"><time datetime="2026-12-11">11 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-cl1" href="piezas/cortical-cl1/">
+      <div class="ph"><img src="assets/cl1-hero.jpg" alt="Cortical Labs CL1 con la tapa abierta: tubos, bombas y el módulo del chip en una carcasa blanca" width="1800" height="1125" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Computación biológica</p>
+        <h3>Pensamiento celular</h3>
+        <p class="meta">Cortical Labs CL1</p>
+        <div class="foot"><time datetime="2026-12-11">11 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-even-g2" href="piezas/even-g2/">
+      <div class="ph"><img src="assets/g2-retrato.jpg" alt="Hombre con unas Even G2 de montura redondeada en acabado marrón, sobre fondo gris" width="1800" height="1013" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Óptica</p>
+        <h3>Texto en suspensión</h3>
+        <p class="meta">Even G2</p>
+        <div class="foot"><time datetime="2026-12-10">10 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-1x-neo" href="piezas/1x-neo/">
+      <div class="ph"><img src="assets/neo.jpg" alt="NEO, de 1X, junto a un hombre mayor que le rodea el hombro con el brazo" width="945" height="630" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robótica</p>
+        <h3>Presencia prestada</h3>
+        <p class="meta">1X NEO</p>
+        <div class="foot"><time datetime="2026-12-07">7 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-oka-mori" href="piezas/oka-mori/">
+      <div class="ph"><img src="assets/mori.jpg" alt="Cuatro unidades de Mori, de OKA, en distintos colores sobre una repisa junto a una ventana" width="1116" height="744" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robótica</p>
+        <h3>Silencio con pulso</h3>
+        <p class="meta">OKA Mori</p>
+        <div class="foot"><time datetime="2026-12-04">4 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+  </div>
+  <div class="arc-controls" id="arc-controls-objetos" hidden>
+    <button type="button" class="arc-prev" aria-controls="arc-track-objetos" aria-label="Pieza anterior en Objetos" id="arc-prev-objetos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="arc-next" aria-controls="arc-track-objetos" aria-label="Pieza siguiente en Objetos" id="arc-next-objetos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p class="arc-status" id="arc-status-objetos" role="status" aria-live="polite" aria-atomic="true"></p>
 </section>
 
 <section class="wrap news-wrap" id="newsletter" aria-labelledby="news-title"><div class="news">

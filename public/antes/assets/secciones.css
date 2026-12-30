@@ -1,0 +1,9 @@
+/* Antes? — separación entre secciones de la portada, solo con espacio. */
+.archive ~ .archive{margin-top:56px}
+@media (min-width:900px){
+  .archive ~ .archive{margin-top:96px}
+}
+
+/* Por defecto, la transición de la foto usa la primera aparición de cada pieza.
+   archivo-carrusel.js elige la imagen adecuada al navegar. */
+.archive ~ .archive .row .ph{view-transition-name:none}
