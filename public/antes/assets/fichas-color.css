@@ -12,6 +12,11 @@
 .archive .row.vt-fervo-energy{--ficha-fondo:#6B4638;--ficha-texto:#FFFFFF;--ficha-secundario:#F3E4DC;--ficha-categoria:#F1D8CC;--ficha-flecha:#82604F}
 .archive .row.vt-science{--ficha-fondo:#CDBBA6;--ficha-texto:#1F1A13;--ficha-secundario:#3B3125;--ficha-categoria:#442E0F;--ficha-flecha:#B8A691}
 .archive .row.vt-blue-origin{--ficha-fondo:#1E4F58;--ficha-texto:#FFFFFF;--ficha-secundario:#DCECEF;--ficha-categoria:#C9E6EA;--ficha-flecha:#3A6570}
+.archive .row.vt-tensor-robocar{--ficha-fondo:#34404E;--ficha-texto:#FFFFFF;--ficha-secundario:#E2E8EF;--ficha-categoria:#D6E0EA;--ficha-flecha:#4C5765}
+.archive .row.vt-joby-dubai{--ficha-fondo:#2B5D91;--ficha-texto:#FFFFFF;--ficha-secundario:#E6EFF8;--ficha-categoria:#DCEBFA;--ficha-flecha:#3D6DA0}
+.archive .row.vt-candela-p-12{--ficha-fondo:#384859;--ficha-texto:#FFFFFF;--ficha-secundario:#E3EAF1;--ficha-categoria:#D6E2EC;--ficha-flecha:#51606F}
+.archive .row.vt-cr450{--ficha-fondo:#AB302B;--ficha-texto:#FFFFFF;--ficha-secundario:#FCE8E5;--ficha-categoria:#FFE3DE;--ficha-flecha:#8E2824}
+.archive .row.vt-omoway-omo-x{--ficha-fondo:#6B3A2E;--ficha-texto:#FFFFFF;--ficha-secundario:#F3E4DC;--ficha-categoria:#F1D8CC;--ficha-flecha:#825445}
 
 .archive .arc-track .row{background:var(--ficha-fondo,#fff);color:var(--ficha-texto,var(--ink))}
 .archive .arc-track .row .ph{background:var(--ficha-fondo,var(--plate))}

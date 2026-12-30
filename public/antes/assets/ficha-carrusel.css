@@ -386,3 +386,42 @@
   .fc-p-blue-origin .fc-pos-tierra img{object-position:70% 50%}
   .fc-p-blue-origin .fc-pos-noche img{object-position:50% 40%}
 }
+
+/* Antes? — piezas de Vehículos: color de la ficha en el carrusel móvil. */
+@media (max-width:899px){
+  .fc.fc-p-tensor-robocar{--fc-fondo:#34404E;--fc-texto:#FFFFFF;--fc-suave:#E2E8EF;--fc-cat:#D6E0EA}
+  .fc-p-tensor-robocar .fc-portada img{object-position:60% 62%}
+  .fc-p-tensor-robocar .fc-pos-3 img{object-position:40% 50%}
+  .fc-p-tensor-robocar .fc-pos-5 img{object-position:42% 50%}
+  .fc-p-tensor-robocar .fc-pos-7 img{object-position:55% 50%}
+
+  .fc.fc-p-joby-dubai{--fc-fondo:#2B5D91;--fc-texto:#FFFFFF;--fc-suave:#E6EFF8;--fc-cat:#DCEBFA}
+  .fc.fc-p-joby-dubai .fc-noche{--fc-fondo:#173A5E}
+  .fc.fc-p-joby-dubai .fc-pantalla.fc-foto.fc-completa{padding-top:0}
+  .fc.fc-p-joby-dubai .fc-foto.fc-completa > img{flex:1 1 0;height:0;min-height:0;margin:0;object-fit:cover;object-position:50% 50%}
+  .fc.fc-p-joby-dubai .fc-foto.fc-completa.fc-pos-5 > img{object-position:100% 50%}
+  .fc.fc-p-joby-dubai .fc-foto.fc-completa.fc-pos-6 > img{object-position:42% 50%}
+  .fc.fc-p-joby-dubai .fc-foto.fc-completa > .fc-texto{padding-top:24px}
+  .fc.fc-p-joby-dubai .fc-pantalla.fc-foto.fc-completa:is(.fc-pos-1,.fc-pos-3,.fc-pos-8){padding-top:max(64px,calc(env(safe-area-inset-top) + 52px))}
+  .fc.fc-p-joby-dubai .fc-foto.fc-completa:is(.fc-pos-1,.fc-pos-3,.fc-pos-8) > img{flex:0 0 auto;height:auto;aspect-ratio:1 / 1;margin:auto 0 0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 90%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 90%,transparent 100%)}
+  .fc.fc-p-joby-dubai .fc-foto.fc-completa.fc-pos-1 > img{aspect-ratio:1 / 1;object-position:72% 50%}
+  .fc.fc-p-joby-dubai .fc-foto.fc-completa.fc-pos-3 > img{aspect-ratio:4 / 3;object-position:65% 22%}
+  .fc.fc-p-joby-dubai .fc-foto.fc-completa.fc-pos-8 > img{aspect-ratio:4 / 3;object-position:55% 50%}
+  .fc.fc-p-joby-dubai .fc-foto.fc-completa:is(.fc-pos-3,.fc-pos-8) > .fc-texto{margin-bottom:auto;padding-top:28px;padding-bottom:12px}
+  .fc.fc-p-joby-dubai .fc-foto.fc-completa.fc-pos-1 > .fc-texto{margin-top:auto}
+
+  .fc.fc-p-candela-p-12{--fc-fondo:#384859;--fc-texto:#FFFFFF;--fc-suave:#E3EAF1;--fc-cat:#D6E2EC}
+  .fc.fc-p-candela-p-12 .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:50% 50%}
+  .fc.fc-p-candela-p-12 .fc-foto.fc-pos-3.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:30% 50%}
+  .fc.fc-p-candela-p-12 .fc-foto.fc-pos-5.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:50% 50%}
+  .fc.fc-p-candela-p-12 .fc-foto.fc-pos-7.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:45% 50%}
+
+  .fc.fc-p-cr450{--fc-fondo:#AB302B;--fc-texto:#FFFFFF;--fc-suave:#FCE8E5;--fc-cat:#FFE3DE}
+  .fc.fc-p-cr450 .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:100% 50%}
+  .fc.fc-p-cr450 .fc-foto.fc-pos-3.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:85% 50%}
+  .fc.fc-p-cr450 .fc-foto.fc-pos-5.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:100% 50%}
+  .fc.fc-p-cr450 .fc-foto.fc-pos-7.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:100% 50%}
+
+  .fc.fc-p-omoway-omo-x{--fc-fondo:#6B3A2E;--fc-texto:#FFFFFF;--fc-suave:#F3E4DC;--fc-cat:#F1D8CC}
+  .fc-p-omoway-omo-x .fc-portada img{object-position:54% 50%}
+}
