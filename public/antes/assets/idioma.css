@@ -1,0 +1,18 @@
+/* Antes? — selector de idioma (globo) de la barra superior. Compartido por las versiones española e inglesa. */
+.top .idioma{position:relative;flex:none;margin-right:-11px}
+.top .idioma>summary{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radio-circulo,50%);color:var(--ink);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.top .idioma>summary::-webkit-details-marker{display:none}
+.top .idioma>summary::marker{content:""}
+.top .idioma>summary:hover{opacity:.6}
+.top .idioma>summary:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.top .idioma>summary svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.top .idioma[open]>summary{opacity:.6}
+.idioma-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:60;min-width:168px;padding:6px;border:1px solid var(--rule-strong,#CFCCC2);border-radius:var(--radio-grande,8px);background:var(--paper,#F5F4F0);box-shadow:0 10px 28px rgba(17,17,16,.10)}
+.idioma-menu ul{list-style:none;margin:0;padding:0}
+.top .idioma-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:0 12px;border-radius:var(--radio-control,5px);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.3;white-space:nowrap}
+.top .idioma-menu a:hover{opacity:1;background:var(--plate,#ECEBE6)}
+.top .idioma-menu a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.top .idioma-menu a[aria-current]{font-weight:600}
+.idioma-menu a[aria-current] svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* En Sobre nosotros y en la revista, el selector va junto al texto de la derecha. */
+.top .top-fin{display:flex;align-items:center;gap:10px}
