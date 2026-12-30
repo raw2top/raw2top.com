@@ -366,3 +366,23 @@
   .fc .fc-portada .fc-pie-portada{margin-top:10px}
   .fc .fc-portada .fc-pie-portada + .fc-desliza{margin-top:22px}
 }
+
+/* Antes? — piezas de Negocios: color de la ficha en el carrusel móvil. */
+@media (max-width:899px){
+  .fc.fc-p-fervo-energy{--fc-fondo:#6B4638;--fc-texto:#FFFFFF;--fc-suave:#F3E4DC;--fc-cat:#F1D8CC}
+  .fc-p-fervo-energy .fc-portada img{object-position:46% 50%}
+  .fc-p-fervo-energy .fc-pos-3 img{object-position:56% 40%}
+  .fc-p-fervo-energy .fc-pos-5 img{object-position:55% 50%}
+  .fc-p-fervo-energy .fc-pos-7 img{object-position:50% 50%}
+
+  .fc.fc-p-science{--fc-fondo:#CDBBA6}
+  .fc-p-science .fc-clara-fondo{--fc-texto:#1F1A13;--fc-suave:#3B3125;--fc-cat:#442E0F}
+  .fc.fc-p-science .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:50% 50%}
+  .fc.fc-p-science .fc-foto.fc-pos-3.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:100% 50%}
+
+  .fc.fc-p-blue-origin{--fc-fondo:#1E4F58;--fc-texto:#FFFFFF;--fc-suave:#DCECEF;--fc-cat:#C9E6EA}
+  .fc-p-blue-origin .fc-portada img{object-position:50% 50%}
+  .fc-p-blue-origin .fc-pos-barcaza img{object-position:50% 50%}
+  .fc-p-blue-origin .fc-pos-tierra img{object-position:70% 50%}
+  .fc-p-blue-origin .fc-pos-noche img{object-position:50% 40%}
+}

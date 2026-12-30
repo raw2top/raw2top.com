@@ -396,9 +396,9 @@ html:has(.lightbox[open]){overflow:hidden}
           <span class="fc-sig-k">Siguiente · Withings U-Scan</span>
           <span class="fc-sig-t">Laboratorio en porcelana <span aria-hidden="true">→</span></span>
         </a>
-        <a class="fc-anterior" href="../../" data-fc-titulo="Portada" hidden>
-          <span class="fc-sig-k">Portada</span>
-          <span class="fc-sig-t">Volver a Antes? <span aria-hidden="true">←</span></span>
+        <a class="fc-anterior" href="../blue-origin/" data-fc-titulo="Blue Origin — Órbita compartida" hidden>
+          <span class="fc-sig-k">Anterior · Blue Origin</span>
+          <span class="fc-sig-t">Órbita compartida <span aria-hidden="true">←</span></span>
         </a>
         <a class="fc-volver" href="../../">Volver a portada</a>
       </div>
@@ -633,3 +633,43 @@ html:has(.lightbox[open]){overflow:hidden}
     }
     function go(n) {
       n = Math.max(0, Math.min(cards.length - 1, n));
+      track.scrollTo({ left: cards[n].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+    }
+    track.addEventListener('scroll', paint, { passive: true });
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(idx + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
+    paint();
+  }
+
+  carousel(document.getElementById('specs-track'), '.scard', document.getElementById('spec-now'),
+    document.getElementById('spec-dots'), null, null);
+
+  // Balance: pestañas en móvil, dos columnas en escritorio
+  var tabs = document.querySelectorAll('.tabs [role=tab]');
+  var panels = { 'tab-pro': document.getElementById('pan-pro'), 'tab-con': document.getElementById('pan-con') };
+  function showTab(t) {
+    for (var k = 0; k < tabs.length; k++) {
+      var on = tabs[k] === t;
+      tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[k].tabIndex = on ? 0 : -1;
+      panels[tabs[k].id].hidden = !on;
+    }
+  }
+  for (var j = 0; j < tabs.length; j++) {
+    tabs[j].addEventListener('click', function () { showTab(this); });
+    tabs[j].addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var other = tabs[0] === this ? tabs[1] : tabs[0];
+        showTab(other); other.focus();
+      }
+    });
+  }
+  showTab(tabs[0]);
+})();
+</script>
+</body>
+</html>

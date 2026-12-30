@@ -303,17 +303,6 @@ html:has(.lightbox[open]){overflow:hidden}
 <link rel="stylesheet" href="../../assets/tipo-sans.css">
 <link rel="stylesheet" href="../../assets/tipo-mixta.css">
 <link rel="stylesheet" href="../../assets/ficha-carrusel.css">
-<style>
-/* Color de la ficha de Fervo Energy, sacado de la tierra de la foto aérea de Cape Station.
-   Va aquí porque assets/ficha-carrusel.css no se toca en esta rama. */
-@media (max-width:899px){
-  .fc.fc-p-fervo-energy{--fc-fondo:#6B4638;--fc-texto:#FFFFFF;--fc-suave:#F3E4DC;--fc-cat:#F1D8CC}
-  .fc-p-fervo-energy .fc-portada img{object-position:46% 50%}
-  .fc-p-fervo-energy .fc-pos-3 img{object-position:56% 40%}
-  .fc-p-fervo-energy .fc-pos-5 img{object-position:55% 50%}
-  .fc-p-fervo-energy .fc-pos-7 img{object-position:50% 50%}
-}
-</style>
 </head>
 <body>
 <div class="fc fc-p-fervo-energy" id="fc" hidden role="region" aria-roledescription="carrusel" aria-label="Calor bajo contrato, lectura en pantallas">
@@ -405,10 +394,9 @@ html:has(.lightbox[open]){overflow:hidden}
       <div class="fc-texto">
         <img class="fc-logo-cierre" src="../../assets/logo-antes-light.svg" alt="Antes?" width="63" height="18">
         <p class="fc-frase">En el llano de Cape Station, las torres de perforación siguen levantadas junto a aerogeneradores y montañas nevadas. Debajo, el calor de la roca ya tiene compradores con contrato para los próximos quince años.</p>
-        <!-- TODO enlaces -->
-        <a class="fc-siguiente" href="../../">
-          <span class="fc-sig-k">Portada</span>
-          <span class="fc-sig-t">Volver a Antes? <span aria-hidden="true">→</span></span>
+        <a class="fc-siguiente" href="../science-prima/">
+          <span class="fc-sig-k">Siguiente · Science Corporation · PRIMA</span>
+          <span class="fc-sig-t">Letras bajo la retina <span aria-hidden="true">→</span></span>
         </a>
         <a class="fc-anterior" href="../../" data-fc-titulo="Portada" hidden>
           <span class="fc-sig-k">Portada</span>
@@ -605,10 +593,9 @@ html:has(.lightbox[open]){overflow:hidden}
     </details>
 
     <nav class="end" aria-label="Navegación entre piezas">
-      <!-- TODO enlaces -->
-      <a class="end-next" href="../../">
-        <span class="end-k">Portada</span>
-        <span class="end-t">Volver a Antes? <span class="arr" aria-hidden="true">→</span></span>
+      <a class="end-next" href="../science-prima/">
+        <span class="end-k">Siguiente · Science Corporation · PRIMA</span>
+        <span class="end-t">Letras bajo la retina <span class="arr" aria-hidden="true">→</span></span>
       </a>
       <a class="end-back" href="../../"><span aria-hidden="true">←</span> Volver a portada</a>
     </nav>
@@ -648,3 +635,43 @@ html:has(.lightbox[open]){overflow:hidden}
     }
     function go(n) {
       n = Math.max(0, Math.min(cards.length - 1, n));
+      track.scrollTo({ left: cards[n].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+    }
+    track.addEventListener('scroll', paint, { passive: true });
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(idx + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
+    paint();
+  }
+
+  carousel(document.getElementById('specs-track'), '.scard', document.getElementById('spec-now'),
+    document.getElementById('spec-dots'), null, null);
+
+  // Balance: pestañas en móvil, dos columnas en escritorio
+  var tabs = document.querySelectorAll('.tabs [role=tab]');
+  var panels = { 'tab-pro': document.getElementById('pan-pro'), 'tab-con': document.getElementById('pan-con') };
+  function showTab(t) {
+    for (var k = 0; k < tabs.length; k++) {
+      var on = tabs[k] === t;
+      tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[k].tabIndex = on ? 0 : -1;
+      panels[tabs[k].id].hidden = !on;
+    }
+  }
+  for (var j = 0; j < tabs.length; j++) {
+    tabs[j].addEventListener('click', function () { showTab(this); });
+    tabs[j].addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var other = tabs[0] === this ? tabs[1] : tabs[0];
+        showTab(other); other.focus();
+      }
+    });
+  }
+  showTab(tabs[0]);
+})();
+</script>
+</body>
+</html>

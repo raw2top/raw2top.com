@@ -194,6 +194,9 @@ footer a{color:#F5F4F0}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:220ms;animation-timing-function:ease-out}
 ::view-transition-image-pair(*){isolation:auto}
 ::view-transition-old(*),::view-transition-new(*){mix-blend-mode:normal;height:100%;object-fit:cover}
+.row.vt-fervo-energy .ph{view-transition-name:vt-fervo-energy}
+.row.vt-science .ph{view-transition-name:vt-science}
+.row.vt-blue-origin .ph{view-transition-name:vt-blue-origin}
 .row.vt-uni-doggie .ph{view-transition-name:vt-uni-doggie}
 .row.vt-uni-doggie .ph img{object-position:85% 50%}
 .row.vt-uscan .ph{view-transition-name:vt-uscan}
@@ -322,6 +325,33 @@ a,button{-webkit-tap-highlight-color:transparent}
   </div>
 
   <div class="arc-track" id="arc-track" role="region" aria-roledescription="carrusel" aria-label="Lo nuevo: piezas de más reciente a más antigua" tabindex="0">
+    <a data-seccion="negocios" class="row vt-fervo-energy" href="piezas/fervo-energy/">
+      <div class="ph"><img src="piezas/fervo-energy/assets/hero.jpg" alt="Vista aérea de Cape Station en diciembre de 2025: una gran estructura rectangular de refrigeración en primer plano, torres de perforación y caminos de tierra en el desierto de Utah, con montañas al fondo bajo un cielo rosado" width="1800" height="1334" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Negocios</p>
+        <h3>Calor bajo contrato</h3>
+        <p class="meta">Fervo Energy</p>
+        <div class="foot"><time datetime="2026-12-30">30 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="negocios" class="row vt-science" href="piezas/science-prima/">
+      <div class="ph"><img src="piezas/science-prima/assets/hero.jpg" alt="El implante PRIMA, una pequeña placa cuadrada de color cobrizo cubierta de píxeles, sujeto entre las puntas de unas pinzas" width="1800" height="1236" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Negocios</p>
+        <h3>Letras bajo la retina</h3>
+        <p class="meta">Science Corporation · PRIMA</p>
+        <div class="foot"><time datetime="2026-12-30">30 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="negocios" class="row vt-blue-origin" href="piezas/blue-origin/">
+      <div class="ph"><img src="piezas/blue-origin/assets/hero.jpg" alt="El cohete New Glenn de Blue Origin, blanco y negro, en vertical en su plataforma de lanzamiento entre dos torres, bajo un cielo turquesa" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Negocios</p>
+        <h3>Órbita compartida</h3>
+        <p class="meta">Blue Origin</p>
+        <div class="foot"><time datetime="2026-12-30">30 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
     <a data-seccion="objetos" class="row vt-uni-doggie" href="piezas/uni-doggie/">
       <div class="ph"><img src="piezas/uni-doggie/assets/bufanda.jpg" alt="El UNI-DOGGIE, un perro robot blanco de Unitree, sentado sobre una mesa con una bufanda a cuadros" width="1280" height="770" loading="lazy"></div>
       <div class="txt">
@@ -412,6 +442,47 @@ a,button{-webkit-tap-highlight-color:transparent}
 </section>
 
 <!-- Secciones temáticas. Para añadir otra (por ejemplo, Negocios), copia el bloque «objetos» completo y cambia data-seccion, los ids, sus referencias aria y los textos del encabezado y de los controles. -->
+<section class="wrap archive" id="seccion-negocios" data-seccion="negocios" aria-labelledby="arc-title-negocios">
+  <div class="arc-head">
+    <h2 id="arc-title-negocios"><span class="arc-lead">Negocios.</span> <span class="arc-sub">Empresas, dinero y contratos detrás de lo nuevo.</span></h2>
+  </div>
+
+  <div class="arc-track" id="arc-track-negocios" role="region" aria-roledescription="carrusel" aria-label="Negocios: piezas de más reciente a más antigua" tabindex="0">
+    <a data-seccion="negocios" class="row vt-fervo-energy" href="piezas/fervo-energy/">
+      <div class="ph"><img src="piezas/fervo-energy/assets/hero.jpg" alt="Vista aérea de Cape Station en diciembre de 2025: una gran estructura rectangular de refrigeración en primer plano, torres de perforación y caminos de tierra en el desierto de Utah, con montañas al fondo bajo un cielo rosado" width="1800" height="1334" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Negocios</p>
+        <h3>Calor bajo contrato</h3>
+        <p class="meta">Fervo Energy</p>
+        <div class="foot"><time datetime="2026-12-30">30 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="negocios" class="row vt-science" href="piezas/science-prima/">
+      <div class="ph"><img src="piezas/science-prima/assets/hero.jpg" alt="El implante PRIMA, una pequeña placa cuadrada de color cobrizo cubierta de píxeles, sujeto entre las puntas de unas pinzas" width="1800" height="1236" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Negocios</p>
+        <h3>Letras bajo la retina</h3>
+        <p class="meta">Science Corporation · PRIMA</p>
+        <div class="foot"><time datetime="2026-12-30">30 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="negocios" class="row vt-blue-origin" href="piezas/blue-origin/">
+      <div class="ph"><img src="piezas/blue-origin/assets/hero.jpg" alt="El cohete New Glenn de Blue Origin, blanco y negro, en vertical en su plataforma de lanzamiento entre dos torres, bajo un cielo turquesa" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Negocios</p>
+        <h3>Órbita compartida</h3>
+        <p class="meta">Blue Origin</p>
+        <div class="foot"><time datetime="2026-12-30">30 dic 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+  </div>
+  <div class="arc-controls" id="arc-controls-negocios" hidden>
+    <button type="button" class="arc-prev" aria-controls="arc-track-negocios" aria-label="Pieza anterior en Negocios" id="arc-prev-negocios"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="arc-next" aria-controls="arc-track-negocios" aria-label="Pieza siguiente en Negocios" id="arc-next-negocios"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p class="arc-status" id="arc-status-negocios" role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+
 <section class="wrap archive" id="seccion-objetos" data-seccion="objetos" aria-labelledby="arc-title-objetos">
   <div class="arc-head">
     <h2 id="arc-title-objetos"><span class="arc-lead">Objetos.</span> <span class="arc-sub">Máquinas, dispositivos y espacios poco comunes.</span></h2>

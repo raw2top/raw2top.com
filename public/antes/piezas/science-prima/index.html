@@ -297,13 +297,6 @@ html:has(.lightbox[open]){overflow:hidden}
   .photo.bleed img,.photo.bleed video{border-radius:var(--radio-grande)}
 }
 
-/* Science Corporation · PRIMA — color de la ficha en el carrusel móvil (beige cálido de la foto principal). */
-@media (max-width:899px){
-  .fc.fc-p-science{--fc-fondo:#CDBBA6}
-  .fc-p-science .fc-clara-fondo{--fc-texto:#1F1A13;--fc-suave:#3B3125;--fc-cat:#442E0F}
-  .fc.fc-p-science .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:50% 50%}
-  .fc.fc-p-science .fc-foto.fc-pos-3.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:100% 50%}
-}
 .hero.vt-science{view-transition-name:vt-science}
 .hero.vt-science img{aspect-ratio:1800 / 1236;object-fit:contain;object-position:50% 50%}
 </style>
@@ -398,14 +391,13 @@ html:has(.lightbox[open]){overflow:hidden}
       <div class="fc-texto">
         <img class="fc-logo-cierre" src="../../assets/logo-antes-light.svg" alt="Antes?" width="63" height="18">
         <p class="fc-frase">El implante cabe entre las puntas de unas pinzas. Mide 2 × 2 milímetros y reúne 378 píxeles que convierten en impulsos la luz infrarroja de las gafas.</p>
-        <!-- TODO enlaces -->
-        <a class="fc-siguiente" href="../../">
-          <span class="fc-sig-k">Siguiente</span>
-          <span class="fc-sig-t">Volver a portada <span aria-hidden="true">→</span></span>
+        <a class="fc-siguiente" href="../blue-origin/">
+          <span class="fc-sig-k">Siguiente · Blue Origin</span>
+          <span class="fc-sig-t">Órbita compartida <span aria-hidden="true">→</span></span>
         </a>
-        <a class="fc-anterior" href="../../" data-fc-titulo="Portada" hidden>
-          <span class="fc-sig-k">Anterior</span>
-          <span class="fc-sig-t">Volver a portada <span aria-hidden="true">←</span></span>
+        <a class="fc-anterior" href="../fervo-energy/" data-fc-titulo="Fervo Energy — Calor bajo contrato" hidden>
+          <span class="fc-sig-k">Anterior · Fervo Energy</span>
+          <span class="fc-sig-t">Calor bajo contrato <span aria-hidden="true">←</span></span>
         </a>
         <a class="fc-volver" href="../../">Volver a portada</a>
       </div>
@@ -597,10 +589,9 @@ html:has(.lightbox[open]){overflow:hidden}
     </details>
 
     <nav class="end" aria-label="Navegación entre piezas">
-      <!-- TODO enlaces -->
-      <a class="end-next" href="../../">
-        <span class="end-k">Siguiente</span>
-        <span class="end-t">Volver a portada <span class="arr" aria-hidden="true">→</span></span>
+      <a class="end-next" href="../blue-origin/">
+        <span class="end-k">Siguiente · Blue Origin</span>
+        <span class="end-t">Órbita compartida <span class="arr" aria-hidden="true">→</span></span>
       </a>
       <a class="end-back" href="../../"><span aria-hidden="true">←</span> Volver a portada</a>
     </nav>
@@ -640,3 +631,43 @@ html:has(.lightbox[open]){overflow:hidden}
     }
     function go(n) {
       n = Math.max(0, Math.min(cards.length - 1, n));
+      track.scrollTo({ left: cards[n].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+    }
+    track.addEventListener('scroll', paint, { passive: true });
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(idx + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
+    paint();
+  }
+
+  carousel(document.getElementById('specs-track'), '.scard', document.getElementById('spec-now'),
+    document.getElementById('spec-dots'), null, null);
+
+  // Balance: pestañas en móvil, dos columnas en escritorio
+  var tabs = document.querySelectorAll('.tabs [role=tab]');
+  var panels = { 'tab-pro': document.getElementById('pan-pro'), 'tab-con': document.getElementById('pan-con') };
+  function showTab(t) {
+    for (var k = 0; k < tabs.length; k++) {
+      var on = tabs[k] === t;
+      tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[k].tabIndex = on ? 0 : -1;
+      panels[tabs[k].id].hidden = !on;
+    }
+  }
+  for (var j = 0; j < tabs.length; j++) {
+    tabs[j].addEventListener('click', function () { showTab(this); });
+    tabs[j].addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var other = tabs[0] === this ? tabs[1] : tabs[0];
+        showTab(other); other.focus();
+      }
+    });
+  }
+  showTab(tabs[0]);
+})();
+</script>
+</body>
+</html>
