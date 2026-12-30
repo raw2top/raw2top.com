@@ -9,6 +9,8 @@
   if (!estado || !panel || !boton) return;
   var raiz = document.documentElement;
   /* Con dedo o ratón no se marca el foco (borde negro); con teclado, sí. */
+  raiz.classList.add('usa-puntero');
+  function enfocar(el) { if (el && !raiz.classList.contains('usa-puntero')) el.focus({ preventScroll: true }); }
   document.addEventListener('pointerdown', function () { raiz.classList.add('usa-puntero'); }, true);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape' || e.key.indexOf('Arrow') === 0) raiz.classList.remove('usa-puntero');
@@ -28,7 +30,7 @@
     estado.setAttribute('aria-expanded', 'true');
     panel.removeAttribute('aria-hidden');
     var lista = enfocables();
-    if (lista.length) lista[0].focus({ preventScroll: true });
+    if (lista.length) enfocar(lista[0]);
   }
   function cerrar(devolverFoco) {
     if (!estado.checked) return;
@@ -42,7 +44,7 @@
     raiz.classList.remove('menu-abierto');
     estado.setAttribute('aria-expanded', 'false');
     panel.setAttribute('aria-hidden', 'true');
-    if (devolverFoco !== false) estado.focus({ preventScroll: true });
+    if (devolverFoco !== false) enfocar(estado);
   }
   panel.setAttribute('aria-hidden', estado.checked ? 'false' : 'true');
   estado.setAttribute('aria-expanded', estado.checked ? 'true' : 'false');
@@ -117,7 +119,7 @@
         setTimeout(function () {
           if (estado.checked && !panel.contains(document.activeElement)) {
             var destino = g.foco || enfocables()[0];
-            if (destino) destino.focus({ preventScroll: true });
+            enfocar(destino);
           }
         }, 0);
       }
@@ -248,7 +250,7 @@
       var destino = document.getElementById(decodeURIComponent(url.hash.slice(1)));
       if (destino) {
         if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');
-        setTimeout(function () { destino.focus({ preventScroll: true }); }, 0);
+        setTimeout(function () { enfocar(destino); }, 0);
       }
     }
   });
