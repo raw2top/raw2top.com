@@ -86,3 +86,7 @@ html.menu-arrastrando:has(.menu-estado) body > :not(.menu-panel,.menu-velo,scrip
 .top .marca-centro{padding:12px 0}
 /* Evita que la página se desplace al ocultar la barra de scroll mientras el menú está abierto. */
 html{scrollbar-gutter:stable}
+
+html.usa-puntero .top :focus,html.usa-puntero .top :focus-visible,html.usa-puntero .top .menu-estado:focus-visible+.menu-boton,html.usa-puntero .menu-panel :focus,html.usa-puntero .menu-panel :focus-visible{outline:none}
+html.usa-puntero .top .idioma>summary:focus-visible,html.usa-puntero .top .idioma-menu a:focus-visible{outline:none}
+.top .marca-centro{-webkit-tap-highlight-color:transparent}

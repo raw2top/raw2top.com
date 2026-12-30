@@ -8,6 +8,11 @@
   var boton = document.querySelector('.menu-boton');
   if (!estado || !panel || !boton) return;
   var raiz = document.documentElement;
+  /* Con dedo o ratón no se marca el foco (borde negro); con teclado, sí. */
+  document.addEventListener('pointerdown', function () { raiz.classList.add('usa-puntero'); }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape' || e.key.indexOf('Arrow') === 0) raiz.classList.remove('usa-puntero');
+  }, true);
   var velo = document.querySelector('.menu-velo');
   var gesto = null;
   var bloquearClick = false;
