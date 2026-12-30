@@ -307,6 +307,7 @@ html:has(.lightbox[open]){overflow:hidden}
 <link rel="stylesheet" href="/antes/assets/tipo-mixta.css">
 <link rel="stylesheet" href="/antes/assets/ficha-carrusel.css">
 <link rel="stylesheet" href="/antes/assets/idioma.css">
+<link rel="stylesheet" href="/antes/assets/menu.css">
 </head>
 <body>
 <div class="fc fc-p-cr450" id="fc" hidden role="region" aria-roledescription="carousel" aria-label="Four hundred an hour, screen-by-screen reading">
@@ -428,6 +429,29 @@ html:has(.lightbox[open]){overflow:hidden}
 
 <header class="top">
   <div class="in">
+    <div class="menu-lat">
+        <input class="menu-estado" type="checkbox" id="menu-estado" aria-label="Menu" aria-controls="menu-panel" aria-expanded="false">
+        <label class="menu-boton" for="menu-estado" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></label>
+        <label class="menu-velo" for="menu-estado" aria-hidden="true"></label>
+        <nav class="menu-panel" id="menu-panel" aria-label="Menú">
+          <div class="menu-cab">
+            <a class="menu-marca" href="/antes/en/" aria-label="Antes?, home"><img class="logo" src="/antes/assets/logo-antes.svg" alt="Antes?" width="70" height="20"><span class="menu-lema">News that truly matters</span></a>
+            <label class="menu-cerrar" for="menu-estado" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></label>
+          </div>
+          <ul class="menu-nav">
+            <li><a href="/antes/en/#seccion-lo-nuevo">Latest</a></li>
+            <li><a href="/antes/en/#seccion-negocios">Business</a></li>
+            <li><a href="/antes/en/#seccion-vehiculos">Vehicles</a></li>
+            <li><a href="/antes/en/#seccion-objetos">Objects</a></li>
+          </ul>
+          <ul class="menu-secundaria">
+            <li><a href="/antes/revista/01/">Issue No. 1</a></li>
+            <li><a href="/antes/en/sobre/">About us</a></li>
+            <li><a class="menu-suscribir" href="/antes/en/#newsletter">Subscribe</a></li>
+          </ul>
+          <div class="menu-idiomas" role="group" aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><a href="/antes/piezas/cr450/" lang="es" hreflang="es">Español</a><span class="menu-sep" aria-hidden="true">/</span><a href="/antes/en/piezas/cr450/" lang="en" hreflang="en" aria-current="true">English</a></div>
+        </nav>
+        </div>
     <a class="back" href="/antes/en/" aria-label="Antes?, home"><span class="arrow" aria-hidden="true">←</span><img class="logo" src="/antes/assets/logo-antes.svg" alt="Antes?" width="60" height="17"></a>
     <details class="idioma">
       <summary aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></summary>
@@ -693,5 +717,6 @@ html:has(.lightbox[open]){overflow:hidden}
 })();
 </script>
 <script src="/antes/assets/idioma.js" defer></script>
+<script src="/antes/assets/menu.js" defer></script>
 </body>
 </html>

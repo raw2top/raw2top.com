@@ -1,0 +1,70 @@
+/* Antes? — menú lateral de la barra superior y logo centrado. Compartido por ES y EN.
+   Sin JavaScript funciona igual: el interruptor es una casilla oculta y el botón, el velo y la X son <label>. */
+
+/* ---------- barra superior: menú a la izquierda, logo centrado, globo a la derecha ---------- */
+.top .wrap,.top .in{position:relative}
+.top .menu-lat{position:relative;flex:none;margin-left:-11px}
+.top .menu-estado{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.top .menu-boton{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radio-circulo,50%);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.top .menu-boton:hover{opacity:.6}
+.top .menu-estado:focus-visible+.menu-boton{outline:2px solid var(--ink);outline-offset:-4px}
+.top .menu-boton svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+
+/* El logo va en el centro exacto de la barra, no entre los botones. */
+.top .left,.top .back,.top .marca-centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+.top .left{display:flex;align-items:center}
+.top .note{display:none}
+.top .back .arrow{display:none}
+.top .top-ed{display:none}
+.top .marca-centro{display:flex;align-items:center;padding:12px 0}
+.top .marca-centro .logo{display:block;height:18px;width:auto}
+.top .marca-centro:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* ---------- velo y panel ---------- */
+.menu-velo{position:fixed;inset:0;z-index:300;background:rgba(17,17,16,.38);opacity:0;visibility:hidden;cursor:pointer;transition:opacity .2s ease,visibility 0s linear .2s}
+.menu-panel{position:fixed;top:0;bottom:0;left:0;z-index:310;display:flex;flex-direction:column;width:300px;max-width:84vw;padding:10px 24px max(20px,env(safe-area-inset-bottom));background:#F5F4F0;color:var(--ink,#111110);box-shadow:8px 0 32px rgba(17,17,16,.12);transform:translateX(-100%);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;transition:transform .2s ease,visibility 0s linear .2s;font-family:var(--sans,"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif)}
+.menu-estado:checked~.menu-velo{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}
+.menu-estado:checked~.menu-panel{transform:none;visibility:visible;transition:transform .2s ease,visibility 0s}
+html.menu-abierto,html.menu-abierto body{overflow:hidden}
+
+.menu-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:44px}
+.menu-marca{display:flex;flex-direction:column;gap:6px;padding-top:12px;color:var(--ink,#111110)}
+.menu-marca .logo{display:block;height:20px;width:auto}
+.menu-lema{font-size:13px;line-height:1.3;color:var(--stone,#6E6D68)}
+.top .menu-cerrar{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-right:-12px;border-radius:var(--radio-circulo,50%);color:var(--ink,#111110);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.top .menu-cerrar:hover{opacity:.6}
+.top .menu-cerrar svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+
+.menu-nav{margin-top:28px}
+.menu-panel ul{list-style:none;margin:0;padding:0}
+.menu-panel a{color:var(--ink,#111110)}
+.menu-nav a{display:flex;align-items:center;min-height:48px;font-family:var(--serif,"Instrument Serif",Georgia,"Times New Roman",serif);font-size:28px;line-height:1.1;letter-spacing:-.01em;transition:color .15s}
+.menu-nav a:hover{color:#B54712}
+.menu-secundaria{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule,#E2E0D8)}
+.menu-secundaria a{display:flex;align-items:center;min-height:44px;font-size:16px;line-height:1.3}
+.menu-secundaria a:hover{color:#B54712}
+.menu-secundaria .menu-suscribir{color:#B54712;font-weight:600}
+
+.menu-idiomas{margin-top:auto;padding-top:18px;border-top:1px solid var(--rule,#E2E0D8);display:flex;align-items:center;gap:10px;font-size:15px}
+.menu-idiomas svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--stone,#6E6D68);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.menu-idiomas a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--stone,#6E6D68)}
+.menu-idiomas a[aria-current]{color:var(--ink,#111110);font-weight:600}
+.menu-idiomas a:hover{color:#B54712}
+.menu-idiomas .menu-sep{color:var(--rule-strong,#CFCCC2)}
+.menu-panel a:focus-visible{outline:2px solid var(--ink,#111110);outline-offset:2px;border-radius:3px}
+.menu-panel :focus{outline-offset:2px}
+.menu-cerrar:focus-visible{outline:2px solid var(--ink,#111110);outline-offset:-4px}
+
+@media (prefers-reduced-motion:reduce){
+  .menu-velo,.menu-panel,.menu-estado:checked~.menu-velo,.menu-estado:checked~.menu-panel{transition:none}
+}
+
+/* Ajustes frente a los estilos propios de la barra de cada página. */
+.top .menu-panel a{padding:0}
+.top .menu-panel a:hover{opacity:1}
+.top .menu-panel a:active{opacity:.7}
+.top .menu-marca{padding-top:12px}
+.top .marca-centro{padding:12px 0}
+/* Evita que la página se desplace al ocultar la barra de scroll mientras el menú está abierto. */
+html{scrollbar-gutter:stable}
+.top .menu-estado:checked~.menu-panel .menu-cerrar:focus-visible{outline:2px solid var(--ink,#111110);outline-offset:-4px}
