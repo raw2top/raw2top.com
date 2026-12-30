@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silence with a pulse · OKA Mori · ANTES</title>
+<title>Silence with a pulse · OKA Mori — Antes?</title>
 <meta name="description" content="Mori is the first object from OKA, a robotics studio based in Cambridge, Massachusetts, and Shenzhen. It is the size of a table lamp, does not speak and responds with light, sound and subtle movements.">
 <link rel="canonical" href="https://raw2top.com/antes/en/piezas/oka-mori/">
 <link rel="alternate" hreflang="es" href="https://raw2top.com/antes/piezas/oka-mori/">
@@ -299,6 +299,7 @@ html:has(.lightbox[open]){overflow:hidden}
 <link rel="stylesheet" href="/antes/assets/tipo-sans.css">
 <link rel="stylesheet" href="/antes/assets/tipo-mixta.css">
 <link rel="stylesheet" href="/antes/assets/ficha-carrusel.css">
+<link rel="stylesheet" href="/antes/assets/idioma.css">
 </head>
 <body>
 <div class="fc fc-p-oka-mori" id="fc" hidden role="region" aria-roledescription="carousel" aria-label="Silence with a pulse, screen-by-screen reading">
@@ -426,7 +427,15 @@ html:has(.lightbox[open]){overflow:hidden}
 <header class="top">
   <div class="in">
     <a class="back" href="/antes/en/" aria-label="Antes?, home"><span class="arrow" aria-hidden="true">←</span><img class="logo" src="/antes/assets/logo-antes.svg" alt="Antes?" width="60" height="17"></a>
-    <a class="sub" href="/antes/en/#newsletter">Subscribe</a>
+    <details class="idioma">
+      <summary aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></summary>
+      <nav class="idioma-menu" aria-label="Idioma / Language">
+        <ul>
+          <li><a href="/antes/piezas/oka-mori/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="/antes/en/piezas/oka-mori/" lang="en" hreflang="en" aria-current="true">English<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -434,7 +443,7 @@ html:has(.lightbox[open]){overflow:hidden}
 <article>
 <section class="opener">
     <div class="head">
-      <p class="tag"><span class="cat">Robotics</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-10-22">22 Oct 2026</time><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-10">Updated Dec 10, 2026</time></p>
+      <p class="tag"><span class="cat">Robotics</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-10-22">22 Oct 2026</time><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-10">Updated 10 Dec 2026</time></p>
       <h1>Silence with a pulse</h1>
       <p class="deck">Mori is the first object from OKA, a robotics studio based in Cambridge, Massachusetts, and Shenzhen. It is the size of a table lamp, does not speak and responds with light, sound and subtle movements.</p>
     </div>
@@ -674,6 +683,7 @@ html:has(.lightbox[open]){overflow:hidden}
 
 <footer>
   <img class="foot-logo" src="/antes/assets/logo-antes-light.svg" alt="Antes?" width="49" height="14">
+  <a class="foot-sub" href="/antes/en/#newsletter">Subscribe</a>
 </footer>
 
 <script src="/antes/assets/photo-zoom.js" defer></script>
@@ -761,5 +771,6 @@ html:has(.lightbox[open]){overflow:hidden}
   showTab(tabs[0]);
 })();
 </script>
+<script src="/antes/assets/idioma.js" defer></script>
 </body>
 </html>

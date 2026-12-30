@@ -29,6 +29,7 @@
 (function () {
   var fc = document.getElementById('fc');
   if (!fc) return;
+  var en = (document.documentElement.lang || 'es').toLowerCase().indexOf('en') === 0;
   var pista = fc.querySelector('.fc-pista');
   var pantallas = Array.prototype.slice.call(fc.querySelectorAll('.fc-pantalla'));
   var segmentos = Array.prototype.slice.call(fc.querySelectorAll('.fc-progreso i'));
@@ -68,7 +69,7 @@
     }
     if (ahora) ahora.textContent = String(n + 1);
     fc.classList.toggle('fc-clara', pantallas[n].classList.contains('fc-crema') || pantallas[n].classList.contains('fc-clara-fondo') || pantallas[n].classList.contains('fc-foto-clara'));
-    if (cambio && vivo) vivo.textContent = 'Pantalla ' + (n + 1) + ' de ' + pantallas.length;
+    if (cambio && vivo) vivo.textContent = en ? 'Screen ' + (n + 1) + ' of ' + pantallas.length : 'Pantalla ' + (n + 1) + ' de ' + pantallas.length;
   }
 
   var pendiente = false;
@@ -133,14 +134,14 @@
     var dato = enlaceSiguiente && enlaceSiguiente.getAttribute('data-fc-titulo');
     if (dato) return dato;
     if (!enlaceSiguiente) return '';
-    var k = textoLimpio(enlaceSiguiente.querySelector('.fc-sig-k')).replace(/^Siguiente\s*·\s*/i, '');
+    var k = textoLimpio(enlaceSiguiente.querySelector('.fc-sig-k')).replace(en ? /^Next\s*·\s*/i : /^Siguiente\s*·\s*/i, '');
     var t = textoLimpio(enlaceSiguiente.querySelector('.fc-sig-t'));
-    if (k && t && k !== 'Siguiente') return k + ' — ' + t;
+    if (k && t && k !== (en ? 'Next' : 'Siguiente')) return k + ' — ' + t;
     return t || k || textoLimpio(enlaceSiguiente);
   }
 
   var titulo = tituloSiguiente();
-  var textoSiguiente = terminaEnPortada ? 'Portada' : (titulo ? 'Siguiente: ' + titulo : 'Siguiente pieza');
+  var textoSiguiente = terminaEnPortada ? (en ? 'Home' : 'Portada') : (titulo ? (en ? 'Next: ' : 'Siguiente: ') + titulo : (en ? 'Next story' : 'Siguiente pieza'));
 
   var urlAnterior = direccion(enlaceAnterior && enlaceAnterior.getAttribute('href')) || urlPortada;
   var empiezaEnPortada = !!(urlAnterior && urlPortada && urlAnterior.href === urlPortada.href);
@@ -148,12 +149,12 @@
   if (enlaceAnterior) {
     tituloAnterior = enlaceAnterior.getAttribute('data-fc-titulo') || '';
     if (!tituloAnterior) {
-      var kAnt = textoLimpio(enlaceAnterior.querySelector('.fc-sig-k')).replace(/^Anterior\s*·\s*/i, '');
+      var kAnt = textoLimpio(enlaceAnterior.querySelector('.fc-sig-k')).replace(en ? /^Previous\s*·\s*/i : /^Anterior\s*·\s*/i, '');
       var tAnt = textoLimpio(enlaceAnterior.querySelector('.fc-sig-t'));
-      tituloAnterior = kAnt && tAnt && kAnt !== 'Anterior' ? kAnt + ' — ' + tAnt : (tAnt || kAnt || textoLimpio(enlaceAnterior));
+      tituloAnterior = kAnt && tAnt && kAnt !== (en ? 'Previous' : 'Anterior') ? kAnt + ' — ' + tAnt : (tAnt || kAnt || textoLimpio(enlaceAnterior));
     }
   }
-  var textoAnterior = empiezaEnPortada ? 'Portada' : (tituloAnterior ? 'Anterior: ' + tituloAnterior : 'Pieza anterior');
+  var textoAnterior = empiezaEnPortada ? (en ? 'Home' : 'Portada') : (tituloAnterior ? (en ? 'Previous: ' : 'Anterior: ') + tituloAnterior : (en ? 'Previous story' : 'Pieza anterior'));
 
   var UMBRAL_BLOQUEO = 12;
   var UMBRAL_VERTICAL = 85;
@@ -169,7 +170,7 @@
   var instrucciones = document.createElement('span');
   instrucciones.className = 'fc-vivo';
   instrucciones.id = 'fc-instrucciones';
-  instrucciones.textContent = 'Flecha abajo o Avanzar página: siguiente pieza. Flecha arriba o Retroceder página: pieza anterior.';
+  instrucciones.textContent = en ? 'Down arrow or Page Down: next story. Up arrow or Page Up: previous story.' : 'Flecha abajo o Avanzar página: siguiente pieza. Flecha arriba o Retroceder página: pieza anterior.';
   fc.appendChild(instrucciones);
   pista.setAttribute('aria-describedby', instrucciones.id);
 
@@ -214,7 +215,7 @@
 
   function mostrarAviso(tipo, sentido, progreso) {
     var anterior = tipo === 'anterior';
-    var texto = tipo === 'portada' ? 'Portada' : (anterior ? textoAnterior : textoSiguiente);
+    var texto = tipo === 'portada' ? (en ? 'Home' : 'Portada') : (anterior ? textoAnterior : textoSiguiente);
     var lateral = sentido === 'lateral' || sentido === 'lateral-atras';
     var flecha = sentido === 'lateral' ? '→' : (sentido === 'lateral-atras' ? '←' : (anterior ? '↓' : '↑'));
     var clase = 'fc-aviso fc-aviso-' + (lateral ? 'lateral' : (anterior ? 'arriba' : 'abajo'));

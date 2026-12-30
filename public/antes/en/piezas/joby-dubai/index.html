@@ -307,6 +307,7 @@ html:has(.lightbox[open]){overflow:hidden}
 <link rel="stylesheet" href="/antes/assets/tipo-sans.css">
 <link rel="stylesheet" href="/antes/assets/tipo-mixta.css">
 <link rel="stylesheet" href="/antes/assets/ficha-carrusel.css">
+<link rel="stylesheet" href="/antes/assets/idioma.css">
 </head>
 <body>
 <div class="fc fc-p-joby-dubai" id="fc" hidden role="region" aria-roledescription="carousel" aria-label="From the airport to the marina, screen-by-screen reading">
@@ -430,7 +431,15 @@ html:has(.lightbox[open]){overflow:hidden}
 <header class="top">
   <div class="in">
     <a class="back" href="/antes/en/" aria-label="Antes?, home"><span class="arrow" aria-hidden="true">←</span><img class="logo" src="/antes/assets/logo-antes.svg" alt="Antes?" width="60" height="17"></a>
-    <a class="sub" href="/antes/en/#newsletter">Subscribe</a>
+    <details class="idioma">
+      <summary aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></summary>
+      <nav class="idioma-menu" aria-label="Idioma / Language">
+        <ul>
+          <li><a href="/antes/piezas/joby-dubai/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="/antes/en/piezas/joby-dubai/" lang="en" hreflang="en" aria-current="true">English<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -501,12 +510,12 @@ html:has(.lightbox[open]){overflow:hidden}
       <section class="balance" aria-labelledby="bal-h">
         <h2 id="bal-h">Balance</h2>
         <div class="tabs" role="tablist" aria-label="Balance for Joby’s air taxi in Dubai">
-          <button type="button" role="tab" id="tab-pro" aria-controls="pan-pro" aria-selected="true">In favor</button>
-          <button type="button" role="tab" id="tab-con" aria-controls="pan-con" aria-selected="false" tabindex="-1">Against</button>
+          <button type="button" role="tab" id="tab-pro" aria-controls="pan-pro" aria-selected="true">Pros</button>
+          <button type="button" role="tab" id="tab-con" aria-controls="pan-con" aria-selected="false" tabindex="-1">Cons</button>
         </div>
         <div class="cols">
           <div class="panel pro" id="pan-pro" role="tabpanel" aria-labelledby="tab-pro">
-            <h3>In favor</h3>
+            <h3>Pros</h3>
             <ul>
               <li>About ten minutes in the air, compared with up to 45 minutes by road at rush hour.</li>
               <li>Two terminals already built and certified, connected to public transport.</li>
@@ -515,7 +524,7 @@ html:has(.lightbox[open]){overflow:hidden}
             </ul>
           </div>
           <div class="panel con" id="pan-con" role="tabpanel" aria-labelledby="tab-con">
-            <h3>Against</h3>
+            <h3>Cons</h3>
             <ul>
               <li>Passenger service is not planned until 2027 and depends on certification.</li>
               <li>There is no confirmed price.</li>
@@ -560,7 +569,7 @@ html:has(.lightbox[open]){overflow:hidden}
 <section class="scard" aria-labelledby="s3">
 <h3 id="s3">The service</h3>
 <dl>
-<div class="r"><dt>First flight between terminals</dt><dd>Announced Dec 14, 2026<small>Pilot only</small></dd></div>
+<div class="r"><dt>First flight between terminals</dt><dd>Announced 14 Dec 2026<small>Pilot only</small></dd></div>
 <div class="r"><dt>Passenger service</dt><dd>Planned for 2027<small>Pending certification and approvals</small></dd></div>
 <div class="r"><dt>Price</dt><dd>Not confirmed</dd></div>
 <div class="r"><dt>Operator</dt><dd>Joby Aviation<small>Six-year exclusive in Dubai</small></dd></div>
@@ -599,6 +608,7 @@ html:has(.lightbox[open]){overflow:hidden}
 
 <footer>
   <img class="foot-logo" src="/antes/assets/logo-antes-light.svg" alt="Antes?" width="49" height="14">
+  <a class="foot-sub" href="/antes/en/#newsletter">Subscribe</a>
 </footer>
 
 <script src="/antes/assets/photo-zoom.js" defer></script>
@@ -666,5 +676,6 @@ html:has(.lightbox[open]){overflow:hidden}
   showTab(tabs[0]);
 })();
 </script>
+<script src="/antes/assets/idioma.js" defer></script>
 </body>
 </html>

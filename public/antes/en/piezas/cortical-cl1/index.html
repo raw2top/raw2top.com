@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cellular thinking · Cortical Labs CL1 · ANTES</title>
+<title>Cellular thinking · Cortical Labs CL1 — Antes?</title>
 <meta name="description" content="The CL1, from Cortical Labs, is a computer that computes with about 200,000 living human neurons grown on a silicon chip. The machine itself keeps them alive for up to six months.">
 <link rel="canonical" href="https://raw2top.com/antes/en/piezas/cortical-cl1/">
 <link rel="alternate" hreflang="es" href="https://raw2top.com/antes/piezas/cortical-cl1/">
@@ -301,6 +301,7 @@ html:has(.lightbox[open]){overflow:hidden}
 <link rel="stylesheet" href="/antes/assets/tipo-sans.css">
 <link rel="stylesheet" href="/antes/assets/tipo-mixta.css">
 <link rel="stylesheet" href="/antes/assets/ficha-carrusel.css">
+<link rel="stylesheet" href="/antes/assets/idioma.css">
 </head>
 <body>
 <div class="fc fc-p-cl1" id="fc" hidden role="region" aria-roledescription="carousel" aria-label="Cellular thinking, screen-by-screen reading">
@@ -431,7 +432,15 @@ html:has(.lightbox[open]){overflow:hidden}
 <header class="top">
   <div class="in">
     <a class="back" href="/antes/en/" aria-label="Antes?, home"><span class="arrow" aria-hidden="true">←</span><img class="logo" src="/antes/assets/logo-antes.svg" alt="Antes?" width="60" height="17"></a>
-    <a class="sub" href="/antes/en/#newsletter">Subscribe</a>
+    <details class="idioma">
+      <summary aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></summary>
+      <nav class="idioma-menu" aria-label="Idioma / Language">
+        <ul>
+          <li><a href="/antes/piezas/cortical-cl1/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="/antes/en/piezas/cortical-cl1/" lang="en" hreflang="en" aria-current="true">English<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -597,7 +606,7 @@ html:has(.lightbox[open]){overflow:hidden}
           <li id="r2"><span class="mono">2</span><span><a href="https://spectrum.ieee.org/biological-computer-for-sale">IEEE Spectrum</a>, Shannon Cuthrell, June 3, 2025</span></li>
           <li id="r3"><span class="mono">3</span><span><a href="https://www.nature.com/articles/d41586-026-03514-0">Nature</a>, Mohana Basu, December 1, 2026</span></li>
           <li id="r4"><span class="mono">4</span><span><a href="https://corticallabs.com/press/australian-government-backed-cortical-labs-hits-commercial-milestones-with-world-s-first-biological-computer/">Cortical Labs</a>, press release on commercial milestones, April 28, 2026</span></li>
-          <li id="r5"><span class="mono">5</span><span><a href="https://corticallabs.com/press/living-neurons-complete-standard-ai-computing-tests-at-a-fraction-of-the-energy-cost-and-1-60th-the-data/">Cortical Labs</a>, press release on benchmark tests, May 10, 2026</span></li>
+          <li id="r5"><span class="mono">5</span><span><a href="https://corticallabs.com/press/living-neurons-complete-standard-ai-computing-tests-at-a-fraction-of-the-energy-cost-and-1-60th-the-data/">Cortical Labs</a>, press release on benchmark tests, 10 May 2026</span></li>
           <li id="r6"><span class="mono">6</span><span><a href="https://corticallabs.com/press/cortical-labs-unveils-hive/">Cortical Labs</a>, press release on HIVE, October 25, 2026</span></li>
           <li id="r7"><span class="mono">7</span><span><a href="https://corticallabs.com/press/dayone-and-cortical-labs-to-develop-singapore-s-first-biological-data-center/">Cortical Labs and DayOne</a>, biological data center in Singapore, March 9, 2026</span></li>
           <li id="r8"><span class="mono">8</span><span><a href="https://corticallabs.com/cloud">Cortical Labs</a>, Cortical Cloud page</span></li>
@@ -619,6 +628,7 @@ html:has(.lightbox[open]){overflow:hidden}
 
 <footer>
   <img class="foot-logo" src="/antes/assets/logo-antes-light.svg" alt="Antes?" width="49" height="14">
+  <a class="foot-sub" href="/antes/en/#newsletter">Subscribe</a>
 </footer>
 
 <script src="/antes/assets/photo-zoom.js" defer></script>
@@ -686,5 +696,6 @@ html:has(.lightbox[open]){overflow:hidden}
   showTab(tabs[0]);
 })();
 </script>
+<script src="/antes/assets/idioma.js" defer></script>
 </body>
 </html>

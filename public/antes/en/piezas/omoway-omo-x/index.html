@@ -306,6 +306,7 @@ html:has(.lightbox[open]){overflow:hidden}
 <link rel="stylesheet" href="/antes/assets/tipo-sans.css">
 <link rel="stylesheet" href="/antes/assets/tipo-mixta.css">
 <link rel="stylesheet" href="/antes/assets/ficha-carrusel.css">
+<link rel="stylesheet" href="/antes/assets/idioma.css">
 </head>
 <body>
 <div class="fc fc-p-omoway-omo-x" id="fc" hidden role="region" aria-roledescription="carousel" aria-label="Two wheels in balance, screen-by-screen reading">
@@ -428,7 +429,15 @@ html:has(.lightbox[open]){overflow:hidden}
 <header class="top">
   <div class="in">
     <a class="back" href="/antes/en/" aria-label="Antes?, home"><span class="arrow" aria-hidden="true">←</span><img class="logo" src="/antes/assets/logo-antes.svg" alt="Antes?" width="60" height="17"></a>
-    <a class="sub" href="/antes/en/#newsletter">Subscribe</a>
+    <details class="idioma">
+      <summary aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></summary>
+      <nav class="idioma-menu" aria-label="Idioma / Language">
+        <ul>
+          <li><a href="/antes/piezas/omoway-omo-x/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="/antes/en/piezas/omoway-omo-x/" lang="en" hreflang="en" aria-current="true">English<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -443,7 +452,7 @@ html:has(.lightbox[open]){overflow:hidden}
     <figure class="hero vt-omoway-omo-x">
       <img src="/antes/piezas/omoway-omo-x/assets/hero.jpg" alt="A person in a white helmet rides a light gray OMOWAY OMO-X with side cases down a street, alongside a brick building with arches" width="1800" height="1012" fetchpriority="high">
     </figure>
-    <p class="keyline">Deliveries since Jun 15, 2026 · Balance, 63.9 million rupiah · Two CES 2027 Innovation Awards honors</p>
+    <p class="keyline">Deliveries since 15 Jun 2026 · Balance, 63.9 million rupiah · Two CES 2027 Innovation Awards honors</p>
     <p class="hero-cap">An OMO-X with side cases rides down a street alongside a brick building. Image: OMOWAY, from its <a href="https://www.omoway.com/en/omo-x">official product page</a>.</p>
   </section>
 
@@ -574,7 +583,7 @@ html:has(.lightbox[open]){overflow:hidden}
             <div class="r"><dt>Balance</dt><dd>63.9 million Rp<small>About €3,260</small></dd></div>
             <div class="r"><dt>Balance with Pilot</dt><dd>76.9 million Rp<small>About €3,920</small></dd></div>
             <div class="r"><dt>Smart</dt><dd>From 46.9 million Rp<small>About €2,390</small></dd></div>
-            <div class="r"><dt>First deliveries</dt><dd>Jun 15, 2026<small>Indonesia</small></dd></div>
+            <div class="r"><dt>First deliveries</dt><dd>15 Jun 2026<small>Indonesia</small></dd></div>
             <div class="r"><dt>Dealers</dt><dd>26<small>In Indonesia, at the end of 2026</small></dd></div>
             <div class="r"><dt>Spain and Europe</dt><dd>No sales date</dd></div>
           </dl>
@@ -613,6 +622,7 @@ html:has(.lightbox[open]){overflow:hidden}
 
 <footer>
   <img class="foot-logo" src="/antes/assets/logo-antes-light.svg" alt="Antes?" width="49" height="14">
+  <a class="foot-sub" href="/antes/en/#newsletter">Subscribe</a>
 </footer>
 
 <script src="/antes/assets/photo-zoom.js" defer></script>
@@ -680,5 +690,6 @@ html:has(.lightbox[open]){overflow:hidden}
   showTab(tabs[0]);
 })();
 </script>
+<script src="/antes/assets/idioma.js" defer></script>
 </body>
 </html>

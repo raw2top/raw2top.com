@@ -9,10 +9,11 @@
     return !img.closest('a');
   });
   if (!photos.length) return;
+  var en = (document.documentElement.lang || 'es').toLowerCase().indexOf('en') === 0;
 
   var dlg = document.createElement('dialog');
   dlg.className = 'lightbox';
-  dlg.setAttribute('aria-label', 'Foto ampliada');
+  dlg.setAttribute('aria-label', en ? 'Enlarged photo' : 'Foto ampliada');
   var big = document.createElement('img');
   big.alt = '';
   big.decoding = 'async';
@@ -22,7 +23,7 @@
   close.type = 'button';
   close.className = 'lightbox-close';
   close.textContent = '×';
-  close.setAttribute('aria-label', 'Cerrar foto ampliada');
+  close.setAttribute('aria-label', en ? 'Close enlarged photo' : 'Cerrar foto ampliada');
   dlg.appendChild(big);
   dlg.appendChild(cap);
   dlg.appendChild(close);
