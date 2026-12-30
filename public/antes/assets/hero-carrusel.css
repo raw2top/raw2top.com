@@ -1,0 +1,139 @@
+/* Antes? — carrusel automático del hero de la portada.
+   Diapositiva 1: la edición Nº 1, tal cual. Diapositiva 2: el eslogan, que lleva a «Sobre nosotros».
+   Las dos diapositivas ocupan la misma celda, así que el hero mide siempre lo mismo. */
+
+.hero-carrusel{position:relative}
+.hero-pista{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;padding-bottom:40px}
+.hero-slide{
+  grid-area:1/1;
+  min-width:0;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 700ms ease,visibility 0s linear 700ms;
+}
+.hero-slide.es-activa{
+  opacity:1;
+  visibility:visible;
+  transition:opacity 700ms ease,visibility 0s;
+}
+/* Mientras se arrastra con el dedo, la diapositiva sigue al dedo. */
+.hero-carrusel.arrastrando .hero-slide{transition:none}
+
+/* ---------- diapositiva 2: eslogan ---------- */
+.hero-sobre{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:32px 0 56px;
+  background:var(--paper);
+  -webkit-tap-highlight-color:transparent;
+}
+.hero-sobre-kicker{color:var(--stone);font-size:12.5px;font-weight:500;line-height:1.4}
+.hero-sobre-frase{
+  font-family:"Instrument Serif",Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-style:normal;
+  font-synthesis:none;
+  font-size:clamp(52px,14.5vw,76px);
+  line-height:.98;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+  max-width:11ch;
+  margin-top:18px;
+  color:var(--ink);
+}
+.hero-sobre-frase::after{
+  content:"";
+  display:block;
+  width:36px;
+  height:2px;
+  margin:26px auto 0;
+  background:#B54712;
+}
+.hero-sobre-mas{
+  display:inline-block;
+  margin-top:22px;
+  font-size:15px;
+  font-weight:500;
+  line-height:1.3;
+  color:var(--ink);
+  border-bottom:1px solid var(--rule-strong);
+  padding-bottom:2px;
+  transition:border-color .2s,opacity .2s;
+}
+.hero-sobre:active{opacity:.85}
+.hero-sobre:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+@media (hover:hover){
+  .hero-sobre:hover .hero-sobre-mas{border-color:var(--ink)}
+}
+@media (min-width:900px){
+  .hero-sobre{padding:40px 0 64px}
+  .hero-sobre-frase{font-size:clamp(76px,7.6vw,112px);max-width:12ch;margin-top:22px}
+  .hero-sobre-frase::after{margin-top:34px}
+  .hero-sobre-mas{margin-top:26px;font-size:16px}
+}
+
+/* ---------- indicadores y pausa ---------- */
+.hero-mandos{
+  position:absolute;
+  left:0;right:0;bottom:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  pointer-events:none;
+}
+.hero-puntos{display:flex;align-items:center;gap:8px;pointer-events:auto}
+.hero-punto{
+  position:relative;
+  width:28px;height:24px;
+  border:0;background:none;
+  padding:0;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-punto::before{
+  content:"";
+  display:block;
+  width:22px;height:2px;
+  border-radius:1px;
+  background:var(--rule-strong);
+  transition:background-color .3s;
+}
+.hero-punto[aria-current="true"]::before{background:var(--ink)}
+.hero-punto:focus-visible,.hero-pausa:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:3px}
+.hero-pausa{
+  pointer-events:auto;
+  width:24px;height:24px;
+  border:0;background:none;
+  padding:0;
+  cursor:pointer;
+  color:var(--stone);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:3px;
+}
+.hero-pausa svg{width:12px;height:12px;display:block;fill:currentColor}
+.hero-pausa .ico-play{display:none}
+.hero-pausa[aria-pressed="true"] .ico-play{display:block}
+.hero-pausa[aria-pressed="true"] .ico-pausa{display:none}
+@media (hover:hover){
+  .hero-punto:hover::before{background:var(--stone)}
+  .hero-pausa:hover{color:var(--ink)}
+}
+@media (min-width:900px){
+  .hero-pista{padding-bottom:34px}
+  .hero-mandos{bottom:6px}
+}
+
+.hero-estado{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-slide,.hero-slide.es-activa{transition:none}
+}
+
+.hero-pista{touch-action:pan-y}
+/* La diapositiva es un bloque normal: .edicion lleva margin:auto y en un flex se encogería. */
+.hero-slide>.hero-sobre{height:100%}

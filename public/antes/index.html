@@ -272,6 +272,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <link rel="stylesheet" href="assets/tipo-sans.css">
 <link rel="stylesheet" href="assets/tipo-mixta.css">
 <link rel="stylesheet" href="assets/fichas-color.css">
+<link rel="stylesheet" href="assets/hero-carrusel.css">
 </head>
 <body>
 <header class="top">
@@ -282,6 +283,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 </header>
 
 <main>
+<section class="hero-carrusel" id="hero-carrusel" aria-roledescription="carrusel" aria-label="Destacados de la portada">
+<div class="hero-pista">
+<div class="hero-slide es-activa" role="group" aria-roledescription="diapositiva" aria-label="1 de 2: la edición Nº 1">
 <section class="wrap edicion" aria-labelledby="edicion-title">
   <a class="edicion-media" href="/antes/revista/01/" aria-label="Antes? Nº 1 · Diciembre 2026. Abrir la página de la edición">
     <picture>
@@ -294,6 +298,27 @@ a,button{-webkit-tap-highlight-color:transparent}
     <h1 id="edicion-title" class="edicion-oculto">Antes? Nº 1 · Diciembre 2026</h1>
     <p class="edicion-kicker">Primera edición · Edición de coleccionista</p>
   </div>
+</section>
+</div>
+<div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 2: Sobre nosotros" aria-hidden="true" inert>
+  <a class="wrap hero-sobre" href="/antes/sobre/">
+    <span class="hero-sobre-kicker">Sobre nosotros</span>
+    <span class="hero-sobre-frase">Noticias verdaderamente relevantes.</span>
+    <span class="hero-sobre-mas">Quiénes somos →</span>
+  </a>
+</div>
+</div>
+<div class="hero-mandos">
+  <div class="hero-puntos">
+    <button class="hero-punto" type="button" aria-label="Diapositiva 1: la edición Nº 1" aria-current="true"></button>
+    <button class="hero-punto" type="button" aria-label="Diapositiva 2: Sobre nosotros" aria-current="false"></button>
+  </div>
+  <button class="hero-pausa" type="button" aria-pressed="false" aria-label="Pausar el carrusel">
+    <svg class="ico-pausa" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1" width="3" height="10" rx=".6"/><rect x="7" y="1" width="3" height="10" rx=".6"/></svg>
+    <svg class="ico-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.2v9.6L10.5 6z"/></svg>
+  </button>
+</div>
+<p class="hero-estado" role="status" aria-live="polite" aria-atomic="true"></p>
 </section>
 
 <section class="wrap archive" aria-labelledby="arc-title">
@@ -409,6 +434,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <footer>
   <img class="foot-logo" src="assets/logo-antes-light.svg" alt="Antes?" width="49" height="14">
 </footer>
+<script src="assets/hero-carrusel.js"></script>
 <script src="assets/archivo-carrusel.js"></script>
 <script src="assets/newsletter.js"></script>
 </body>
