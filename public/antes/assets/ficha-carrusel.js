@@ -4,6 +4,7 @@
    Dedo hacia abajo, rueda hacia arriba, ↑ o RePág → pieza anterior.
    Desde la más reciente, ese mismo gesto → portada.
    En la última pantalla, otro deslizamiento hacia delante → siguiente pieza.
+   En la primera pantalla, otro deslizamiento hacia atrás (de izquierda a derecha) → portada.
 
    Marcado necesario en cada pieza (copiar el resto de pantallas de uni-doggie):
      <link rel="stylesheet" href="/antes/assets/ficha-carrusel.css">
@@ -213,9 +214,10 @@
 
   function mostrarAviso(tipo, sentido, progreso) {
     var anterior = tipo === 'anterior';
-    var texto = anterior ? textoAnterior : textoSiguiente;
-    var flecha = sentido === 'lateral' ? '→' : (anterior ? '↓' : '↑');
-    var clase = 'fc-aviso fc-aviso-' + (sentido === 'lateral' ? 'lateral' : (anterior ? 'arriba' : 'abajo'));
+    var texto = tipo === 'portada' ? 'Portada' : (anterior ? textoAnterior : textoSiguiente);
+    var lateral = sentido === 'lateral' || sentido === 'lateral-atras';
+    var flecha = sentido === 'lateral' ? '→' : (sentido === 'lateral-atras' ? '←' : (anterior ? '↓' : '↑'));
+    var clase = 'fc-aviso fc-aviso-' + (lateral ? 'lateral' : (anterior ? 'arriba' : 'abajo'));
     if (progreso >= 1) clase += ' fc-aviso-listo';
     if (aviso.className !== clase) aviso.className = clase;
     var completo = flecha + '  ' + texto;
@@ -226,7 +228,7 @@
 
   function salir(tipo, sentido) {
     if (!disponible() || saliendo) return;
-    var destino = tipo === 'anterior' ? urlAnterior : urlSiguiente;
+    var destino = tipo === 'portada' ? urlPortada : (tipo === 'anterior' ? urlAnterior : urlSiguiente);
     if (!destino) { limpiar(); return; }
     clearTimeout(temporizador);
     saliendo = true;
@@ -240,6 +242,7 @@
     mostrarAviso(tipo, sentido, 1);
     fc.classList.add('fc-animando', 'fc-saliendo');
     if (sentido === 'lateral') desplazar(-fc.clientWidth, 0);
+    else if (sentido === 'lateral-atras') desplazar(fc.clientWidth, 0);
     else if (tipo === 'anterior') desplazar(0, fc.clientHeight);
     else desplazar(0, -fc.clientHeight);
     temporizador = setTimeout(navegar, DURACION);
@@ -267,7 +270,9 @@
       y: t.clientY,
       eje: '',
       /* Solo cuenta un gesto nuevo que empieza ya en la última pantalla. */
-      final: Math.abs(pista.scrollLeft - final) <= 3
+      final: Math.abs(pista.scrollLeft - final) <= 3,
+      /* Igual para volver a la portada: el gesto tiene que empezar en la primera. */
+      inicio: Math.abs(pista.scrollLeft) <= 3
     };
   }
 
@@ -295,7 +300,7 @@
       movido = true;
       bloquearClick = true;
       if (ay >= ax * INCLINACION) gesto.eje = 'vertical';
-      else if (ax >= ay * 1.2) gesto.eje = (gesto.final && dx < 0) ? 'final' : 'horizontal';
+      else if (ax >= ay * 1.2) gesto.eje = (gesto.final && dx < 0) ? 'final' : ((gesto.inicio && dx > 0) ? 'inicio' : 'horizontal');
       else if (Math.max(ax, ay) >= 28) gesto.eje = 'dudoso';
       else {
         /* Movimiento aún ambiguo: solo se frena si baja, para evitar que el navegador recargue. */
@@ -314,6 +319,11 @@
       var avance = Math.max(0, -dx);
       mostrarAviso('siguiente', 'lateral', avance / UMBRAL_FINAL);
       if (!reducido.matches) desplazar(resistencia(-avance, fc.clientWidth * 0.2), 0);
+    } else if (gesto.eje === 'inicio') {
+      frenar(e);
+      var retroceso = Math.max(0, dx);
+      mostrarAviso('portada', 'lateral-atras', retroceso / UMBRAL_FINAL);
+      if (!reducido.matches) desplazar(resistencia(retroceso, fc.clientWidth * 0.2), 0);
     } else if (gesto.eje === 'dudoso') {
       if (ay > ax) frenar(e);
     }
@@ -336,12 +346,16 @@
       frenar(e);
       if (-dx >= UMBRAL_FINAL && -dx >= Math.abs(dy) * 1.2) salir('siguiente', 'lateral');
       else restaurar();
+    } else if (g.eje === 'inicio') {
+      frenar(e);
+      if (dx >= UMBRAL_FINAL && dx >= Math.abs(dy) * 1.2) salir('portada', 'lateral-atras');
+      else restaurar();
     }
   }, { passive: false });
 
   fc.addEventListener('touchcancel', function () {
     if (!gesto) return;
-    if (gesto.eje === 'vertical' || gesto.eje === 'final') restaurar();
+    if (gesto.eje === 'vertical' || gesto.eje === 'final' || gesto.eje === 'inicio') restaurar();
     else gesto = null;
   }, { passive: true });
 
