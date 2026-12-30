@@ -207,7 +207,10 @@ footer .foot-sub{order:-1;margin-right:22px;font-size:14px;line-height:1.3;borde
 .row.vt-cr450 .ph{view-transition-name:vt-cr450}
 .row.vt-omoway-omo-x .ph{view-transition-name:vt-omoway-omo-x}
 .row.vt-uni-doggie .ph{view-transition-name:vt-uni-doggie}
-.row.vt-uni-doggie .ph img{object-position:85% 50%}
+.row.vt-uni-doggie .ph img{object-position:55% 50%}
+.row.vt-science .ph img{object-position:98% 50%}
+.row.vt-cr450 .ph img{object-position:35% 50%}
+.row.vt-genie-4 .ph img{object-position:15% 50%}
 .row.vt-uscan .ph{view-transition-name:vt-uscan}
 .row.vt-hypershell .ph{view-transition-name:vt-hypershell}
 .row.vt-wolf-ranch .ph{view-transition-name:vt-wolf-ranch}
@@ -232,21 +235,22 @@ a,button{-webkit-tap-highlight-color:transparent}
 .edicion-media,.edicion-media img{border-radius:0}
 .row:focus-visible{border-radius:var(--radio-foto)}
 
-/* ---------- archivo: prueba de fichas estilo Apple ---------- */
+/* ---------- archivo: tarjetas con la foto a sangre ---------- */
 .archive{position:relative;--radio-ficha:20px;--acento-ficha:#B54712}
 .archive .arc-track{position:relative;display:flex;align-items:stretch;gap:18px;margin:0 calc(var(--pad) * -1);padding:28px var(--pad) 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .archive .arc-track::-webkit-scrollbar{display:none}
 .archive .arc-track:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.archive .row{position:relative;display:flex;flex-direction:column;align-items:stretch;flex:0 0 78vw;min-width:0;padding:0;border:0;border-radius:var(--radio-ficha);overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(17,17,16,.025),0 10px 28px rgba(17,17,16,.065);scroll-snap-align:start;scroll-snap-stop:always;-webkit-tap-highlight-color:transparent}
-.archive .row .ph{width:100%;flex:none;aspect-ratio:4/3;border-radius:0;overflow:hidden;background:var(--plate)}
+.archive .row{position:relative;display:grid;grid-template-areas:none;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;aspect-ratio:4/5.9;align-items:stretch;flex:0 0 78vw;min-width:0;padding:0;border:0;border-radius:var(--radio-ficha);overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(17,17,16,.025),0 10px 28px rgba(17,17,16,.065);scroll-snap-align:start;scroll-snap-stop:always;-webkit-tap-highlight-color:transparent}
+.archive .row .ph{grid-area:1/1/-1/-1;position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;overflow:hidden;background:var(--plate)}
 .archive .row .ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
-.archive .row .txt{width:100%;display:flex;flex:1;flex-direction:column;padding:24px}
-.archive .row .card-cat{margin:0;color:var(--acento-ficha);font-family:var(--sans);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:0}
-.archive .row h3{margin:5px 0 0;font-family:var(--sans);font-size:23px;font-weight:600;line-height:1.17;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.archive .row .txt{grid-area:auto;grid-column:1;grid-row:2;position:relative;z-index:1;width:100%;display:flex;flex-direction:column;padding:64px 24px 22px;background:linear-gradient(to bottom,color-mix(in srgb,var(--ficha-fondo) 0%,transparent) 0,color-mix(in srgb,var(--ficha-fondo) 12%,transparent) 12px,color-mix(in srgb,var(--ficha-fondo) 35%,transparent) 24px,color-mix(in srgb,var(--ficha-fondo) 65%,transparent) 36px,color-mix(in srgb,var(--ficha-fondo) 88%,transparent) 48px,var(--ficha-fondo) 60px,var(--ficha-fondo) 100%)}
+.archive .row .card-cat{position:absolute;z-index:2;top:16px;left:16px;width:auto;max-width:calc(100% - 32px);margin:0;padding:4px 10px;border-radius:999px;background:var(--ficha-fondo,var(--plate));box-shadow:0 1px 5px rgba(17,17,16,.14);color:var(--acento-ficha);font-family:var(--sans);font-size:11.5px;font-weight:600;line-height:1.4;letter-spacing:.01em}
+.archive .row h3{margin:0;font-family:var(--sans);font-size:25px;font-weight:600;line-height:1.17;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.archive .row .card-gancho{margin:10px 0 0;font-family:var(--sans);font-size:13.5px;font-weight:400;line-height:1.45;color:var(--ficha-secundario,var(--stone));text-wrap:pretty}
 .archive .row:hover h3{text-decoration:none}
-.archive .row .meta{display:block;margin:9px 0 0;color:var(--stone);font-family:var(--sans);font-size:15px;font-weight:400;line-height:1.4}
-.archive .row .foot{width:100%;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:28px;color:var(--stone);font-size:14px;line-height:1.4}
-.archive .row .foot time{color:#3d3c39}
+.archive .row .meta{display:block;margin:16px 0 0;color:var(--stone);font-family:var(--sans);font-size:12.5px;font-weight:400;line-height:1.4}
+.archive .row .foot{width:100%;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;color:var(--stone);font-size:14px;line-height:1.4}
+.archive .row .foot time{color:#3d3c39;font-size:12px}
 .archive svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .archive .row .card-go{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:var(--radio-circulo);background:#f0f0ee;color:#555550;transition:background .18s,color .18s}
 .archive .row .card-go svg{width:15px;height:15px}
@@ -268,7 +272,9 @@ a,button{-webkit-tap-highlight-color:transparent}
   .archive{--radio-ficha:24px}
   .archive .arc-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:0;padding:36px 0 0;overflow:visible;scroll-snap-type:none}
   .archive .row{width:auto;flex:initial}
-  .archive .row .txt{padding:28px}
+  .archive .row{aspect-ratio:4/5.7}
+  .archive .row .txt{padding:76px 28px 24px;background:linear-gradient(to bottom,color-mix(in srgb,var(--ficha-fondo) 0%,transparent) 0,color-mix(in srgb,var(--ficha-fondo) 12%,transparent) 14px,color-mix(in srgb,var(--ficha-fondo) 35%,transparent) 28px,color-mix(in srgb,var(--ficha-fondo) 65%,transparent) 42px,color-mix(in srgb,var(--ficha-fondo) 88%,transparent) 56px,var(--ficha-fondo) 72px,var(--ficha-fondo) 100%)}
+  .archive .row .card-cat{top:18px;left:18px;max-width:calc(100% - 36px)}
   .archive .arc-controls{display:none!important}
   .archive .row:focus-visible{outline-offset:4px}
 }
@@ -282,9 +288,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 </style>
 <link rel="stylesheet" href="/antes/assets/tipo-sans.css">
-<link rel="stylesheet" href="/antes/assets/tipo-mixta.css">
-<link rel="stylesheet" href="/antes/assets/fichas-color.css">
-<link rel="stylesheet" href="/antes/assets/fichas-variantes.css">
+<link rel="stylesheet" href="/antes/assets/tipo-mixta.css?v=2">
+<link rel="stylesheet" href="/antes/assets/fichas-color.css?v=2">
 <link rel="stylesheet" href="/antes/assets/hero-carrusel.css">
 <link rel="stylesheet" href="/antes/assets/secciones.css">
 <link rel="stylesheet" href="/antes/assets/idioma.css">
@@ -371,202 +376,202 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="arc-track" id="arc-track" role="region" aria-roledescription="carousel" aria-label="Latest: stories from newest to oldest" tabindex="0">
     <a data-seccion="negocios" class="row vt-fervo-energy" href="/antes/en/piezas/fervo-energy/">
       <div class="ph"><img src="/antes/piezas/fervo-energy/assets/hero.jpg" alt="Aerial view of Cape Station in December 2025: a large rectangular cooling structure in the foreground, drilling rigs and dirt roads in the Utah desert, with mountains in the background under a pink sky" width="1800" height="1334" loading="lazy"></div>
+      <p class="card-cat">Energy</p>
       <div class="txt">
-        <p class="card-cat">Energy</p>
         <h3>Heat under contract</h3>
         <p class="card-gancho">Electricity from the heat of deep rock</p>
         <p class="meta">Fervo Energy</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-16">16 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-16">16 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-joby-dubai" href="/antes/en/piezas/joby-dubai/">
       <div class="ph"><img src="/antes/piezas/joby-dubai/assets/hero.jpg" alt="Joby's air taxi takes off from a pad at Dubai International Airport, with skyscrapers in the background" width="1800" height="1200" loading="lazy"></div>
+      <p class="card-cat">Aircraft</p>
       <div class="txt">
-        <p class="card-cat">Aircraft</p>
         <h3>From the airport to the marina</h3>
         <p class="card-gancho">Electric air taxi: a ten-minute flight</p>
         <p class="meta">Joby Aviation</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-14">14 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-14">14 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="negocios" class="row vt-blue-origin" href="/antes/en/piezas/blue-origin/">
       <div class="ph"><img src="/antes/piezas/blue-origin/assets/hero.jpg" alt="Blue Origin's New Glenn rocket, white and black, standing vertically on its launch pad between two towers, under a turquoise sky" width="1800" height="1200" loading="lazy"></div>
+      <p class="card-cat">Space</p>
       <div class="txt">
-        <p class="card-cat">Space</p>
         <h3>Shared orbit</h3>
         <p class="card-gancho">First round with outside investors</p>
         <p class="meta">Blue Origin</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-tensor-robocar" href="/antes/en/piezas/tensor-robocar/">
       <div class="ph"><img src="/antes/piezas/tensor-robocar/assets/hero.jpg" alt="A silver Tensor Robocar, with the lidar sensor on its roof, drives along an avenue lined with glass towers and palm trees, under a clear sky" width="1800" height="1201" loading="lazy"></div>
+      <p class="card-cat">Cars</p>
       <div class="txt">
-        <p class="card-cat">Cars</p>
         <h3>The folded steering wheel</h3>
         <p class="card-gancho">Self-driving car that stows wheel and pedals</p>
         <p class="meta">Tensor Robocar</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-candela-p-12" href="/antes/en/piezas/candela-p-12/">
       <div class="ph"><img src="/antes/piezas/candela-p-12/assets/hero.jpg" alt="The Devyaan, a gray Candela P-12 with its hull raised on its underwater wings, sails across Mumbai Bay; behind it, a red ferry and an Indian flag" width="1800" height="1200" loading="lazy"></div>
+      <p class="card-cat">Boats</p>
       <div class="txt">
-        <p class="card-cat">Boats</p>
         <h3>Wings under the water</h3>
         <p class="card-gancho">Electric ferry that rises on foils</p>
         <p class="meta">Candela P-12</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-cr450" href="/antes/en/piezas/cr450/">
       <div class="ph"><img src="/antes/piezas/cr450/assets/hero.jpg" alt="The CR450AF prototype, silver with a red stripe and a long, pointed nose, stopped beside the platform at Jinan West station" width="1800" height="1016" loading="lazy"></div>
+      <p class="card-cat">Trains</p>
       <div class="txt">
-        <p class="card-cat">Trains</p>
         <h3>Four hundred an hour</h3>
         <p class="card-gancho">High-speed train built for 400 km/h</p>
         <p class="meta">CR450</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="salud" class="row vt-cl1" href="/antes/en/piezas/cortical-cl1/">
       <div class="ph"><img src="/antes/assets/cl1-hero.jpg" alt="The Cortical Labs CL1 with the lid open: tubes, pumps and the chip module in a white housing" width="1800" height="1125" loading="lazy"></div>
+      <p class="card-cat">Biological computing</p>
       <div class="txt">
-        <p class="card-cat">Biological computing</p>
         <h3>Cellular thinking</h3>
         <p class="card-gancho">Computer that computes with living neurons</p>
         <p class="meta">Cortical Labs CL1</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-omoway-omo-x" href="/antes/en/piezas/omoway-omo-x/">
       <div class="ph"><img src="/antes/piezas/omoway-omo-x/assets/hero.jpg" alt="A rider in a white helmet rides a light gray OMOWAY OMO-X with side cases down a street, beside a brick building with arches" width="1800" height="1012" loading="lazy"></div>
+      <p class="card-cat">Motorcycles</p>
       <div class="txt">
-        <p class="card-cat">Motorcycles</p>
         <h3>Two wheels in balance</h3>
         <p class="card-gancho">Electric motorcycle that helps keep its balance</p>
         <p class="meta">OMOWAY OMO-X</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="ocio" class="row vt-genie-4" href="/antes/en/piezas/genie-4/">
       <div class="ph"><img src="/antes/piezas/genie-4/assets/hero.jpg" alt="Spheres of interactive worlds created in Project Genie against a dark background, with a paper plane gliding over a coastal cliff in the center" width="1080" height="1080" loading="lazy"></div>
+      <p class="card-cat">Video games</p>
       <div class="txt">
-        <p class="card-cat">Video games</p>
         <h3>Worlds on the fly</h3>
         <p class="card-gancho">Write a world and play it right away</p>
         <p class="meta">Google DeepMind · Genie 4</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-11-18">18 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-11-18">18 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="salud" class="row vt-science" href="/antes/en/piezas/science-prima/">
       <div class="ph"><img src="/antes/piezas/science-prima/assets/hero.jpg" alt="The PRIMA implant, a small copper-colored square plate covered in pixels, held between the tips of a pair of tweezers" width="1800" height="1236" loading="lazy"></div>
+      <p class="card-cat">Health</p>
       <div class="txt">
-        <p class="card-cat">Health</p>
         <h3>Letters beneath the retina</h3>
         <p class="card-gancho">Chip under the retina that restores sight</p>
         <p class="meta">Science Corporation · PRIMA</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-11-17">17 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-11-17">17 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="robots" class="row vt-uni-doggie" href="/antes/en/piezas/uni-doggie/">
       <div class="ph"><img src="/antes/piezas/uni-doggie/assets/bufanda.jpg" alt="UNI-DOGGIE, a white Unitree robot dog, sitting on a table wearing a plaid scarf" width="1280" height="770" loading="lazy"></div>
+      <p class="card-cat">Robotics</p>
       <div class="txt">
-        <p class="card-cat">Robotics</p>
         <h3>A limited-edition companion</h3>
         <p class="card-gancho">Robot dog for company and collecting</p>
         <p class="meta">UNI-DOGGIE</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-11-06">6 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-11-06">6 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="ocio" class="row vt-onecourt" href="/antes/en/piezas/onecourt/">
       <div class="ph"><img src="/antes/piezas/onecourt/assets/hero.jpg" alt="Two hands resting on a OneCourt tactile tablet with a raised baseball field overlay overlooking a packed stadium" width="1800" height="1074" loading="lazy"></div>
+      <p class="card-cat">Sports</p>
       <div class="txt">
-        <p class="card-cat">Sports</p>
         <h3>The stadium in your hands</h3>
         <p class="card-gancho">The game in vibrations, for blind fans</p>
         <p class="meta">OneCourt</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-11-05">5 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-11-05">5 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-jetson-one" href="/antes/en/piezas/jetson-one/">
       <div class="ph"><img src="/antes/assets/jetson-one-hero.jpg" alt="A Jetson ONE with a pilot flies low over sand dunes at sunset" width="1152" height="720" loading="lazy"></div>
+      <p class="card-cat">Aircraft</p>
       <div class="txt">
-        <p class="card-cat">Aircraft</p>
         <h3>Flying solo</h3>
         <p class="card-gancho">A single-seat electric aircraft</p>
         <p class="meta">Jetson ONE</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-11-02">2 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-11-02">2 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="robots" class="row vt-oka-mori" href="/antes/en/piezas/oka-mori/">
       <div class="ph"><img src="/antes/assets/mori.jpg" alt="Four OKA Mori units in different colors on a shelf beside a window" width="1116" height="744" loading="lazy"></div>
+      <p class="card-cat">Robotics</p>
       <div class="txt">
-        <p class="card-cat">Robotics</p>
         <h3>Silence with a pulse</h3>
         <p class="card-gancho">Tabletop robot that keeps company without speaking</p>
         <p class="meta">OKA Mori</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-10-22">22 Oct 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-10-22">22 Oct 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="ocio" class="row vt-opencal" href="/antes/en/piezas/opencal/">
       <div class="ph"><img src="/antes/piezas/opencal/assets/hero.jpg" alt="OpenCAL volumetric 3D printer with its amber safety door open, showing the green-lit resin vial and internal projector" width="1800" height="1200" loading="lazy"></div>
+      <p class="card-cat">3D printing</p>
       <div class="txt">
-        <p class="card-cat">3D printing</p>
         <h3>Sculpting with light</h3>
         <p class="card-gancho">3D printer that makes parts without layers</p>
         <p class="meta">UC Berkeley · OpenCAL</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-10-20">20 Oct 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-10-20">20 Oct 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="objetos" class="row vt-wolf-ranch" href="/antes/en/piezas/wolf-ranch/">
       <div class="ph"><img src="/antes/assets/wolf-ranch-hero.jpg" alt="Living room of a Wolf Ranch home with white walls of 3D-printed concrete in horizontal layers" width="1800" height="1125" loading="lazy"></div>
+      <p class="card-cat">Living</p>
       <div class="txt">
-        <p class="card-cat">Living</p>
         <h3>Corduroy walls</h3>
         <p class="card-gancho">One hundred homes with 3D-printed walls</p>
         <p class="meta">ICON Wolf Ranch</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-08-29">29 Aug 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-08-29">29 Aug 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="robots" class="row vt-hypershell" href="/antes/en/piezas/hypershell/">
       <div class="ph"><img src="/antes/assets/hypershell-hero.jpg" alt="An older man crosses a crosswalk wearing a Hypershell X exoskeleton strapped to his waist and thighs" width="1600" height="1600" loading="lazy"></div>
+      <p class="card-cat">Bionics</p>
       <div class="txt">
-        <p class="card-cat">Bionics</p>
         <h3>A shorter climb</h3>
         <p class="card-gancho">Hip exoskeleton that pushes your legs</p>
         <p class="meta">Hypershell X</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-07-20">20 Jul 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-07-20">20 Jul 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="objetos" class="row vt-even-g2" href="/antes/en/piezas/even-g2/">
       <div class="ph"><img src="/antes/assets/g2-retrato.jpg" alt="Man wearing rounded brown Even G2 glasses, against a gray background" width="1800" height="1013" loading="lazy"></div>
+      <p class="card-cat">Optics</p>
       <div class="txt">
-        <p class="card-cat">Optics</p>
         <h3>Suspended text</h3>
         <p class="card-gancho">Light glasses that project text before your eyes</p>
         <p class="meta">Even G2</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2025-11-12">12 Nov 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2025-11-12">12 Nov 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="salud" class="row vt-uscan" href="/antes/en/piezas/u-scan/">
       <div class="ph"><img src="/antes/assets/u-scan-hero.jpg" alt="The Withings U-Scan, a white pebble-shaped disk, hanging from the inner rim of a porcelain toilet" width="1800" height="1200" loading="lazy"></div>
+      <p class="card-cat">Home health</p>
       <div class="txt">
-        <p class="card-cat">Home health</p>
         <h3>Lab in porcelain</h3>
         <p class="card-gancho">Analyses your urine from inside the toilet</p>
         <p class="meta">Withings U-Scan</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2025-10-29">29 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2025-10-29">29 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="robots" class="row vt-1x-neo" href="/antes/en/piezas/1x-neo/">
       <div class="ph"><img src="/antes/assets/neo.jpg" alt="NEO, by 1X, next to an older man with his arm around its shoulder" width="945" height="630" loading="lazy"></div>
+      <p class="card-cat">Robotics</p>
       <div class="txt">
-        <p class="card-cat">Robotics</p>
         <h3>Borrowed presence</h3>
         <p class="card-gancho">Home humanoid sometimes guided by a person</p>
         <p class="meta">1X NEO</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2025-10-28">28 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2025-10-28">28 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
   </div>
@@ -586,22 +591,22 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="arc-track" id="arc-track-negocios" role="region" aria-roledescription="carousel" aria-label="Business: stories from newest to oldest" tabindex="0">
     <a data-seccion="negocios" class="row vt-fervo-energy" href="/antes/en/piezas/fervo-energy/">
       <div class="ph"><img src="/antes/piezas/fervo-energy/assets/hero.jpg" alt="Aerial view of Cape Station in December 2025: a large rectangular cooling structure in the foreground, drilling rigs and dirt roads in the Utah desert, with mountains in the background under a pink sky" width="1800" height="1334" loading="lazy"></div>
+      <p class="card-cat">Energy</p>
       <div class="txt">
-        <p class="card-cat">Energy</p>
         <h3>Heat under contract</h3>
         <p class="card-gancho">Electricity from the heat of deep rock</p>
         <p class="meta">Fervo Energy</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-16">16 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-16">16 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="negocios" class="row vt-blue-origin" href="/antes/en/piezas/blue-origin/">
       <div class="ph"><img src="/antes/piezas/blue-origin/assets/hero.jpg" alt="Blue Origin's New Glenn rocket, white and black, standing vertically on its launch pad between two towers, under a turquoise sky" width="1800" height="1200" loading="lazy"></div>
+      <p class="card-cat">Space</p>
       <div class="txt">
-        <p class="card-cat">Space</p>
         <h3>Shared orbit</h3>
         <p class="card-gancho">First round with outside investors</p>
         <p class="meta">Blue Origin</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
   </div>
@@ -620,62 +625,62 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="arc-track" id="arc-track-vehiculos" role="region" aria-roledescription="carousel" aria-label="Vehicles: stories from newest to oldest" tabindex="0">
     <a data-seccion="vehiculos" class="row vt-joby-dubai" href="/antes/en/piezas/joby-dubai/">
       <div class="ph"><img src="/antes/piezas/joby-dubai/assets/hero.jpg" alt="Joby's air taxi takes off from a pad at Dubai International Airport, with skyscrapers in the background" width="1800" height="1200" loading="lazy"></div>
+      <p class="card-cat">Aircraft</p>
       <div class="txt">
-        <p class="card-cat">Aircraft</p>
         <h3>From the airport to the marina</h3>
         <p class="card-gancho">Electric air taxi: a ten-minute flight</p>
         <p class="meta">Joby Aviation</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-14">14 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-14">14 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-tensor-robocar" href="/antes/en/piezas/tensor-robocar/">
       <div class="ph"><img src="/antes/piezas/tensor-robocar/assets/hero.jpg" alt="A silver Tensor Robocar, with the lidar sensor on its roof, drives along an avenue lined with glass towers and palm trees, under a clear sky" width="1800" height="1201" loading="lazy"></div>
+      <p class="card-cat">Cars</p>
       <div class="txt">
-        <p class="card-cat">Cars</p>
         <h3>The folded steering wheel</h3>
         <p class="card-gancho">Self-driving car that stows wheel and pedals</p>
         <p class="meta">Tensor Robocar</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-candela-p-12" href="/antes/en/piezas/candela-p-12/">
       <div class="ph"><img src="/antes/piezas/candela-p-12/assets/hero.jpg" alt="The Devyaan, a gray Candela P-12 with its hull raised on its underwater wings, sails across Mumbai Bay; behind it, a red ferry and an Indian flag" width="1800" height="1200" loading="lazy"></div>
+      <p class="card-cat">Boats</p>
       <div class="txt">
-        <p class="card-cat">Boats</p>
         <h3>Wings under the water</h3>
         <p class="card-gancho">Electric ferry that rises on foils</p>
         <p class="meta">Candela P-12</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-cr450" href="/antes/en/piezas/cr450/">
       <div class="ph"><img src="/antes/piezas/cr450/assets/hero.jpg" alt="The CR450AF prototype, silver with a red stripe and a long, pointed nose, stopped beside the platform at Jinan West station" width="1800" height="1016" loading="lazy"></div>
+      <p class="card-cat">Trains</p>
       <div class="txt">
-        <p class="card-cat">Trains</p>
         <h3>Four hundred an hour</h3>
         <p class="card-gancho">High-speed train built for 400 km/h</p>
         <p class="meta">CR450</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-omoway-omo-x" href="/antes/en/piezas/omoway-omo-x/">
       <div class="ph"><img src="/antes/piezas/omoway-omo-x/assets/hero.jpg" alt="A rider in a white helmet rides a light gray OMOWAY OMO-X with side cases down a street, beside a brick building with arches" width="1800" height="1012" loading="lazy"></div>
+      <p class="card-cat">Motorcycles</p>
       <div class="txt">
-        <p class="card-cat">Motorcycles</p>
         <h3>Two wheels in balance</h3>
         <p class="card-gancho">Electric motorcycle that helps keep its balance</p>
         <p class="meta">OMOWAY OMO-X</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="vehiculos" class="row vt-jetson-one" href="/antes/en/piezas/jetson-one/">
       <div class="ph"><img src="/antes/assets/jetson-one-hero.jpg" alt="A Jetson ONE with a pilot flies low over sand dunes at sunset" width="1152" height="720" loading="lazy"></div>
+      <p class="card-cat">Aircraft</p>
       <div class="txt">
-        <p class="card-cat">Aircraft</p>
         <h3>Flying solo</h3>
         <p class="card-gancho">A single-seat electric aircraft</p>
         <p class="meta">Jetson ONE</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-11-02">2 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-11-02">2 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
   </div>
@@ -694,32 +699,32 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="arc-track" id="arc-track-salud" role="region" aria-roledescription="carousel" aria-label="Health: stories from newest to oldest" tabindex="0">
     <a data-seccion="salud" class="row vt-cl1" href="/antes/en/piezas/cortical-cl1/">
       <div class="ph"><img src="/antes/assets/cl1-hero.jpg" alt="The Cortical Labs CL1 with the lid open: tubes, pumps and the chip module in a white housing" width="1800" height="1125" loading="lazy"></div>
+      <p class="card-cat">Biological computing</p>
       <div class="txt">
-        <p class="card-cat">Biological computing</p>
         <h3>Cellular thinking</h3>
         <p class="card-gancho">Computer that computes with living neurons</p>
         <p class="meta">Cortical Labs CL1</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="salud" class="row vt-science" href="/antes/en/piezas/science-prima/">
       <div class="ph"><img src="/antes/piezas/science-prima/assets/hero.jpg" alt="The PRIMA implant, a small copper-colored square plate covered in pixels, held between the tips of a pair of tweezers" width="1800" height="1236" loading="lazy"></div>
+      <p class="card-cat">Health</p>
       <div class="txt">
-        <p class="card-cat">Health</p>
         <h3>Letters beneath the retina</h3>
         <p class="card-gancho">Chip under the retina that restores sight</p>
         <p class="meta">Science Corporation · PRIMA</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-11-17">17 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-11-17">17 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="salud" class="row vt-uscan" href="/antes/en/piezas/u-scan/">
       <div class="ph"><img src="/antes/assets/u-scan-hero.jpg" alt="The Withings U-Scan, a white pebble-shaped disk, hanging from the inner rim of a porcelain toilet" width="1800" height="1200" loading="lazy"></div>
+      <p class="card-cat">Home health</p>
       <div class="txt">
-        <p class="card-cat">Home health</p>
         <h3>Lab in porcelain</h3>
         <p class="card-gancho">Analyses your urine from inside the toilet</p>
         <p class="meta">Withings U-Scan</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2025-10-29">29 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2025-10-29">29 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
   </div>
@@ -738,42 +743,42 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="arc-track" id="arc-track-robots" role="region" aria-roledescription="carousel" aria-label="Robots: stories from newest to oldest" tabindex="0">
     <a data-seccion="robots" class="row vt-uni-doggie" href="/antes/en/piezas/uni-doggie/">
       <div class="ph"><img src="/antes/piezas/uni-doggie/assets/bufanda.jpg" alt="UNI-DOGGIE, a white Unitree robot dog, sitting on a table wearing a plaid scarf" width="1280" height="770" loading="lazy"></div>
+      <p class="card-cat">Robotics</p>
       <div class="txt">
-        <p class="card-cat">Robotics</p>
         <h3>A limited-edition companion</h3>
         <p class="card-gancho">Robot dog for company and collecting</p>
         <p class="meta">UNI-DOGGIE</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-11-06">6 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-11-06">6 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="robots" class="row vt-oka-mori" href="/antes/en/piezas/oka-mori/">
       <div class="ph"><img src="/antes/assets/mori.jpg" alt="Four OKA Mori units in different colors on a shelf beside a window" width="1116" height="744" loading="lazy"></div>
+      <p class="card-cat">Robotics</p>
       <div class="txt">
-        <p class="card-cat">Robotics</p>
         <h3>Silence with a pulse</h3>
         <p class="card-gancho">Tabletop robot that keeps company without speaking</p>
         <p class="meta">OKA Mori</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-10-22">22 Oct 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-10-22">22 Oct 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="robots" class="row vt-hypershell" href="/antes/en/piezas/hypershell/">
       <div class="ph"><img src="/antes/assets/hypershell-hero.jpg" alt="An older man crosses a crosswalk wearing a Hypershell X exoskeleton strapped to his waist and thighs" width="1600" height="1600" loading="lazy"></div>
+      <p class="card-cat">Bionics</p>
       <div class="txt">
-        <p class="card-cat">Bionics</p>
         <h3>A shorter climb</h3>
         <p class="card-gancho">Hip exoskeleton that pushes your legs</p>
         <p class="meta">Hypershell X</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-07-20">20 Jul 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-07-20">20 Jul 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="robots" class="row vt-1x-neo" href="/antes/en/piezas/1x-neo/">
       <div class="ph"><img src="/antes/assets/neo.jpg" alt="NEO, by 1X, next to an older man with his arm around its shoulder" width="945" height="630" loading="lazy"></div>
+      <p class="card-cat">Robotics</p>
       <div class="txt">
-        <p class="card-cat">Robotics</p>
         <h3>Borrowed presence</h3>
         <p class="card-gancho">Home humanoid sometimes guided by a person</p>
         <p class="meta">1X NEO</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2025-10-28">28 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2025-10-28">28 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
   </div>
@@ -792,32 +797,32 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="arc-track" id="arc-track-ocio" role="region" aria-roledescription="carousel" aria-label="Leisure: stories from newest to oldest" tabindex="0">
     <a data-seccion="ocio" class="row vt-genie-4" href="/antes/en/piezas/genie-4/">
       <div class="ph"><img src="/antes/piezas/genie-4/assets/hero.jpg" alt="Spheres of interactive worlds created in Project Genie against a dark background, with a paper plane gliding over a coastal cliff in the center" width="1080" height="1080" loading="lazy"></div>
+      <p class="card-cat">Video games</p>
       <div class="txt">
-        <p class="card-cat">Video games</p>
         <h3>Worlds on the fly</h3>
         <p class="card-gancho">Write a world and play it right away</p>
         <p class="meta">Google DeepMind · Genie 4</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-11-18">18 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-11-18">18 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="ocio" class="row vt-onecourt" href="/antes/en/piezas/onecourt/">
       <div class="ph"><img src="/antes/piezas/onecourt/assets/hero.jpg" alt="Two hands resting on a OneCourt tactile tablet with a raised baseball field overlay overlooking a packed stadium" width="1800" height="1074" loading="lazy"></div>
+      <p class="card-cat">Sports</p>
       <div class="txt">
-        <p class="card-cat">Sports</p>
         <h3>The stadium in your hands</h3>
         <p class="card-gancho">The game in vibrations, for blind fans</p>
         <p class="meta">OneCourt</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-11-05">5 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-11-05">5 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="ocio" class="row vt-opencal" href="/antes/en/piezas/opencal/">
       <div class="ph"><img src="/antes/piezas/opencal/assets/hero.jpg" alt="OpenCAL volumetric 3D printer with its amber safety door open, showing the green-lit resin vial and internal projector" width="1800" height="1200" loading="lazy"></div>
+      <p class="card-cat">3D printing</p>
       <div class="txt">
-        <p class="card-cat">3D printing</p>
         <h3>Sculpting with light</h3>
         <p class="card-gancho">3D printer that makes parts without layers</p>
         <p class="meta">UC Berkeley · OpenCAL</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-10-20">20 Oct 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-10-20">20 Oct 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
   </div>
@@ -836,22 +841,22 @@ a,button{-webkit-tap-highlight-color:transparent}
   <div class="arc-track" id="arc-track-objetos" role="region" aria-roledescription="carousel" aria-label="Objects: stories from newest to oldest" tabindex="0">
     <a data-seccion="objetos" class="row vt-wolf-ranch" href="/antes/en/piezas/wolf-ranch/">
       <div class="ph"><img src="/antes/assets/wolf-ranch-hero.jpg" alt="Living room of a Wolf Ranch home with white walls of 3D-printed concrete in horizontal layers" width="1800" height="1125" loading="lazy"></div>
+      <p class="card-cat">Living</p>
       <div class="txt">
-        <p class="card-cat">Living</p>
         <h3>Corduroy walls</h3>
         <p class="card-gancho">One hundred homes with 3D-printed walls</p>
         <p class="meta">ICON Wolf Ranch</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2026-08-29">29 Aug 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2026-08-29">29 Aug 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
     <a data-seccion="objetos" class="row vt-even-g2" href="/antes/en/piezas/even-g2/">
       <div class="ph"><img src="/antes/assets/g2-retrato.jpg" alt="Man wearing rounded brown Even G2 glasses, against a gray background" width="1800" height="1013" loading="lazy"></div>
+      <p class="card-cat">Optics</p>
       <div class="txt">
-        <p class="card-cat">Optics</p>
         <h3>Suspended text</h3>
         <p class="card-gancho">Light glasses that project text before your eyes</p>
         <p class="meta">Even G2</p>
-        <span class="card-filete" aria-hidden="true"></span><div class="foot"><time datetime="2025-11-12">12 Nov 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+        <div class="foot"><time datetime="2025-11-12">12 Nov 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
       </div>
     </a>
   </div>

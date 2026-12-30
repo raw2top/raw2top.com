@@ -19,12 +19,12 @@
 .archive .row.vt-omoway-omo-x{--ficha-fondo:#6B3A2E;--ficha-texto:#FFFFFF;--ficha-secundario:#F3E4DC;--ficha-categoria:#F1D8CC;--ficha-flecha:#825445}
 .archive .row.vt-genie-4{--ficha-fondo:#2D264B;--ficha-texto:#FFFFFF;--ficha-secundario:#E4E0F5;--ficha-categoria:#D4CCF5;--ficha-flecha:#453D69}
 .archive .row.vt-onecourt{--ficha-fondo:#1D5E46;--ficha-texto:#FFFFFF;--ficha-secundario:#DFF2EA;--ficha-categoria:#CBEAD9;--ficha-flecha:#33735F}
-.archive .row.vt-opencal{--ficha-fondo:#A85C16;--ficha-texto:#FFFFFF;--ficha-secundario:#FBEBD9;--ficha-categoria:#F9E0C4;--ficha-flecha:#BD712B}
+.archive .row.vt-opencal{--ficha-fondo:#A85C16;--ficha-texto:#FFFFFF;--ficha-secundario:#FFFFFF;--ficha-categoria:#FFFFFF;--ficha-flecha:#BD712B}
 
 .archive .arc-track .row{background:var(--ficha-fondo,#fff);color:var(--ficha-texto,var(--ink))}
 .archive .arc-track .row .ph{background:var(--ficha-fondo,var(--plate))}
 .archive .arc-track .row .txt h3{color:var(--ficha-texto,var(--ink))}
-.archive .arc-track .row .txt .card-cat{color:var(--ficha-categoria,var(--acento-ficha))}
+.archive .arc-track .row .card-cat{color:var(--ficha-categoria,var(--acento-ficha))}
 .archive .arc-track .row .txt :is(.meta,.foot,.foot time){color:var(--ficha-secundario,var(--stone))}
 .archive .arc-track .row .card-go{background:var(--ficha-flecha,#f0f0ee);color:var(--ficha-texto,#555550)}
 .archive .arc-track .row ::selection{background:var(--ficha-texto,var(--ink));color:var(--ficha-fondo,var(--paper))}
