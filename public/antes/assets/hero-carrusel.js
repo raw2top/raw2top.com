@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   var raiz = document.getElementById('hero-carrusel');
+  var en = (document.documentElement.lang || 'es').toLowerCase().indexOf('en') === 0;
   if (!raiz) return;
   var pista = raiz.querySelector('.hero-pista');
   var slides = Array.prototype.slice.call(raiz.querySelectorAll('.hero-slide'));
@@ -40,7 +41,7 @@
       p.setAttribute('aria-current', k === actual ? 'true' : 'false');
     });
     if (anunciar && estado) {
-      estado.textContent = 'Diapositiva ' + (actual + 1) + ' de ' + slides.length;
+      estado.textContent = (en ? 'Slide ' + (actual + 1) + ' of ' : 'Diapositiva ' + (actual + 1) + ' de ') + slides.length;
     }
   }
 
@@ -71,7 +72,7 @@
     pausa.addEventListener('click', function () {
       pausadoPorUsuario = !pausadoPorUsuario;
       pausa.setAttribute('aria-pressed', pausadoPorUsuario ? 'true' : 'false');
-      pausa.setAttribute('aria-label', pausadoPorUsuario ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+      pausa.setAttribute('aria-label', en ? (pausadoPorUsuario ? 'Resume the carousel' : 'Pause the carousel') : (pausadoPorUsuario ? 'Reanudar el carrusel' : 'Pausar el carrusel'));
       programar();
     });
   }

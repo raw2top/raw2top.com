@@ -7,6 +7,9 @@
 <meta name="description" content="Withings U-Scan es un laboratorio de análisis de orina que se cuelga por dentro del inodoro y envía los resultados al móvil por wifi. Se vende en España desde 327,95 €.">
 <meta name="theme-color" content="#F5F4F0">
 <link rel="canonical" href="https://raw2top.com/antes/piezas/u-scan/">
+<link rel="alternate" hreflang="es" href="https://raw2top.com/antes/piezas/u-scan/">
+<link rel="alternate" hreflang="en" href="https://raw2top.com/antes/en/piezas/u-scan/">
+<link rel="alternate" hreflang="x-default" href="https://raw2top.com/antes/piezas/u-scan/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Antes?">
 <meta property="og:locale" content="es_ES">
@@ -300,6 +303,7 @@ html:has(.lightbox[open]){overflow:hidden}
 <link rel="stylesheet" href="../../assets/tipo-sans.css">
 <link rel="stylesheet" href="../../assets/tipo-mixta.css">
 <link rel="stylesheet" href="../../assets/ficha-carrusel.css">
+<link rel="stylesheet" href="../../assets/idioma.css">
 </head>
 <body>
 <div class="fc fc-p-uscan" id="fc" hidden role="region" aria-roledescription="carrusel" aria-label="Laboratorio en porcelana, lectura en pantallas">
@@ -419,7 +423,15 @@ html:has(.lightbox[open]){overflow:hidden}
 <header class="top">
   <div class="in">
     <a class="back" href="../../" aria-label="Antes?, inicio"><span class="arrow" aria-hidden="true">←</span><img class="logo" src="../../assets/logo-antes.svg" alt="Antes?" width="60" height="17"></a>
-    <a class="sub" href="../../#newsletter">Suscribirse</a>
+    <details class="idioma">
+      <summary aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></summary>
+      <nav class="idioma-menu" aria-label="Idioma / Language">
+        <ul>
+          <li><a href="/antes/piezas/u-scan/" lang="es" hreflang="es" aria-current="true">Español<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="/antes/en/piezas/u-scan/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -676,5 +688,6 @@ html:has(.lightbox[open]){overflow:hidden}
   showTab(tabs[0]);
 })();
 </script>
+<script src="../../assets/idioma.js" defer></script>
 </body>
 </html>

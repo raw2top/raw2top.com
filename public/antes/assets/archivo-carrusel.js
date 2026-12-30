@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  var en = (document.documentElement.lang || 'es').toLowerCase().indexOf('en') === 0;
   var desktop = window.matchMedia('(min-width:900px)');
   var reduced = window.matchMedia('(prefers-reduced-motion:reduce)');
 
@@ -17,7 +18,7 @@
     var trackLabel = track.getAttribute('aria-label') || '';
     if (!trackLabel) {
       var lead = section.querySelector('.arc-lead');
-      trackLabel = (lead ? lead.textContent.replace(/\.$/, '') + ': ' : '') + 'piezas de más reciente a más antigua';
+      trackLabel = (lead ? lead.textContent.replace(/\.$/, '') + ': ' : '') + (en ? 'stories from newest to oldest' : 'piezas de más reciente a más antigua');
     }
     var target = null;
     var timer;
@@ -52,7 +53,7 @@
       while (index > 0 && index < cards.length - 1 && pos[index] === pos[index - 1]) index++;
       target = index;
       track.scrollTo({left:pos[index], behavior:reduced.matches ? 'auto' : 'smooth'});
-      if (status) status.textContent = (sectionName ? sectionName + '. ' : '') + 'Pieza ' + (index + 1) + ' de ' + cards.length + ': ' + cards[index].querySelector('.meta').textContent;
+      if (status) status.textContent = (sectionName ? sectionName + '. ' : '') + (en ? 'Story ' + (index + 1) + ' of ' : 'Pieza ' + (index + 1) + ' de ') + cards.length + ': ' + cards[index].querySelector('.meta').textContent;
       clearTimeout(timer);
       timer = setTimeout(settle, 900);
     }
@@ -106,7 +107,7 @@
         if (status) status.textContent = '';
       } else {
         track.setAttribute('role', 'region');
-        track.setAttribute('aria-roledescription', 'carrusel');
+        track.setAttribute('aria-roledescription', en ? 'carousel' : 'carrusel');
         track.setAttribute('aria-label', trackLabel);
         track.setAttribute('tabindex', '0');
       }

@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes? · News that truly matters</title>
+<meta name="description" content="News that truly matters about what the future brings. A digital magazine and a monthly edition with every story of the month. Issue No. 1, December 2026, to download or read online.">
+<meta name="theme-color" content="#F5F4F0">
+<link rel="canonical" href="https://raw2top.com/antes/en/">
+<link rel="alternate" hreflang="es" href="https://raw2top.com/antes/">
+<link rel="alternate" hreflang="en" href="https://raw2top.com/antes/en/">
+<link rel="alternate" hreflang="x-default" href="https://raw2top.com/antes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Antes?">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://raw2top.com/antes/en/">
+<meta property="og:title" content="Antes? · News that truly matters">
+<meta property="og:description" content="News that truly matters about what the future brings. A digital magazine and a monthly edition with every story of the month. Issue No. 1, December 2026, to download or read online.">
+<meta property="og:image" content="https://raw2top.com/antes/assets/uni-doggie-hero.jpg">
+<meta property="og:image:width" content="810">
+<meta property="og:image:height" content="810">
+<meta property="og:image:alt" content="UNI-DOGGIE, a white Unitree robot dog, next to a Dog Parking kennel, a featured story in Antes?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Antes? · News that truly matters">
+<meta name="twitter:description" content="News that truly matters about what the future brings. A digital magazine and a monthly edition with every story of the month. Issue No. 1, December 2026, to download or read online.">
+<meta name="twitter:image" content="https://raw2top.com/antes/assets/uni-doggie-hero.jpg">
+<meta name="twitter:image:alt" content="UNI-DOGGIE, a white Unitree robot dog, next to a Dog Parking kennel, a featured story in Antes?">
+<link rel="icon" type="image/svg+xml" href="/antes/assets/favicon.svg">
+<link rel="preload" href="/antes/assets/fonts/InstrumentSerif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/antes/assets/fonts/InterTight.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Inter Tight";src:url("/antes/assets/fonts/InterTight.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("/antes/assets/fonts/InstrumentSerif.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("/antes/assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("/antes/assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+
+:root{
+  --radio-pequeno:3px;
+  --radio-control:5px;
+  --radio-foto:6px;
+  --radio-grande:8px;
+  --radio-circulo:50%;
+  --paper:#F5F4F0; --ink:#111110; --stone:#6E6D68; --rule:#E2E0D8; --rule-strong:#CFCCC2; --plate:#ECEBE6;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Plex Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--ink);color:var(--paper)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- cabecera mínima ---------- */
+.top{height:54px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.top a{padding:14px 0;transition:opacity .2s}
+.top a:hover{opacity:.6}
+.mark{display:flex;align-items:center}
+.logo{display:block;height:18px;width:auto}
+.top .note{display:none;color:var(--stone)}
+.top .sub{padding:0;border-bottom:1px solid var(--ink);line-height:1.3}
+.top .sub:focus-visible,.mark:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* ---------- títulos ---------- */
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,10.8vw,60px);line-height:1.0;letter-spacing:-.02em;text-wrap:pretty}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* ---------- apertura: edición de la revista ---------- */
+.edicion{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"media" "copy";padding-top:8px;padding-bottom:8px}
+.edicion-media{grid-area:media;display:block;position:relative;overflow:hidden;aspect-ratio:1120/1160;margin:0 calc(var(--pad) * -1);background:var(--paper)}
+.edicion-media img{position:absolute;display:block;width:142.857%;max-width:none;height:auto;left:-22.321%;top:-10.517%}
+.edicion-media:active{opacity:.85}
+.edicion-copy{grid-area:copy;padding-top:10px;text-align:center}
+.edicion-oculto{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.edicion-kicker{color:var(--stone);font-size:12.5px;font-weight:500;line-height:1.4}
+.edicion h1{font-family:var(--serif);font-weight:400;font-size:clamp(35px,9.8vw,55px);line-height:1.04;letter-spacing:-.015em;margin-top:14px;text-wrap:balance}
+.edicion-desc{font-size:17px;line-height:1.5;text-wrap:pretty;color:#3d3c39;margin-top:18px;max-width:34ch}
+.edicion-sumario{list-style:none;margin-top:28px;border-top:1px solid var(--ink)}
+.edicion-sumario li{border-bottom:1px solid var(--rule-strong)}
+.edicion-sumario a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:11px 0}
+.edicion-titular{font-family:var(--serif);font-size:25px;line-height:1.08;letter-spacing:-.005em}
+.edicion-sumario a:hover .edicion-titular{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.edicion-pag{color:var(--stone);font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.4}
+.edicion-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:26px}
+.edicion-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-size:15px;font-weight:500;line-height:1.3;color:var(--ink);transition:opacity .2s,transform .14s}
+.edicion-link.primario{padding:12px 24px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:var(--radio-control)}
+.edicion-link.secundario{min-height:0;border-bottom:1px solid var(--ink);padding:2px 0 4px;gap:8px}
+.edicion-link:hover{opacity:.78}
+.edicion-link:active{transform:scale(.986)}
+.edicion-archivo{color:var(--stone);font-size:12.5px;line-height:1.4;margin-top:12px}
+.edicion a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.edicion-media:focus-visible{outline-offset:-4px}
+
+@media (min-width:600px) and (max-width:899px){
+  .edicion h1{font-size:clamp(43px,7.4vw,60px)}
+}
+@media (min-width:900px){
+  .edicion{grid-template-columns:minmax(0,1fr);grid-template-areas:"media" "copy";padding-top:20px;padding-bottom:24px}
+  .edicion-media{margin:12px 0 0;width:100%;max-width:720px;justify-self:center}
+  .edicion-copy{padding-top:8px}
+  .edicion h1{font-size:clamp(34px,3.82vw,59px);line-height:1.04;letter-spacing:-.015em;margin-top:18px}
+  .edicion-desc{font-size:18px;margin-top:24px}
+  .edicion-sumario{margin-top:36px}
+  .edicion-sumario a{padding:12px 0}
+  .edicion-titular{font-size:27px}
+  .edicion-links{margin-top:30px}
+}
+@media (min-width:900px) and (max-width:1099px){
+  .edicion{column-gap:28px}
+  .edicion-titular{font-size:23px}
+  .edicion-sumario a{padding:9px 0}
+  .edicion-desc{font-size:16.5px;margin-top:18px}
+  .edicion-links{margin-top:22px}
+  .edicion-sumario{margin-top:24px}
+}
+@keyframes edicion-entrada{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){
+  .edicion-media,.edicion-copy{animation:edicion-entrada 850ms cubic-bezier(.22,1,.36,1) backwards}
+  .edicion-copy{animation-delay:100ms}
+}
+@media (prefers-reduced-motion:reduce){
+  .edicion-media,.edicion-copy,.edicion-media img{animation:none!important;transition:none!important;transform:none!important}
+}
+
+/* ---------- archivo ---------- */
+.archive{margin-top:24px;padding-top:16px}
+.arc-head{display:block}
+.arc-head .arc-lead{color:var(--acento-ficha,#B54712)}
+.arc-head .arc-sub{color:var(--stone);font-family:var(--sans);font-weight:400;font-size:.6em;letter-spacing:-.015em}
+.arc-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,5.9vw,32px);line-height:1.16;letter-spacing:-.005em;max-width:26ch;text-wrap:pretty}
+.arc-head .mono{color:var(--stone)}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:28px 0 32px;border-bottom:1px solid var(--rule)}
+.row .ph{grid-area:ph;aspect-ratio:3/2;overflow:hidden;background:var(--plate)}
+.row .ph img{height:100%;object-fit:cover}
+.row .meta{grid-area:meta;margin-top:16px;color:var(--stone);display:flex;flex-wrap:wrap;gap:0 14px;font-family:var(--sans);font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:0;text-transform:none}
+.row .txt{grid-area:txt}
+.row h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,7.2vw,36px);line-height:1.1;letter-spacing:-.005em;margin-top:8px;text-wrap:balance}
+.row .txt p{font-size:16.5px;line-height:1.55;color:#3d3c39;margin-top:10px;max-width:50ch}
+.row .txt p.foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:16px;color:var(--stone);font-family:var(--sans);font-size:12.5px;line-height:1.4;letter-spacing:0;text-transform:none}
+.row .txt p.foot time{color:var(--ink)}
+.row .foot .sep{color:var(--rule-strong)}
+.nw{white-space:nowrap}
+.row{grid-template-areas:"ph" "meta" "txt"}
+.row:last-child{border-bottom:0}
+.row:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* ---------- newsletter ---------- */
+.news-wrap{margin-top:88px;scroll-margin-top:24px;max-width:none;padding:0;background:var(--ink);color:var(--paper)}
+.news{max-width:1240px;margin:0 auto;padding:56px var(--pad) 64px}
+.news .mono{color:#A3A199}
+.news .say{font-family:var(--serif);font-weight:400;font-size:clamp(30px,8vw,46px);line-height:1.1;letter-spacing:-.01em;margin-top:14px;max-width:20ch;text-wrap:balance;color:#F5F4F0}
+#newsletter-form{display:flex;flex-direction:column;gap:10px;margin-top:28px;max-width:520px}
+#newsletter-form input{width:100%;height:52px;padding:0 16px;border:1px solid rgba(245,244,240,.24);border-radius:var(--radio-control);background:rgba(245,244,240,.06);color:#F5F4F0;font-size:16px;caret-color:#F5F4F0;transition:border-color .2s}
+#newsletter-form input::placeholder{color:#8A8880}
+#newsletter-form input:focus-visible{outline:1px solid #F5F4F0;outline-offset:2px;border-color:#F5F4F0}
+#newsletter-form button{height:52px;padding:0 24px;border:1px solid #F5F4F0;border-radius:var(--radio-control);background:#F5F4F0;color:#111110;font-size:15px;font-weight:600;cursor:pointer;transition:opacity .2s}
+#newsletter-form button:hover{opacity:.82}
+#newsletter-form button:hover{background:#E6E4DE}
+#newsletter-form button:focus-visible{outline:2px solid #F5F4F0;outline-offset:3px}
+.fine{margin-top:14px;font-size:13.5px;line-height:1.5;color:#A3A199;max-width:52ch;min-height:1.5em}
+.fine.is-ok{color:#F5F4F0}
+.fine.is-error{color:#F2A896}
+
+footer{background:var(--ink);border-top:1px solid rgba(245,244,240,.12);padding:18px var(--pad);display:flex;justify-content:center;align-items:center}
+footer .foot-logo{display:block;height:14px;width:auto;opacity:.85}
+footer a{color:#F5F4F0}
+footer .foot-sub{margin-left:22px;font-size:14px;line-height:1.3;border-bottom:1px solid rgba(245,244,240,.55);padding:12px 0}
+
+/* ---------- escritorio ---------- */
+@media (min-width:900px){
+  body{font-size:18px}
+  .top{height:56px}
+  .top .note{display:block}
+  .top .left{display:flex;align-items:baseline;gap:28px}
+  h1{font-size:clamp(54px,5.2vw,74px);line-height:0.98}
+  .archive{margin-top:40px;padding-top:24px}
+  .row{grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr);grid-template-areas:"meta txt ph";column-gap:40px;padding:40px 0 44px;align-items:start}
+  .row .meta{margin-top:6px;flex-direction:column;gap:2px}
+  .row h3{margin-top:0;font-size:clamp(32px,3.2vw,44px)}
+  .row .txt p{font-size:17px;margin-top:14px}
+  .row .txt p.foot{margin-top:20px}
+  .news-wrap{margin-top:120px}
+  .news{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:72px;align-items:end;padding-top:88px;padding-bottom:88px}
+  .news .say{max-width:18ch}
+  #newsletter-form{margin-top:0}
+  .news .col-b{align-self:end}
+}
+
+/* ---------- transición continua portada ↔ ficha ---------- */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:360ms;animation-timing-function:cubic-bezier(0.22,1,0.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:220ms;animation-timing-function:ease-out}
+::view-transition-image-pair(*){isolation:auto}
+::view-transition-old(*),::view-transition-new(*){mix-blend-mode:normal;height:100%;object-fit:cover}
+.row.vt-fervo-energy .ph{view-transition-name:vt-fervo-energy}
+.row.vt-science .ph{view-transition-name:vt-science}
+.row.vt-blue-origin .ph{view-transition-name:vt-blue-origin}
+.row.vt-tensor-robocar .ph{view-transition-name:vt-tensor-robocar}
+.row.vt-joby-dubai .ph{view-transition-name:vt-joby-dubai}
+.row.vt-candela-p-12 .ph{view-transition-name:vt-candela-p-12}
+.row.vt-cr450 .ph{view-transition-name:vt-cr450}
+.row.vt-omoway-omo-x .ph{view-transition-name:vt-omoway-omo-x}
+.row.vt-uni-doggie .ph{view-transition-name:vt-uni-doggie}
+.row.vt-uni-doggie .ph img{object-position:85% 50%}
+.row.vt-uscan .ph{view-transition-name:vt-uscan}
+.row.vt-hypershell .ph{view-transition-name:vt-hypershell}
+.row.vt-wolf-ranch .ph{view-transition-name:vt-wolf-ranch}
+.row.vt-jetson-one .ph{view-transition-name:vt-jetson-one}
+.row.vt-cl1 .ph{view-transition-name:vt-cl1}
+.row.vt-even-g2 .ph{view-transition-name:vt-even-g2}
+.row.vt-1x-neo .ph{view-transition-name:vt-1x-neo}
+.row.vt-oka-mori .ph{view-transition-name:vt-oka-mori}
+
+/* ---------- tacto al pulsar ---------- */
+a,button{-webkit-tap-highlight-color:transparent}
+.row,#newsletter-form button{transition:transform 140ms cubic-bezier(0.22,1,0.36,1),opacity .2s}
+.row:active,#newsletter-form button:active{transform:scale(0.986)}
+.top a{transition:opacity 140ms cubic-bezier(0.22,1,0.36,1)}
+.top a:active{opacity:.65}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.row:active,#newsletter-form button:active{transform:none}@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ---------- esquinas suaves ---------- */
+.row .ph{border-radius:var(--radio-foto);overflow:hidden}
+.row .ph img{border-radius:inherit}
+.edicion-link.primario,#newsletter-form input,#newsletter-form button{border-radius:var(--radio-control)}
+.edicion-media,.edicion-media img{border-radius:0}
+.row:focus-visible{border-radius:var(--radio-foto)}
+
+/* ---------- archivo: prueba de fichas estilo Apple ---------- */
+.archive{position:relative;--radio-ficha:20px;--acento-ficha:#B54712}
+.archive .arc-track{position:relative;display:flex;align-items:stretch;gap:18px;margin:0 calc(var(--pad) * -1);padding:28px var(--pad) 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.archive .arc-track::-webkit-scrollbar{display:none}
+.archive .arc-track:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.archive .row{position:relative;display:flex;flex-direction:column;align-items:stretch;flex:0 0 78vw;min-width:0;padding:0;border:0;border-radius:var(--radio-ficha);overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(17,17,16,.025),0 10px 28px rgba(17,17,16,.065);scroll-snap-align:start;scroll-snap-stop:always;-webkit-tap-highlight-color:transparent}
+.archive .row .ph{width:100%;flex:none;aspect-ratio:4/3;border-radius:0;overflow:hidden;background:var(--plate)}
+.archive .row .ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.archive .row .txt{width:100%;display:flex;flex:1;flex-direction:column;padding:24px}
+.archive .row .card-cat{margin:0;color:var(--acento-ficha);font-family:var(--sans);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:0}
+.archive .row h3{margin:5px 0 0;font-family:var(--sans);font-size:23px;font-weight:600;line-height:1.17;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.archive .row:hover h3{text-decoration:none}
+.archive .row .meta{display:block;margin:9px 0 0;color:var(--stone);font-family:var(--sans);font-size:15px;font-weight:400;line-height:1.4}
+.archive .row .foot{width:100%;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:28px;color:var(--stone);font-size:14px;line-height:1.4}
+.archive .row .foot time{color:#3d3c39}
+.archive svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.archive .row .card-go{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:var(--radio-circulo);background:#f0f0ee;color:#555550;transition:background .18s,color .18s}
+.archive .row .card-go svg{width:15px;height:15px}
+.archive .row:focus-visible{border-radius:var(--radio-ficha);outline:3px solid var(--ink);outline-offset:-5px}
+.archive .arc-controls{display:flex;justify-content:flex-end;gap:12px;margin-top:8px}
+.archive .arc-controls[hidden]{display:none}
+.archive .arc-controls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--radio-circulo);background:#e5e4df;color:#3d3c39;cursor:pointer;transition:background .18s,opacity .18s}
+.archive .arc-controls button[aria-disabled="true"]{opacity:.38;cursor:default}
+.archive .arc-controls button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.archive .arc-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:899px){
+  .archive .row:last-child{margin-right:max(0px,calc(22vw - 2 * var(--pad)))}
+}
+@media (min-width:600px) and (max-width:899px){
+  .archive .row{flex-basis:60%}
+  .archive .row:last-child{margin-right:max(0px,calc(40% - var(--pad)))}
+}
+@media (min-width:900px){
+  .archive{--radio-ficha:24px}
+  .archive .arc-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:0;padding:36px 0 0;overflow:visible;scroll-snap-type:none}
+  .archive .row{width:auto;flex:initial}
+  .archive .row .txt{padding:28px}
+  .archive .arc-controls{display:none!important}
+  .archive .row:focus-visible{outline-offset:4px}
+}
+@media (hover:hover){
+  .archive .row:hover .card-go{background:var(--ink);color:#fff}
+  .archive .arc-controls button:hover:not([aria-disabled="true"]){background:#d8d7d1}
+}
+@media (prefers-reduced-motion:reduce){
+  .archive .arc-track{scroll-behavior:auto}
+  .archive .row,.archive .row:active,.archive .card-go,.archive .arc-controls button{transition:none!important;transform:none!important}
+}
+</style>
+<link rel="stylesheet" href="/antes/assets/tipo-sans.css">
+<link rel="stylesheet" href="/antes/assets/tipo-mixta.css">
+<link rel="stylesheet" href="/antes/assets/fichas-color.css">
+<link rel="stylesheet" href="/antes/assets/hero-carrusel.css">
+<link rel="stylesheet" href="/antes/assets/secciones.css">
+<link rel="stylesheet" href="/antes/assets/idioma.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="left"><a class="mark" href="/antes/en/" aria-label="Antes?, home"><img class="logo" src="/antes/assets/logo-antes.svg" alt="Antes?" width="63" height="18"></a><span class="note mono">News that truly matters</span></div>
+    <details class="idioma">
+      <summary aria-label="Idioma / Language"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg></summary>
+      <nav class="idioma-menu" aria-label="Idioma / Language">
+        <ul>
+          <li><a href="/antes/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="/antes/en/" lang="en" hreflang="en" aria-current="true">English<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+<section class="hero-carrusel" id="hero-carrusel" aria-roledescription="carousel" aria-label="Homepage highlights">
+<div class="hero-pista">
+<div class="hero-slide es-activa" role="group" aria-roledescription="slide" aria-label="1 of 2: Issue No. 1">
+<section class="wrap edicion" aria-labelledby="edicion-title">
+  <a class="edicion-media" href="/antes/revista/01/" aria-label="Antes? No. 1 · December 2026. Open the issue page">
+    <picture>
+      <source type="image/avif" srcset="/antes/revista/01/img/revista-n01-pie-800.avif 800w, /antes/revista/01/img/revista-n01-pie-1600.avif 1600w" sizes="(min-width:900px) 80vw, 143vw">
+      <source type="image/webp" srcset="/antes/revista/01/img/revista-n01-pie-800.webp 800w, /antes/revista/01/img/revista-n01-pie-1600.webp 1600w" sizes="(min-width:900px) 80vw, 143vw">
+      <img src="/antes/revista/01/img/revista-n01-pie.jpg" alt="The printed Antes? No. 1 magazine, December 2026, standing on a cream background" width="1600" height="1360" fetchpriority="high" decoding="async">
+    </picture>
+  </a>
+  <div class="edicion-copy">
+    <h1 id="edicion-title" class="edicion-oculto">Antes? No. 1 · December 2026</h1>
+    <p class="edicion-kicker">First issue · Collector's edition</p>
+  </div>
+</section>
+</div>
+<div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 2: News that truly matters" aria-hidden="true" inert>
+  <a class="wrap hero-sobre" href="/antes/en/sobre/">
+    <span class="hero-sobre-frase">News that truly matters.</span>
+  </a>
+</div>
+</div>
+<div class="hero-mandos">
+  <div class="hero-puntos">
+    <button class="hero-punto" type="button" aria-label="Slide 1: Issue No. 1" aria-current="true"></button>
+    <button class="hero-punto" type="button" aria-label="Slide 2: the tagline" aria-current="false"></button>
+  </div>
+</div>
+<p class="hero-estado" role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<section class="wrap archive" id="seccion-lo-nuevo" data-seccion="lo-nuevo" aria-labelledby="arc-title">
+  <div class="arc-head">
+    <h2 id="arc-title"><span class="arc-lead">Latest.</span> <span class="arc-sub">Take a look at everything new.</span></h2>
+  </div>
+
+  <div class="arc-track" id="arc-track" role="region" aria-roledescription="carousel" aria-label="Latest: stories from newest to oldest" tabindex="0">
+    <a data-seccion="negocios" class="row vt-fervo-energy" href="/antes/en/piezas/fervo-energy/">
+      <div class="ph"><img src="/antes/piezas/fervo-energy/assets/hero.jpg" alt="Aerial view of Cape Station in December 2025: a large rectangular cooling structure in the foreground, drilling rigs and dirt roads in the Utah desert, with mountains in the background under a pink sky" width="1800" height="1334" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Energy</p>
+        <h3>Heat under contract</h3>
+        <p class="meta">Fervo Energy</p>
+        <div class="foot"><time datetime="2026-12-16">16 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-joby-dubai" href="/antes/en/piezas/joby-dubai/">
+      <div class="ph"><img src="/antes/piezas/joby-dubai/assets/hero.jpg" alt="Joby's air taxi takes off from a pad at Dubai International Airport, with skyscrapers in the background" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Aircraft</p>
+        <h3>From the airport to the marina</h3>
+        <p class="meta">Joby Aviation</p>
+        <div class="foot"><time datetime="2026-12-14">14 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="negocios" class="row vt-blue-origin" href="/antes/en/piezas/blue-origin/">
+      <div class="ph"><img src="/antes/piezas/blue-origin/assets/hero.jpg" alt="Blue Origin's New Glenn rocket, white and black, standing vertically on its launch pad between two towers, under a turquoise sky" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Space</p>
+        <h3>Shared orbit</h3>
+        <p class="meta">Blue Origin</p>
+        <div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-tensor-robocar" href="/antes/en/piezas/tensor-robocar/">
+      <div class="ph"><img src="/antes/piezas/tensor-robocar/assets/hero.jpg" alt="A silver Tensor Robocar, with the lidar sensor on its roof, drives along an avenue lined with glass towers and palm trees, under a clear sky" width="1800" height="1201" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Cars</p>
+        <h3>The folded steering wheel</h3>
+        <p class="meta">Tensor Robocar</p>
+        <div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-candela-p-12" href="/antes/en/piezas/candela-p-12/">
+      <div class="ph"><img src="/antes/piezas/candela-p-12/assets/hero.jpg" alt="The Devyaan, a gray Candela P-12 with its hull raised on its underwater wings, sails across Mumbai Bay; behind it, a red ferry and an Indian flag" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Boats</p>
+        <h3>Wings under the water</h3>
+        <p class="meta">Candela P-12</p>
+        <div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-cr450" href="/antes/en/piezas/cr450/">
+      <div class="ph"><img src="/antes/piezas/cr450/assets/hero.jpg" alt="The CR450AF prototype, silver with a red stripe and a long, pointed nose, stopped beside the platform at Jinan West station" width="1800" height="1016" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Trains</p>
+        <h3>Four hundred an hour</h3>
+        <p class="meta">CR450</p>
+        <div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-cl1" href="/antes/en/piezas/cortical-cl1/">
+      <div class="ph"><img src="/antes/assets/cl1-hero.jpg" alt="The Cortical Labs CL1 with the lid open: tubes, pumps and the chip module in a white housing" width="1800" height="1125" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Biological computing</p>
+        <h3>Cellular thinking</h3>
+        <p class="meta">Cortical Labs CL1</p>
+        <div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-omoway-omo-x" href="/antes/en/piezas/omoway-omo-x/">
+      <div class="ph"><img src="/antes/piezas/omoway-omo-x/assets/hero.jpg" alt="A rider in a white helmet rides a light gray OMOWAY OMO-X with side cases down a street, beside a brick building with arches" width="1800" height="1012" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Motorcycles</p>
+        <h3>Two wheels in balance</h3>
+        <p class="meta">OMOWAY OMO-X</p>
+        <div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="negocios" class="row vt-science" href="/antes/en/piezas/science-prima/">
+      <div class="ph"><img src="/antes/piezas/science-prima/assets/hero.jpg" alt="The PRIMA implant, a small copper-colored square plate covered in pixels, held between the tips of a pair of tweezers" width="1800" height="1236" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Health</p>
+        <h3>Letters beneath the retina</h3>
+        <p class="meta">Science Corporation · PRIMA</p>
+        <div class="foot"><time datetime="2026-11-17">17 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-uni-doggie" href="/antes/en/piezas/uni-doggie/">
+      <div class="ph"><img src="/antes/piezas/uni-doggie/assets/bufanda.jpg" alt="UNI-DOGGIE, a white Unitree robot dog, sitting on a table wearing a plaid scarf" width="1280" height="770" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robotics</p>
+        <h3>A limited-edition companion</h3>
+        <p class="meta">UNI-DOGGIE</p>
+        <div class="foot"><time datetime="2026-11-06">6 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-jetson-one" href="/antes/en/piezas/jetson-one/">
+      <div class="ph"><img src="/antes/assets/jetson-one-hero.jpg" alt="A Jetson ONE with a pilot flies low over sand dunes at sunset" width="1152" height="720" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Aircraft</p>
+        <h3>Flying solo</h3>
+        <p class="meta">Jetson ONE</p>
+        <div class="foot"><time datetime="2026-11-02">2 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-oka-mori" href="/antes/en/piezas/oka-mori/">
+      <div class="ph"><img src="/antes/assets/mori.jpg" alt="Four OKA Mori units in different colors on a shelf beside a window" width="1116" height="744" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robotics</p>
+        <h3>Silence with a pulse</h3>
+        <p class="meta">OKA Mori</p>
+        <div class="foot"><time datetime="2026-10-22">22 Oct 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-wolf-ranch" href="/antes/en/piezas/wolf-ranch/">
+      <div class="ph"><img src="/antes/assets/wolf-ranch-hero.jpg" alt="Living room of a Wolf Ranch home with white walls of 3D-printed concrete in horizontal layers" width="1800" height="1125" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Housing</p>
+        <h3>Corduroy walls</h3>
+        <p class="meta">ICON Wolf Ranch</p>
+        <div class="foot"><time datetime="2026-08-29">29 Aug 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-hypershell" href="/antes/en/piezas/hypershell/">
+      <div class="ph"><img src="/antes/assets/hypershell-hero.jpg" alt="An older man crosses a crosswalk wearing a Hypershell X exoskeleton strapped to his waist and thighs" width="1600" height="1600" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Bionics</p>
+        <h3>A shorter climb</h3>
+        <p class="meta">Hypershell X</p>
+        <div class="foot"><time datetime="2026-07-20">20 Jul 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-even-g2" href="/antes/en/piezas/even-g2/">
+      <div class="ph"><img src="/antes/assets/g2-retrato.jpg" alt="Man wearing rounded brown Even G2 glasses, against a gray background" width="1800" height="1013" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Optics</p>
+        <h3>Suspended text</h3>
+        <p class="meta">Even G2</p>
+        <div class="foot"><time datetime="2025-11-12">12 Nov 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-uscan" href="/antes/en/piezas/u-scan/">
+      <div class="ph"><img src="/antes/assets/u-scan-hero.jpg" alt="The Withings U-Scan, a white pebble-shaped disk, hanging from the inner rim of a porcelain toilet" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Home health</p>
+        <h3>Lab in porcelain</h3>
+        <p class="meta">Withings U-Scan</p>
+        <div class="foot"><time datetime="2025-10-29">29 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-1x-neo" href="/antes/en/piezas/1x-neo/">
+      <div class="ph"><img src="/antes/assets/neo.jpg" alt="NEO, by 1X, next to an older man with his arm around its shoulder" width="945" height="630" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robotics</p>
+        <h3>Borrowed presence</h3>
+        <p class="meta">1X NEO</p>
+        <div class="foot"><time datetime="2025-10-28">28 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+  </div>
+  <div class="arc-controls" id="arc-controls" hidden>
+    <button type="button" class="arc-prev" aria-controls="arc-track" aria-label="Previous story in Latest" id="arc-prev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="arc-next" aria-controls="arc-track" aria-label="Next story in Latest" id="arc-next"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p class="arc-status" id="arc-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<!-- Secciones temáticas. Para añadir otra (por ejemplo, Negocios), copia el bloque «objetos» completo y cambia data-seccion, los ids, sus referencias aria y los textos del encabezado y de los controles. -->
+<section class="wrap archive" id="seccion-negocios" data-seccion="negocios" aria-labelledby="arc-title-negocios">
+  <div class="arc-head">
+    <h2 id="arc-title-negocios"><span class="arc-lead">Business.</span> <span class="arc-sub">The companies, money and deals behind what’s new.</span></h2>
+  </div>
+
+  <div class="arc-track" id="arc-track-negocios" role="region" aria-roledescription="carousel" aria-label="Business: stories from newest to oldest" tabindex="0">
+    <a data-seccion="negocios" class="row vt-fervo-energy" href="/antes/en/piezas/fervo-energy/">
+      <div class="ph"><img src="/antes/piezas/fervo-energy/assets/hero.jpg" alt="Aerial view of Cape Station in December 2025: a large rectangular cooling structure in the foreground, drilling rigs and dirt roads in the Utah desert, with mountains in the background under a pink sky" width="1800" height="1334" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Energy</p>
+        <h3>Heat under contract</h3>
+        <p class="meta">Fervo Energy</p>
+        <div class="foot"><time datetime="2026-12-16">16 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="negocios" class="row vt-blue-origin" href="/antes/en/piezas/blue-origin/">
+      <div class="ph"><img src="/antes/piezas/blue-origin/assets/hero.jpg" alt="Blue Origin's New Glenn rocket, white and black, standing vertically on its launch pad between two towers, under a turquoise sky" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Space</p>
+        <h3>Shared orbit</h3>
+        <p class="meta">Blue Origin</p>
+        <div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="negocios" class="row vt-science" href="/antes/en/piezas/science-prima/">
+      <div class="ph"><img src="/antes/piezas/science-prima/assets/hero.jpg" alt="The PRIMA implant, a small copper-colored square plate covered in pixels, held between the tips of a pair of tweezers" width="1800" height="1236" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Health</p>
+        <h3>Letters beneath the retina</h3>
+        <p class="meta">Science Corporation · PRIMA</p>
+        <div class="foot"><time datetime="2026-11-17">17 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+  </div>
+  <div class="arc-controls" id="arc-controls-negocios" hidden>
+    <button type="button" class="arc-prev" aria-controls="arc-track-negocios" aria-label="Previous story in Business" id="arc-prev-negocios"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="arc-next" aria-controls="arc-track-negocios" aria-label="Next story in Business" id="arc-next-negocios"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p class="arc-status" id="arc-status-negocios" role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<section class="wrap archive" id="seccion-vehiculos" data-seccion="vehiculos" aria-labelledby="arc-title-vehiculos">
+  <div class="arc-head">
+    <h2 id="arc-title-vehiculos"><span class="arc-lead">Vehicles.</span> <span class="arc-sub">Cars, motorcycles, trains, boats and aircraft.</span></h2>
+  </div>
+
+  <div class="arc-track" id="arc-track-vehiculos" role="region" aria-roledescription="carousel" aria-label="Vehicles: stories from newest to oldest" tabindex="0">
+    <a data-seccion="vehiculos" class="row vt-joby-dubai" href="/antes/en/piezas/joby-dubai/">
+      <div class="ph"><img src="/antes/piezas/joby-dubai/assets/hero.jpg" alt="Joby's air taxi takes off from a pad at Dubai International Airport, with skyscrapers in the background" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Aircraft</p>
+        <h3>From the airport to the marina</h3>
+        <p class="meta">Joby Aviation</p>
+        <div class="foot"><time datetime="2026-12-14">14 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-tensor-robocar" href="/antes/en/piezas/tensor-robocar/">
+      <div class="ph"><img src="/antes/piezas/tensor-robocar/assets/hero.jpg" alt="A silver Tensor Robocar, with the lidar sensor on its roof, drives along an avenue lined with glass towers and palm trees, under a clear sky" width="1800" height="1201" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Cars</p>
+        <h3>The folded steering wheel</h3>
+        <p class="meta">Tensor Robocar</p>
+        <div class="foot"><time datetime="2026-12-07">7 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-candela-p-12" href="/antes/en/piezas/candela-p-12/">
+      <div class="ph"><img src="/antes/piezas/candela-p-12/assets/hero.jpg" alt="The Devyaan, a gray Candela P-12 with its hull raised on its underwater wings, sails across Mumbai Bay; behind it, a red ferry and an Indian flag" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Boats</p>
+        <h3>Wings under the water</h3>
+        <p class="meta">Candela P-12</p>
+        <div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-cr450" href="/antes/en/piezas/cr450/">
+      <div class="ph"><img src="/antes/piezas/cr450/assets/hero.jpg" alt="The CR450AF prototype, silver with a red stripe and a long, pointed nose, stopped beside the platform at Jinan West station" width="1800" height="1016" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Trains</p>
+        <h3>Four hundred an hour</h3>
+        <p class="meta">CR450</p>
+        <div class="foot"><time datetime="2026-12-05">5 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-omoway-omo-x" href="/antes/en/piezas/omoway-omo-x/">
+      <div class="ph"><img src="/antes/piezas/omoway-omo-x/assets/hero.jpg" alt="A rider in a white helmet rides a light gray OMOWAY OMO-X with side cases down a street, beside a brick building with arches" width="1800" height="1012" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Motorcycles</p>
+        <h3>Two wheels in balance</h3>
+        <p class="meta">OMOWAY OMO-X</p>
+        <div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="vehiculos" class="row vt-jetson-one" href="/antes/en/piezas/jetson-one/">
+      <div class="ph"><img src="/antes/assets/jetson-one-hero.jpg" alt="A Jetson ONE with a pilot flies low over sand dunes at sunset" width="1152" height="720" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Aircraft</p>
+        <h3>Flying solo</h3>
+        <p class="meta">Jetson ONE</p>
+        <div class="foot"><time datetime="2026-11-02">2 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+  </div>
+  <div class="arc-controls" id="arc-controls-vehiculos" hidden>
+    <button type="button" class="arc-prev" aria-controls="arc-track-vehiculos" aria-label="Previous story in Vehicles" id="arc-prev-vehiculos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="arc-next" aria-controls="arc-track-vehiculos" aria-label="Next story in Vehicles" id="arc-next-vehiculos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p class="arc-status" id="arc-status-vehiculos" role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<section class="wrap archive" id="seccion-objetos" data-seccion="objetos" aria-labelledby="arc-title-objetos">
+  <div class="arc-head">
+    <h2 id="arc-title-objetos"><span class="arc-lead">Objects.</span> <span class="arc-sub">Unusual machines, devices and spaces.</span></h2>
+  </div>
+
+  <div class="arc-track" id="arc-track-objetos" role="region" aria-roledescription="carousel" aria-label="Objects: stories from newest to oldest" tabindex="0">
+    <a data-seccion="objetos" class="row vt-cl1" href="/antes/en/piezas/cortical-cl1/">
+      <div class="ph"><img src="/antes/assets/cl1-hero.jpg" alt="The Cortical Labs CL1 with the lid open: tubes, pumps and the chip module in a white housing" width="1800" height="1125" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Biological computing</p>
+        <h3>Cellular thinking</h3>
+        <p class="meta">Cortical Labs CL1</p>
+        <div class="foot"><time datetime="2026-12-01">1 Dec 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-uni-doggie" href="/antes/en/piezas/uni-doggie/">
+      <div class="ph"><img src="/antes/piezas/uni-doggie/assets/bufanda.jpg" alt="UNI-DOGGIE, a white Unitree robot dog, sitting on a table wearing a plaid scarf" width="1280" height="770" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robotics</p>
+        <h3>A limited-edition companion</h3>
+        <p class="meta">UNI-DOGGIE</p>
+        <div class="foot"><time datetime="2026-11-06">6 Nov 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-oka-mori" href="/antes/en/piezas/oka-mori/">
+      <div class="ph"><img src="/antes/assets/mori.jpg" alt="Four OKA Mori units in different colors on a shelf beside a window" width="1116" height="744" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robotics</p>
+        <h3>Silence with a pulse</h3>
+        <p class="meta">OKA Mori</p>
+        <div class="foot"><time datetime="2026-10-22">22 Oct 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-wolf-ranch" href="/antes/en/piezas/wolf-ranch/">
+      <div class="ph"><img src="/antes/assets/wolf-ranch-hero.jpg" alt="Living room of a Wolf Ranch home with white walls of 3D-printed concrete in horizontal layers" width="1800" height="1125" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Housing</p>
+        <h3>Corduroy walls</h3>
+        <p class="meta">ICON Wolf Ranch</p>
+        <div class="foot"><time datetime="2026-08-29">29 Aug 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-hypershell" href="/antes/en/piezas/hypershell/">
+      <div class="ph"><img src="/antes/assets/hypershell-hero.jpg" alt="An older man crosses a crosswalk wearing a Hypershell X exoskeleton strapped to his waist and thighs" width="1600" height="1600" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Bionics</p>
+        <h3>A shorter climb</h3>
+        <p class="meta">Hypershell X</p>
+        <div class="foot"><time datetime="2026-07-20">20 Jul 2026</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-even-g2" href="/antes/en/piezas/even-g2/">
+      <div class="ph"><img src="/antes/assets/g2-retrato.jpg" alt="Man wearing rounded brown Even G2 glasses, against a gray background" width="1800" height="1013" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Optics</p>
+        <h3>Suspended text</h3>
+        <p class="meta">Even G2</p>
+        <div class="foot"><time datetime="2025-11-12">12 Nov 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-uscan" href="/antes/en/piezas/u-scan/">
+      <div class="ph"><img src="/antes/assets/u-scan-hero.jpg" alt="The Withings U-Scan, a white pebble-shaped disk, hanging from the inner rim of a porcelain toilet" width="1800" height="1200" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Home health</p>
+        <h3>Lab in porcelain</h3>
+        <p class="meta">Withings U-Scan</p>
+        <div class="foot"><time datetime="2025-10-29">29 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+    <a data-seccion="objetos" class="row vt-1x-neo" href="/antes/en/piezas/1x-neo/">
+      <div class="ph"><img src="/antes/assets/neo.jpg" alt="NEO, by 1X, next to an older man with his arm around its shoulder" width="945" height="630" loading="lazy"></div>
+      <div class="txt">
+        <p class="card-cat">Robotics</p>
+        <h3>Borrowed presence</h3>
+        <p class="meta">1X NEO</p>
+        <div class="foot"><time datetime="2025-10-28">28 Oct 2025</time><span class="card-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></div>
+      </div>
+    </a>
+  </div>
+  <div class="arc-controls" id="arc-controls-objetos" hidden>
+    <button type="button" class="arc-prev" aria-controls="arc-track-objetos" aria-label="Previous story in Objects" id="arc-prev-objetos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="arc-next" aria-controls="arc-track-objetos" aria-label="Next story in Objects" id="arc-next-objetos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p class="arc-status" id="arc-status-objetos" role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<section class="wrap news-wrap" id="newsletter" aria-labelledby="news-title"><div class="news">
+  <div class="col-a">
+    <p class="mono">Subscription</p>
+    <h2 class="say" id="news-title">Get our newsletter</h2>
+  </div>
+  <div class="col-b">
+    <form id="newsletter-form" novalidate>
+      <input type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="fine" id="newsletter-msg" role="status" aria-live="polite">One story every Thursday on the site and a monthly edition in your inbox, plus exclusive notes.</p>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <img class="foot-logo" src="/antes/assets/logo-antes-light.svg" alt="Antes?" width="49" height="14">
+  <a class="foot-sub" href="#newsletter">Subscribe</a>
+</footer>
+<script src="/antes/assets/hero-carrusel.js"></script>
+<script src="/antes/assets/archivo-carrusel.js"></script>
+<script src="/antes/assets/newsletter.js"></script>
+<script src="/antes/assets/idioma.js" defer></script>
+</body>
+</html>
