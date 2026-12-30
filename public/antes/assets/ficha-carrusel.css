@@ -1,4 +1,4 @@
-/* Antes? — ficha en carrusel para el móvil (prototipo, solo UNI-DOGGIE).
+/* Antes? — ficha en carrusel para el móvil (marcado necesario: ver ficha-carrusel.js).
    En pantallas de hasta 899 px, y solo si hay JavaScript, la pieza se lee como
    un carrusel horizontal a pantalla completa. El artículo sigue en el HTML:
    en el ordenador (≥900 px) y sin JavaScript se ve tal cual. */
@@ -180,4 +180,43 @@
   .fc-unidad{font-family:var(--fc-sans);font-weight:500;font-size:20px;line-height:1.2;margin:-6px 0 22px;color:var(--fc-texto)}
   .fc-volver{align-self:flex-start}
   .fc-pos-saludo img{object-position:58% 50%}
+}
+
+
+@media (max-width:899px){
+  /* ---------- gestos para salir de la pieza ---------- */
+  html.fc-on,html.fc-on body{overscroll-behavior:none;overscroll-behavior-y:none}
+  html.fc-on .fc{overflow:hidden;touch-action:pan-x pinch-zoom;overscroll-behavior:none}
+  html.fc-on .fc-pista{touch-action:pan-x pinch-zoom;overscroll-behavior:none}
+  html.fc-on .fc.fc-ampliado,html.fc-on .fc.fc-ampliado .fc-pista{touch-action:auto}
+  html.fc-on .fc.fc-gesto{background:#F5F4F0}
+  .fc.fc-gesto .fc-pista,.fc.fc-saliendo .fc-pista{
+    box-shadow:0 0 40px rgba(17,17,16,.18);
+    border-radius:12px;
+  }
+  .fc.fc-animando .fc-pista,.fc.fc-animando .fc-cabecera{
+    transition:transform .32s cubic-bezier(.22,1,.36,1);
+  }
+  .fc-aviso{
+    position:absolute;z-index:20;left:50%;
+    width:max-content;max-width:calc(100% - 40px);
+    padding:10px 16px;border-radius:18px;
+    background:#111110;color:#F5F4F0;
+    font:500 13px/1.35 var(--fc-sans);
+    text-align:center;white-space:pre-wrap;text-wrap:balance;
+    opacity:0;pointer-events:none;
+    transform:translateX(-50%);
+    box-sizing:border-box;
+  }
+  .fc.fc-animando .fc-aviso{transition:opacity .2s ease}
+  .fc-aviso-abajo{bottom:max(22px,calc(env(safe-area-inset-bottom) + 14px))}
+  .fc-aviso-arriba{top:max(18px,calc(env(safe-area-inset-top) + 10px))}
+  .fc-aviso-lateral{top:50%;max-width:70%}
+  .fc-aviso-listo{background:#111110;box-shadow:0 6px 20px rgba(17,17,16,.16)}
+
+  @media (prefers-reduced-motion:reduce){
+    .fc.fc-animando .fc-pista,.fc.fc-animando .fc-cabecera,.fc.fc-animando .fc-aviso{transition:none!important}
+    .fc .fc-pista,.fc .fc-cabecera{transform:none!important}
+    .fc.fc-gesto .fc-pista{box-shadow:none;border-radius:0}
+  }
 }
