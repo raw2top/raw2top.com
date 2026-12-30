@@ -9,6 +9,7 @@
 .archive .row.vt-even-g2{--ficha-fondo:#51372F;--ficha-texto:#FFFFFF;--ficha-secundario:#F7E7E3;--ficha-categoria:#F7DAD1;--ficha-flecha:#664F48}
 .archive .row.vt-1x-neo{--ficha-fondo:#3D4D72;--ficha-texto:#FFFFFF;--ficha-secundario:#E5EBF8;--ficha-categoria:#D6E1F9;--ficha-flecha:#546283}
 .archive .row.vt-oka-mori{--ficha-fondo:#C1D7BB;--ficha-texto:#171C16;--ficha-secundario:#2C362A;--ficha-categoria:#233A1E;--ficha-flecha:#ADC1A7}
+.archive .row.vt-blue-origin{--ficha-fondo:#1E4F58;--ficha-texto:#FFFFFF;--ficha-secundario:#DCECEF;--ficha-categoria:#C9E6EA;--ficha-flecha:#3A6570}
 
 .archive .arc-track .row{background:var(--ficha-fondo,#fff);color:var(--ficha-texto,var(--ink))}
 .archive .arc-track .row .ph{background:var(--ficha-fondo,var(--plate))}
