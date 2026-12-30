@@ -10,6 +10,7 @@
 .archive .row.vt-1x-neo{--ficha-fondo:#3D4D72;--ficha-texto:#FFFFFF;--ficha-secundario:#E5EBF8;--ficha-categoria:#D6E1F9;--ficha-flecha:#546283}
 .archive .row.vt-oka-mori{--ficha-fondo:#C1D7BB;--ficha-texto:#171C16;--ficha-secundario:#2C362A;--ficha-categoria:#233A1E;--ficha-flecha:#ADC1A7}
 .archive .row.vt-fervo-energy{--ficha-fondo:#6B4638;--ficha-texto:#FFFFFF;--ficha-secundario:#F3E4DC;--ficha-categoria:#F1D8CC;--ficha-flecha:#82604F}
+.archive .row.vt-science{--ficha-fondo:#CDBBA6;--ficha-texto:#1F1A13;--ficha-secundario:#3B3125;--ficha-categoria:#442E0F;--ficha-flecha:#B8A691}
 
 .archive .arc-track .row{background:var(--ficha-fondo,#fff);color:var(--ficha-texto,var(--ink))}
 .archive .arc-track .row .ph{background:var(--ficha-fondo,var(--plate))}
