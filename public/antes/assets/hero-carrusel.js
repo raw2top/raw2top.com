@@ -13,7 +13,7 @@
   var estado = raiz.querySelector('.hero-estado');
   if (slides.length < 2) return;
 
-  var INTERVALO = 6500;
+  var INTERVALO = 4000;
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   var actual = 0;
   var temporizador = null;

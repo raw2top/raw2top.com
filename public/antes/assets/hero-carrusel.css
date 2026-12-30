@@ -45,14 +45,6 @@
   margin-top:18px;
   color:var(--ink);
 }
-.hero-sobre-frase::after{
-  content:"";
-  display:block;
-  width:36px;
-  height:2px;
-  margin:26px auto 0;
-  background:#B54712;
-}
 .hero-sobre-mas{
   display:inline-block;
   margin-top:22px;
@@ -72,10 +64,7 @@
 @media (min-width:900px){
   .hero-sobre{padding:40px 0 64px}
   .hero-sobre-frase{font-size:clamp(76px,7.6vw,112px);max-width:12ch;margin-top:22px}
-  .hero-sobre-frase::after{margin-top:34px}
-  .hero-sobre-mas{margin-top:26px;font-size:16px}
 }
-
 /* ---------- indicadores y pausa ---------- */
 .hero-mandos{
   position:absolute;
@@ -89,7 +78,7 @@
 .hero-puntos{display:flex;align-items:center;gap:8px;pointer-events:auto}
 .hero-punto{
   position:relative;
-  width:28px;height:24px;
+  width:24px;height:24px;
   border:0;background:none;
   padding:0;
   cursor:pointer;
@@ -98,8 +87,8 @@
 .hero-punto::before{
   content:"";
   display:block;
-  width:22px;height:2px;
-  border-radius:1px;
+  width:7px;height:7px;
+  border-radius:50%;
   background:var(--rule-strong);
   transition:background-color .3s;
 }
@@ -137,3 +126,5 @@
 .hero-pista{touch-action:pan-y}
 /* La diapositiva es un bloque normal: .edicion lleva margin:auto y en un flex se encogería. */
 .hero-slide>.hero-sobre{height:100%}
+
+.hero-sobre-frase{margin-top:0}
