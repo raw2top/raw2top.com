@@ -164,7 +164,7 @@
 @media (max-width:899px){
   /* Reencuadres: el perro queda a la derecha en las fotos apaisadas. */
   .fc-portada img{object-position:70% 42%}
-  .fc-pos-bufanda img{object-position:64% 45%}
+  .fc-pos-bufanda img{object-position:56% 45%}
   .fc-pos-saludo img{object-position:80% 50%}
   .fc-pos-trasera img{object-position:70% 55%}
   .fc-pos-trasera::after{background:linear-gradient(to bottom,rgba(8,28,36,0) 30%,rgba(8,28,36,.42) 58%,rgba(8,28,36,.88) 100%)}
@@ -302,4 +302,67 @@
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
     mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
   }
+}
+
+/* Antes? — fotos sobre el color de la pieza cuando el recorte a pantalla completa
+   pierde una cara o el producto. La foto y el texto ocupan zonas separadas. */
+@media (max-width:899px){
+  .fc .fc-pantalla.fc-foto.fc-completa{
+    display:flex;flex-direction:column;box-sizing:border-box;
+    padding-top:max(64px,calc(env(safe-area-inset-top) + 52px));
+    background:var(--fc-fondo);
+  }
+  .fc .fc-foto.fc-completa > img{
+    position:relative;inset:auto;flex:0 1 auto;
+    width:100%;height:auto;min-height:0;
+    margin:auto 0;
+    object-fit:contain;object-position:50% 50%;z-index:1;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .fc .fc-foto.fc-completa::before,.fc .fc-foto.fc-completa::after{display:none}
+  .fc .fc-foto.fc-completa > .fc-texto{position:relative;flex:0 0 auto;padding-top:14px}
+
+  .fc .fc-foto.fc-pos-saludo.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:100% 50%}
+  .fc.fc-p-uscan .fc-foto.fc-pos-5.fc-completa > img{aspect-ratio:6 / 5;object-fit:cover;object-position:38% 50%}
+  .fc.fc-p-hypershell .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:4 / 5;object-fit:cover;object-position:55% 50%}
+  .fc.fc-p-hypershell .fc-foto.fc-pos-3.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:50% 50%}
+  .fc.fc-p-hypershell .fc-foto.fc-pos-6.fc-completa > img{aspect-ratio:4 / 5;object-fit:cover;object-position:60% 50%}
+  .fc.fc-p-hypershell .fc-foto.fc-pos-7.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:75% 50%}
+  .fc.fc-p-wolf-ranch .fc-foto.fc-pos-1 > img{object-position:50% 50%}
+  .fc.fc-p-jetson-one .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:45% 50%}
+  .fc.fc-p-jetson-one .fc-foto.fc-pos-3.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:50% 50%}
+  .fc.fc-p-jetson-one .fc-foto.fc-pos-7.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:20% 50%}
+  .fc.fc-p-even-g2 .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:48% 50%}
+  .fc.fc-p-even-g2 .fc-foto.fc-pos-4.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:50% 50%}
+  .fc.fc-p-1x-neo .fc-foto.fc-pos-4 > img{object-position:50% 50%}
+  .fc.fc-p-oka-mori .fc-foto.fc-pos-5.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:50% 50%}
+
+  /* Lectura sobre fotos: el degradado empieza siempre por encima de la primera línea. */
+  .fc .fc-foto:not(.fc-completa) > .fc-texto::before{
+    content:"";position:absolute;left:0;right:0;top:-110px;bottom:0;
+    z-index:-1;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(8,20,25,0) 0,rgba(8,20,25,.62) 110px,rgba(8,20,25,.84) 100%);
+  }
+  .fc .fc-foto > .fc-texto .fc-apoyo{color:#F1F1EE}
+  .fc .fc-foto > .fc-texto .fc-pie{color:rgba(255,255,255,.86)}
+  .fc .fc-foto > .fc-texto .fc-unidad{color:#fff}
+  .fc .fc-foto > .fc-texto .fc-rotulo{color:#F1F1EE}
+
+  .fc .fc-foto.fc-completa.fc-foto-clara > .fc-texto,
+  .fc .fc-foto.fc-completa.fc-foto-clara > .fc-texto .fc-titular,
+  .fc .fc-foto.fc-completa.fc-foto-clara > .fc-texto .fc-frase,
+  .fc .fc-foto.fc-completa.fc-foto-clara > .fc-texto .fc-unidad{color:#15171A}
+  .fc .fc-foto.fc-completa.fc-foto-clara > .fc-texto .fc-apoyo,
+  .fc .fc-foto.fc-completa.fc-foto-clara > .fc-texto .fc-meta,
+  .fc .fc-foto.fc-completa.fc-foto-clara > .fc-texto .fc-nombre,
+  .fc .fc-foto.fc-completa.fc-foto-clara > .fc-texto .fc-desliza,
+  .fc .fc-foto.fc-completa.fc-foto-clara > .fc-texto .fc-rotulo,
+  .fc .fc-foto.fc-completa.fc-foto-clara > .fc-texto .fc-pie{color:#292724}
+  .fc .fc-foto.fc-completa.fc-foto-clara .fc-desliza::after{background:rgba(21,23,26,.7)}
+
+  .fc.fc-clara:has(.fc-pantalla.fc-visible.fc-completa) .fc-cabecera,
+  .fc:has(.fc-pantalla.fc-visible.fc-completa) .fc-cabecera{background:none}
+
+  .fc .fc-portada .fc-pie-portada{margin-top:10px}
+  .fc .fc-portada .fc-pie-portada + .fc-desliza{margin-top:22px}
 }
