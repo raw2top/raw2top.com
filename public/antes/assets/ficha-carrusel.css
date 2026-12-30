@@ -220,3 +220,86 @@
     .fc.fc-gesto .fc-pista{box-shadow:none;border-radius:0}
   }
 }
+
+/* Antes? — carrusel móvil de las demás piezas.
+   Cada pieza fija el color de su ficha (ver fichas-color.css) en .fc con una clase fc-p-<pieza>.
+   Las piezas de color claro marcan sus pantallas de color con fc-clara-fondo
+   para que la cabecera pase a tinta oscura (ver ficha-carrusel.js). */
+@media (max-width:899px){
+  .fc.fc-p-uscan{--fc-fondo:#B6D0E5}
+  .fc.fc-p-hypershell{--fc-fondo:#E1AD97}
+  .fc.fc-p-wolf-ranch{--fc-fondo:#304F37}
+  .fc.fc-p-jetson-one{--fc-fondo:#E8BE88}
+  .fc.fc-p-cl1{--fc-fondo:#CFC8ED}
+  .fc.fc-p-even-g2{--fc-fondo:#51372F}
+  .fc.fc-p-1x-neo{--fc-fondo:#3D4D72}
+  .fc.fc-p-oka-mori{--fc-fondo:#C1D7BB}
+
+  /* Pantallas con el color claro de la ficha: texto en tinta oscura. */
+  .fc-clara-fondo{--fc-texto:#15171A;--fc-suave:#2E3136}
+  .fc-p-uscan .fc-clara-fondo{--fc-texto:#151C21;--fc-suave:#28353F;--fc-cat:#16364C}
+  .fc-p-hypershell .fc-clara-fondo{--fc-texto:#211815;--fc-suave:#3E2F29;--fc-cat:#4A291B}
+  .fc-p-jetson-one .fc-clara-fondo{--fc-texto:#1F1A13;--fc-suave:#3B3125;--fc-cat:#442E0F}
+  .fc-p-cl1 .fc-clara-fondo{--fc-texto:#1B1921;--fc-suave:#33313F;--fc-cat:#342D4C}
+  .fc-p-oka-mori .fc-clara-fondo{--fc-texto:#171C16;--fc-suave:#2C362A;--fc-cat:#233A1E}
+  .fc-clara-fondo .fc-texto,.fc-clara-fondo .fc-frase,.fc-clara-fondo .fc-cifra{color:var(--fc-texto)}
+  .fc-clara-fondo .fc-apoyo{color:var(--fc-suave)}
+}
+
+@media (max-width:899px){
+  /* Encuadres por pieza y pantalla */
+  .fc-p-uscan .fc-pos-1 img{object-position:42% 50%}
+  .fc-p-uscan .fc-pos-5 img{object-position:22% 50%}
+  .fc-p-hypershell .fc-pos-1 img{object-position:50% 40%}
+  .fc-p-hypershell .fc-pos-7 img{object-position:80% 50%}
+  .fc-p-jetson-one .fc-pos-1 img{object-position:32% 50%}
+  .fc-p-jetson-one .fc-pos-3 img{object-position:30% 50%}
+  .fc-p-jetson-one .fc-pos-7 img{object-position:16% 50%}
+  .fc-p-even-g2 .fc-pos-1 img{object-position:50% 30%}
+  .fc-p-1x-neo .fc-pos-1 img{object-position:22% 50%}
+  .fc-p-1x-neo .fc-pos-6 img{object-position:28% 50%}
+  .fc-p-oka-mori .fc-pos-5 img{object-position:8% 50%}
+}
+
+@media (max-width:899px){
+  /* Fotos de fondo claro: cabecera en tinta oscura y velo claro arriba para que se lea. */
+  .fc-foto-clara::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:24%;z-index:1;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(245,244,240,.72),rgba(245,244,240,0));
+  }
+}
+
+@media (max-width:899px){
+  /* Foto apaisada sobre fondo claro que, recortada a vertical, perdería el objeto:
+     se muestra entera sobre un fondo del mismo tono que el de la foto. */
+  .fc-entera{background:#F5F5F7}
+  .fc-foto.fc-entera img{
+    top:11%;bottom:auto;height:42%;
+    object-fit:contain;object-position:50% 50%;
+  }
+  .fc-entera::after{
+    background:linear-gradient(to bottom,rgba(245,245,247,0) 50%,rgba(30,30,34,.42) 70%,rgba(22,22,26,.86) 100%);
+  }
+}
+
+@media (max-width:899px){
+  /* Fotos apaisadas que, recortadas a vertical, perdían la cara o el aparato: se muestran enteras. */
+  .fc-entera-oka{background:#B2A293}
+  .fc-foto.fc-entera-oka img{
+    top:12%;bottom:auto;height:auto;aspect-ratio:4/3;
+    object-fit:contain;object-position:50% 50%;
+  }
+  .fc-entera-negra{background:#000}
+  .fc-foto.fc-entera-negra img{
+    top:14%;bottom:auto;height:auto;aspect-ratio:4/3;
+    object-fit:contain;object-position:50% 50%;
+  }
+}
+
+@media (max-width:899px){
+  /* Bordes difuminados para que la foto entera se funda con el fondo. */
+  .fc-foto.fc-entera-oka img{
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
+  }
+}

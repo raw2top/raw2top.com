@@ -299,8 +299,116 @@ html:has(.lightbox[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="../../assets/tipo-sans.css">
 <link rel="stylesheet" href="../../assets/tipo-mixta.css">
+<link rel="stylesheet" href="../../assets/ficha-carrusel.css">
 </head>
 <body>
+<div class="fc fc-p-uscan" id="fc" hidden role="region" aria-roledescription="carrusel" aria-label="Laboratorio en porcelana, lectura en pantallas">
+  <div class="fc-pista" tabindex="0" aria-label="Pantallas de la pieza. Usa las flechas para avanzar.">
+    <section class="fc-pantalla fc-portada fc-foto fc-foto-clara fc-visible fc-pos-1" aria-roledescription="pantalla" aria-label="1 de 10">
+      <img src="assets/hero.jpg" alt="El Withings U-Scan, un disco blanco en forma de guijarro, sujeto al borde interior de un inodoro de porcelana blanca" width="1800" height="1200" fetchpriority="high">
+      <div class="fc-texto">
+        <p class="fc-meta"><span>Salud doméstica</span><span>22 dic 2026</span></p>
+        <p class="fc-titular">Laboratorio en porcelana</p>
+        <p class="fc-nombre">Withings U-Scan</p>
+        <p class="fc-desliza">Desliza para leer</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="2 de 10">
+      <div class="fc-texto">
+        <p class="fc-frase">Casi todo el mundo se analiza la orina una vez al año.</p>
+        <p class="fc-frase">En una clínica, con un bote de plástico.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-foto-clara" aria-roledescription="pantalla" aria-label="3 de 10">
+      <img src="assets/despiece.jpg" alt="Vista despiezada del Withings U-Scan: la carcasa blanca lisa, el cartucho cilíndrico con ranuras y la base sellada" width="1000" height="1000" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Withings quiso sacar esa prueba del laboratorio.</p>
+        <p class="fc-apoyo">Le dedicó más de siete años de desarrollo.</p>
+        <p class="fc-pie">Imagen: Withings</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="4 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Más de</p>
+        <p class="fc-cifra">3.000</p>
+        <p class="fc-unidad">metabolitos</p>
+        <p class="fc-frase">La orina refleja la hidratación, la nutrición y el metabolismo.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-foto-clara fc-pos-5" aria-roledescription="pantalla" aria-label="5 de 10">
+      <img src="assets/concha.jpg" alt="La cara trasera acanalada en forma de concha del Withings U-Scan" width="2000" height="1000" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Por detrás tiene forma de concha.</p>
+        <p class="fc-apoyo">Las estrías dirigen la orina hacia un punto de entrada. Un sensor térmico la detecta y el aparato aspira una pequeña muestra.</p>
+        <p class="fc-pie">Imagen: Withings</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="6 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Cómo lee</p>
+        <p class="fc-frase">Dentro, unas tiras cambian de color.</p>
+        <p class="fc-apoyo">Un módulo óptico lee ese cambio y, en pocos minutos, el resultado llega por wifi a la app de Withings.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="7 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Los cartuchos</p>
+        <p class="fc-cifra">22</p>
+        <p class="fc-unidad">análisis por cartucho</p>
+        <p class="fc-frase">Tres cartuchos para un mismo lector.</p>
+        <p class="fc-apoyo">Nutrio mira la alimentación; Calci, el calcio; Nitri, los nitritos. Cada cartucho dura hasta tres meses, lo mismo que la batería.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="8 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">El límite</p>
+        <p class="fc-frase">No es un dispositivo médico.</p>
+        <p class="fc-apoyo">Sirve para el seguimiento personal del bienestar, no para diagnosticar enfermedades.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="9 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Lo que cuesta</p>
+        <p class="fc-frase">Mantenerlo sale caro.</p>
+        <p class="fc-apoyo">Los recambios cuestan desde 99,95 € cada dos meses y medio. Y es un aparato para una sola persona.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-noche fc-cierre" aria-roledescription="pantalla" aria-label="10 de 10">
+      <div class="fc-texto">
+        <img class="fc-logo-cierre" src="../../assets/logo-antes-light.svg" alt="Antes?" width="63" height="18">
+        <p class="fc-frase">Si dentro de unos años revisar la hidratación, el metabolismo o el equilibrio renal en casa, sin botes ni citas, resulta tan normal como subirse a una báscula, este guijarro colgado de la porcelana habrá sido lo que vino «antes».</p>
+        <a class="fc-siguiente" href="../hypershell/">
+          <span class="fc-sig-k">Siguiente · Hypershell X</span>
+          <span class="fc-sig-t">La cuesta más corta <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="fc-volver" href="../../">Volver a portada</a>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="fc-cabecera">
+    <div class="fc-progreso" aria-hidden="true"><i class="actual"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fc-barra">
+      <a class="fc-logo" href="../../" aria-label="Antes?, inicio">
+        <img class="fc-logo-claro" src="../../assets/logo-antes-light.svg" alt="" width="53" height="15">
+        <img class="fc-logo-oscuro" src="../../assets/logo-antes.svg" alt="" width="53" height="15">
+      </a>
+      <p class="fc-cuenta"><span class="fc-ahora">1</span> / 10</p>
+    </div>
+  </div>
+  <p class="fc-vivo" aria-live="polite"></p>
+</div>
+
 <div class="read-progress" aria-hidden="true"></div>
 
 <header class="top">
@@ -499,6 +607,7 @@ html:has(.lightbox[open]){overflow:hidden}
 </footer>
 
 <script src="../../assets/photo-zoom.js" defer></script>
+<script src="../../assets/ficha-carrusel.js" defer></script>
 <script>
 (function () {
   var root = document.documentElement;

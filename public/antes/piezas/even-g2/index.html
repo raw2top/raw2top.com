@@ -286,8 +286,118 @@ html:has(.lightbox[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="../../assets/tipo-sans.css">
 <link rel="stylesheet" href="../../assets/tipo-mixta.css">
+<link rel="stylesheet" href="../../assets/ficha-carrusel.css">
 </head>
 <body>
+<div class="fc fc-p-even-g2" id="fc" hidden role="region" aria-roledescription="carrusel" aria-label="Texto en suspensión, lectura en pantallas">
+  <div class="fc-pista" tabindex="0" aria-label="Pantallas de la pieza. Usa las flechas para avanzar.">
+    <section class="fc-pantalla fc-portada fc-foto fc-visible fc-pos-1" aria-roledescription="pantalla" aria-label="1 de 10">
+      <img src="assets/retrato-b.jpg" alt="Hombre con unas Even G2 de montura redondeada en acabado marrón, con cadena, sobre fondo gris" width="2400" height="1350" fetchpriority="high">
+      <div class="fc-texto">
+        <p class="fc-meta"><span>Óptica</span><span>10 dic 2026</span></p>
+        <p class="fc-titular">Texto en suspensión</p>
+        <p class="fc-nombre">Even G2, de Even Realities</p>
+        <p class="fc-desliza">Desliza para leer</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color" aria-roledescription="pantalla" aria-label="2 de 10">
+      <div class="fc-texto">
+        <p class="fc-frase">Even Realities ha quitado la cámara y los altavoces.</p>
+        <p class="fc-apoyo">Lo que queda proyecta texto verde ante la vista, sin que nadie alrededor lo perciba.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="3 de 10">
+      <div class="fc-texto">
+        <p class="fc-cifra">36</p>
+        <p class="fc-unidad">gramos</p>
+        <p class="fc-frase">Donde fallan casi todas las gafas con electrónica.</p>
+        <p class="fc-apoyo">La diferencia se nota en el puente de la nariz al final del día. Unas Ray-Ban Meta rondan los 50 gramos, según 9to5Mac.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-foto-clara" aria-roledescription="pantalla" aria-label="4 de 10">
+      <img src="assets/varilla-p.jpg" alt="Perfil de la montura Even G2 con gotas de agua, mostrando la bisagra sin tornillos" width="1600" height="1600" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-rotulo">La montura</p>
+        <p class="fc-frase">Una bisagra sin tornillos.</p>
+        <p class="fc-apoyo">La batería y los circuitos van al final de las varillas, detrás de las orejas.</p>
+        <p class="fc-pie">Imagen: Even Realities</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color" aria-roledescription="pantalla" aria-label="5 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">La pantalla</p>
+        <p class="fc-frase">El texto aparece a unos dos metros.</p>
+        <p class="fc-apoyo">Así, según la marca, el ojo no tiene que enfocar de cerca. Se enciende al levantar un poco la cabeza.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-foto-clara" aria-roledescription="pantalla" aria-label="6 de 10">
+      <img src="assets/frontal-p.jpg" alt="Even G2 A en gris, vista frontal" width="1800" height="1800" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Para qué sirve</p>
+        <p class="fc-frase">Para lo que cabe en unas líneas de texto.</p>
+        <p class="fc-apoyo">Notificaciones, flechas de navegación, un teleprompter, traducción en 35 idiomas y transcripciones de reuniones.</p>
+        <p class="fc-pie">Imagen: Even Realities</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto" aria-roledescription="pantalla" aria-label="7 de 10">
+      <img src="assets/anillo.jpg" alt="Mano con el anillo Even R1 en el dedo índice" width="2000" height="1519" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-rotulo">El punto débil</p>
+        <p class="fc-frase">El control está detrás de la oreja.</p>
+        <p class="fc-apoyo">Donde no se ve lo que se toca. La alternativa es el anillo R1, que se vende aparte.</p>
+        <p class="fc-pie">Fotografía: Even Realities</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color" aria-roledescription="pantalla" aria-label="8 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">La batería</p>
+        <p class="fc-frase">Hasta dos días, según Even.</p>
+        <p class="fc-apoyo">Y el estuche guarda siete cargas completas.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="9 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Sin voz</p>
+        <p class="fc-frase">Todo lo que dice el asistente hay que leerlo.</p>
+        <p class="fc-apoyo">Y bajo un cielo despejado, la imagen casi desaparece.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-noche fc-cierre" aria-roledescription="pantalla" aria-label="10 de 10">
+      <div class="fc-texto">
+        <img class="fc-logo-cierre" src="../../assets/logo-antes-light.svg" alt="Antes?" width="63" height="18">
+        <p class="fc-frase">Son unas gafas que puedes llevar sin dar explicaciones.</p>
+        <a class="fc-siguiente" href="../1x-neo/">
+          <span class="fc-sig-k">Siguiente · 1X NEO</span>
+          <span class="fc-sig-t">Presencia prestada <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="fc-volver" href="../../">Volver a portada</a>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="fc-cabecera">
+    <div class="fc-progreso" aria-hidden="true"><i class="actual"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fc-barra">
+      <a class="fc-logo" href="../../" aria-label="Antes?, inicio">
+        <img class="fc-logo-claro" src="../../assets/logo-antes-light.svg" alt="" width="53" height="15">
+        <img class="fc-logo-oscuro" src="../../assets/logo-antes.svg" alt="" width="53" height="15">
+      </a>
+      <p class="fc-cuenta"><span class="fc-ahora">1</span> / 10</p>
+    </div>
+  </div>
+  <p class="fc-vivo" aria-live="polite"></p>
+</div>
+
 <div class="read-progress" aria-hidden="true"></div>
 
 <header class="top">
@@ -554,6 +664,7 @@ html:has(.lightbox[open]){overflow:hidden}
 </footer>
 
 <script src="../../assets/photo-zoom.js" defer></script>
+<script src="../../assets/ficha-carrusel.js" defer></script>
 <script>
 (function () {
   var root = document.documentElement;

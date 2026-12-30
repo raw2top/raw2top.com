@@ -61,7 +61,7 @@
       else { pantallas[j].setAttribute('aria-hidden', 'true'); pantallas[j].setAttribute('inert', ''); }
     }
     if (ahora) ahora.textContent = String(n + 1);
-    fc.classList.toggle('fc-clara', pantallas[n].classList.contains('fc-crema'));
+    fc.classList.toggle('fc-clara', pantallas[n].classList.contains('fc-crema') || pantallas[n].classList.contains('fc-clara-fondo') || pantallas[n].classList.contains('fc-foto-clara'));
     if (cambio && vivo) vivo.textContent = 'Pantalla ' + (n + 1) + ' de ' + pantallas.length;
   }
 

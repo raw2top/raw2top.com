@@ -295,8 +295,119 @@ html:has(.lightbox[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="../../assets/tipo-sans.css">
 <link rel="stylesheet" href="../../assets/tipo-mixta.css">
+<link rel="stylesheet" href="../../assets/ficha-carrusel.css">
 </head>
 <body>
+<div class="fc fc-p-1x-neo" id="fc" hidden role="region" aria-roledescription="carrusel" aria-label="Presencia prestada, lectura en pantallas">
+  <div class="fc-pista" tabindex="0" aria-label="Pantallas de la pieza. Usa las flechas para avanzar.">
+    <section class="fc-pantalla fc-portada fc-foto fc-visible fc-pos-1" aria-roledescription="pantalla" aria-label="1 de 10">
+      <img src="assets/hero.jpg" alt="Hombre mayor con jersey de punto que rodea con el brazo los hombros de un NEO de color crudo, sobre fondo azul grisáceo" width="2400" height="1600" fetchpriority="high">
+      <div class="fc-texto">
+        <p class="fc-meta"><span>Robótica</span><span>7 dic 2026</span></p>
+        <p class="fc-titular">Presencia prestada</p>
+        <p class="fc-nombre">1X NEO</p>
+        <p class="fc-desliza">Desliza para leer</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color" aria-roledescription="pantalla" aria-label="2 de 10">
+      <div class="fc-texto">
+        <p class="fc-frase">1X lo presenta como el primer humanoide doméstico listo para el consumidor.</p>
+        <p class="fc-apoyo">Mide 1,68 metros, pesa 30 kilos y viste un traje de punto.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-foto-clara" aria-roledescription="pantalla" aria-label="3 de 10">
+      <img src="assets/var/tan-busto.webp" alt="Perfil de NEO en acabado Tan" width="800" height="1000" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Un cuerpo blando</p>
+        <p class="fc-frase">Sus articulaciones tiran de tendones.</p>
+        <p class="fc-apoyo">El movimiento es suave, se puede revertir con la mano y, según la marca, no supera los 22 decibelios: menos que un frigorífico moderno.</p>
+        <p class="fc-pie">Imagen: 1X</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto" aria-roledescription="pantalla" aria-label="4 de 10">
+      <img src="assets/reticula.jpg" alt="Primer plano de la celosía hexagonal de polímero que recubre el interior de NEO" width="1600" height="900" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Debajo del traje, una celosía que amortigua los golpes.</p>
+        <p class="fc-apoyo">Las articulaciones quedan cubiertas, sin huecos donde atrapar un dedo.</p>
+        <p class="fc-pie">Imagen: 1X</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color" aria-roledescription="pantalla" aria-label="5 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Fuerza a escala humana</p>
+        <p class="fc-cifra">70</p>
+        <p class="fc-unidad">kilos levanta</p>
+        <p class="fc-frase">Pero sus dedos aprietan como los de una persona.</p>
+        <p class="fc-apoyo">La ligereza es una decisión de seguridad. Transporta 25 kilos.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-pos-6" aria-roledescription="pantalla" aria-label="6 de 10">
+      <img src="assets/casa.jpg" alt="NEO de pie en el pasillo de una casa, junto a una mujer mayor sentada ante un escritorio y un hombre al fondo" width="1600" height="899" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Lo que todavía no sabe hacer lo guía una persona.</p>
+        <p class="fc-apoyo">En el modo Experto, un empleado de 1X maneja el robot a distancia con un visor de realidad virtual.</p>
+        <p class="fc-pie">Fotografía: 1X</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="7 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Con permiso</p>
+        <p class="fc-frase">Ningún operador se conecta sin que el propietario lo acepte.</p>
+        <p class="fc-apoyo">Por voz o desde la aplicación. Mientras dura la conexión, los aros de la cabeza cambian de color.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color" aria-roledescription="pantalla" aria-label="8 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Despacio</p>
+        <p class="fc-frase">En una demostración de octubre de 2025, tardó más de un minuto en traer una botella.</p>
+        <p class="fc-apoyo">Desde un frigorífico a tres metros. Aquella unidad, advierte el reportaje, no es la que se entregará.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="9 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">El precio</p>
+        <p class="fc-cifra">20.000</p>
+        <p class="fc-unidad">dólares en propiedad</p>
+        <p class="fc-frase">O 499 dólares al mes.</p>
+        <p class="fc-apoyo">Las entregas empiezan en Estados Unidos. Para otros mercados, 1X solo habla de 2027.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-noche fc-cierre" aria-roledescription="pantalla" aria-label="10 de 10">
+      <div class="fc-texto">
+        <img class="fc-logo-cierre" src="../../assets/logo-antes-light.svg" alt="Antes?" width="63" height="18">
+        <p class="fc-frase">NEO es hoy un programa de acceso anticipado: un robot que aprende en casa de quien lo compra, con ayuda humana, mientras la empresa demuestra que puede fabricarlo y entregarlo.</p>
+        <a class="fc-siguiente" href="../oka-mori/">
+          <span class="fc-sig-k">Siguiente · OKA Mori</span>
+          <span class="fc-sig-t">Silencio con pulso <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="fc-volver" href="../../">Volver a portada</a>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="fc-cabecera">
+    <div class="fc-progreso" aria-hidden="true"><i class="actual"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fc-barra">
+      <a class="fc-logo" href="../../" aria-label="Antes?, inicio">
+        <img class="fc-logo-claro" src="../../assets/logo-antes-light.svg" alt="" width="53" height="15">
+        <img class="fc-logo-oscuro" src="../../assets/logo-antes.svg" alt="" width="53" height="15">
+      </a>
+      <p class="fc-cuenta"><span class="fc-ahora">1</span> / 10</p>
+    </div>
+  </div>
+  <p class="fc-vivo" aria-live="polite"></p>
+</div>
+
 <div class="read-progress" aria-hidden="true"></div>
 
 <header class="top">
@@ -569,6 +680,7 @@ html:has(.lightbox[open]){overflow:hidden}
 </footer>
 
 <script src="../../assets/photo-zoom.js" defer></script>
+<script src="../../assets/ficha-carrusel.js" defer></script>
 <script>
 (function () {
   var root = document.documentElement;

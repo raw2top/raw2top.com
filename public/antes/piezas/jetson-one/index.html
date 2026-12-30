@@ -297,8 +297,119 @@ html:has(.lightbox[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="../../assets/tipo-sans.css">
 <link rel="stylesheet" href="../../assets/tipo-mixta.css">
+<link rel="stylesheet" href="../../assets/ficha-carrusel.css">
 </head>
 <body>
+<div class="fc fc-p-jetson-one" id="fc" hidden role="region" aria-roledescription="carrusel" aria-label="Volar a solas, lectura en pantallas">
+  <div class="fc-pista" tabindex="0" aria-label="Pantallas de la pieza. Usa las flechas para avanzar.">
+    <section class="fc-pantalla fc-portada fc-foto fc-visible fc-pos-1" aria-roledescription="pantalla" aria-label="1 de 10">
+      <img src="assets/hero.jpg" alt="Un Jetson ONE blanco con piloto vuela a ras de unas dunas de arena al atardecer" width="1280" height="720" fetchpriority="high">
+      <div class="fc-texto">
+        <p class="fc-meta"><span>Movilidad</span><span>11 dic 2026</span></p>
+        <p class="fc-titular">Volar a solas</p>
+        <p class="fc-nombre">Jetson ONE</p>
+        <p class="fc-desliza">Desliza para leer</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="2 de 10">
+      <div class="fc-texto">
+        <p class="fc-frase">Un dron lo bastante grande para llevar a una persona dentro.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-pos-3" aria-roledescription="pantalla" aria-label="3 de 10">
+      <img src="assets/vuelo.jpg" alt="Dos Jetson ONE blancos con piloto suspendidos en el aire sobre un campo verde, con colinas al fondo" width="2400" height="1600" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Ocho hélices.</p>
+        <p class="fc-apoyo">Despega y aterriza en vertical, como un helicóptero. La jaula de aluminio protege al piloto como la célula de un coche de carreras.</p>
+        <p class="fc-pie">Imagen: Jetson</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="4 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">A los mandos</p>
+        <p class="fc-frase">Se pilota con una sola mano.</p>
+        <p class="fc-apoyo">Si se suelta el mando, un ordenador de vuelo lo mantiene quieto en el aire. Y aterriza solo con ayuda de un radar.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-entera-negra" aria-roledescription="pantalla" aria-label="5 de 10">
+      <img src="assets/estudio.jpg" alt="Detalle en estudio, sobre fondo negro, de las carcasas blancas y los brazos de fibra de carbono de dos Jetson ONE" width="2400" height="1800" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Puede seguir volando si falla un motor.</p>
+        <p class="fc-apoyo">Y lleva un paracaídas balístico, que se dispara con una carga y se abre en un instante.</p>
+        <p class="fc-pie">Imagen: Jetson</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="6 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">La norma</p>
+        <p class="fc-cifra">115</p>
+        <p class="fc-unidad">kilos: el peso máximo</p>
+        <p class="fc-frase">En Estados Unidos, justo por debajo.</p>
+        <p class="fc-apoyo">Un ultraligero de una plaza que pese menos de unos 115 kilos puede volar allí sin licencia. El Jetson ONE pesa 115 kilos con baterías. El margen es de medio kilo.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-pos-7" aria-roledescription="pantalla" aria-label="7 de 10">
+      <img src="assets/prado.jpg" alt="Un Jetson ONE posado sobre un prado de margaritas frente a un edificio de ladrillo con una chimenea alta" width="2400" height="1600" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">En España no basta con comprarlo.</p>
+        <p class="fc-apoyo">Haría falta licencia de ultraligero y certificado médico, y solo para vuelo recreativo.</p>
+        <p class="fc-pie">Imagen: Jetson</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="8 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">La autonomía</p>
+        <p class="fc-cifra">20</p>
+        <p class="fc-unidad">minutos de vuelo</p>
+        <p class="fc-frase">Muy poco para un viaje.</p>
+        <p class="fc-apoyo">Es una máquina para un rancho, una playa privada o un circuito, no para ir a la oficina.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="9 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">El precio</p>
+        <p class="fc-cifra">148.000</p>
+        <p class="fc-unidad">dólares, sin impuestos</p>
+        <p class="fc-frase">Y un pedido nuevo se entregaría en 2028.</p>
+        <p class="fc-apoyo">A 11 de diciembre de 2026 había 28 aparatos entregados.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-noche fc-cierre" aria-roledescription="pantalla" aria-label="10 de 10">
+      <div class="fc-texto">
+        <img class="fc-logo-cierre" src="../../assets/logo-antes-light.svg" alt="Antes?" width="63" height="18">
+        <p class="fc-frase">Pero cuando volar uno mismo deje de exigir un aeródromo y una licencia de años, este será el objeto que vino «antes».</p>
+        <a class="fc-siguiente" href="../cortical-cl1/">
+          <span class="fc-sig-k">Siguiente · Cortical Labs CL1</span>
+          <span class="fc-sig-t">Pensamiento celular <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="fc-volver" href="../../">Volver a portada</a>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="fc-cabecera">
+    <div class="fc-progreso" aria-hidden="true"><i class="actual"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fc-barra">
+      <a class="fc-logo" href="../../" aria-label="Antes?, inicio">
+        <img class="fc-logo-claro" src="../../assets/logo-antes-light.svg" alt="" width="53" height="15">
+        <img class="fc-logo-oscuro" src="../../assets/logo-antes.svg" alt="" width="53" height="15">
+      </a>
+      <p class="fc-cuenta"><span class="fc-ahora">1</span> / 10</p>
+    </div>
+  </div>
+  <p class="fc-vivo" aria-live="polite"></p>
+</div>
+
 <div class="read-progress" aria-hidden="true"></div>
 
 <header class="top">
@@ -498,6 +609,7 @@ html:has(.lightbox[open]){overflow:hidden}
 </footer>
 
 <script src="../../assets/photo-zoom.js" defer></script>
+<script src="../../assets/ficha-carrusel.js" defer></script>
 <script>
 (function () {
   var root = document.documentElement;

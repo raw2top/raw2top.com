@@ -295,8 +295,124 @@ html:has(.lightbox[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="../../assets/tipo-sans.css">
 <link rel="stylesheet" href="../../assets/tipo-mixta.css">
+<link rel="stylesheet" href="../../assets/ficha-carrusel.css">
 </head>
 <body>
+<div class="fc fc-p-oka-mori" id="fc" hidden role="region" aria-roledescription="carrusel" aria-label="Silencio con pulso, lectura en pantallas">
+  <div class="fc-pista" tabindex="0" aria-label="Pantallas de la pieza. Usa las flechas para avanzar.">
+    <section class="fc-pantalla fc-portada fc-foto fc-visible" aria-roledescription="pantalla" aria-label="1 de 11">
+      <img src="assets/gato.jpg" alt="Mujer mirando a Mori sobre un mueble de madera, con un gato al lado y la cúpula iluminada" width="900" height="1125" fetchpriority="high">
+      <div class="fc-texto">
+        <p class="fc-meta"><span>Robótica</span><span>4 dic 2026</span></p>
+        <p class="fc-titular">Silencio con pulso</p>
+        <p class="fc-nombre">OKA Mori</p>
+        <p class="fc-desliza">Desliza para leer</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="2 de 11">
+      <div class="fc-texto">
+        <p class="fc-frase">Mori no habla.</p>
+        <p class="fc-apoyo">Responde con luz, sonido y movimientos sutiles.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-entera fc-entera-oka" aria-roledescription="pantalla" aria-label="3 de 11">
+      <img src="assets/compania.jpg" alt="Hombre sonriente apoyado en una mesa junto a un Mori azul pálido con los ojos visibles" width="1000" height="750" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Tiene forma de seta.</p>
+        <p class="fc-apoyo">Una cúpula iluminada sobre un cuerpo forrado de tejido. Entre ambos se esconde la cara, con dos ojos y una cámara en la nariz.</p>
+        <p class="fc-pie">Fotografía: OKA</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="4 de 11">
+      <div class="fc-texto">
+        <p class="fc-rotulo">El origen</p>
+        <p class="fc-frase">Su creador venía de diseñar apps para no soltar el teléfono.</p>
+        <p class="fc-apoyo">Hua Wang dirigió antes Meipai y presenta Mori como una reacción a diez años diseñando mecanismos para que la gente volviera a la pantalla.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-pos-5" aria-roledescription="pantalla" aria-label="5 de 11">
+      <img src="assets/hero.jpg" alt="Mori con la cúpula iluminada y los ojos asomando bajo ella, junto a una mujer inclinada sobre el mueble" width="1920" height="1440" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Despierto, levanta la cúpula y deja ver los ojos.</p>
+        <p class="fc-apoyo">Sigue con la mirada a quien se mueve por la habitación.</p>
+        <p class="fc-pie">Fotografía: OKA</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-foto-clara fc-pos-6" aria-roledescription="pantalla" aria-label="6 de 11">
+      <img src="assets/var/fog-despierto.webp" alt="Mori en acabado Fog, despierto con los ojos visibles" width="800" height="1000" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Lámpara</p>
+        <p class="fc-frase">Un toque en la cabeza lo devuelve al modo lámpara.</p>
+        <p class="fc-apoyo">La cara se retrae, la cámara se apaga y responde sobre todo con luz.</p>
+        <p class="fc-pie">Imagen: OKA</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="7 de 11">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Calma</p>
+        <p class="fc-frase">Con las dos manos encima, guía una respiración pausada.</p>
+        <p class="fc-apoyo">Y reproduce paisajes sonoros que cambian con la hora real del día.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="8 de 11">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Lo que no hace</p>
+        <p class="fc-frase">No es un asistente.</p>
+        <p class="fc-apoyo">No responde preguntas, no pone música de un servicio de streaming y no controla las luces de la casa.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="9 de 11">
+      <div class="fc-texto">
+        <p class="fc-rotulo">La cámara</p>
+        <p class="fc-frase">Según OKA, nada de lo que percibe sale del aparato.</p>
+        <p class="fc-apoyo">Ningún análisis independiente lo ha comprobado todavía.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="10 de 11">
+      <div class="fc-texto">
+        <p class="fc-rotulo">El precio</p>
+        <p class="fc-cifra">749</p>
+        <p class="fc-unidad">euros en la UE</p>
+        <p class="fc-frase">La tanda de primer acceso, a 599 €, está agotada.</p>
+        <p class="fc-apoyo">Y OKA no ha anunciado fecha para la siguiente.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-noche fc-cierre" aria-roledescription="pantalla" aria-label="11 de 11">
+      <div class="fc-texto">
+        <img class="fc-logo-cierre" src="../../assets/logo-antes-light.svg" alt="Antes?" width="63" height="18">
+        <p class="fc-frase">Quien busque un asistente o un robot que haga tareas debe buscar otra alternativa.</p>
+        <a class="fc-siguiente" href="../../">
+          <span class="fc-sig-k">Portada</span>
+          <span class="fc-sig-t">Volver a Antes? <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="fc-cabecera">
+    <div class="fc-progreso" aria-hidden="true"><i class="actual"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fc-barra">
+      <a class="fc-logo" href="../../" aria-label="Antes?, inicio">
+        <img class="fc-logo-claro" src="../../assets/logo-antes-light.svg" alt="" width="53" height="15">
+        <img class="fc-logo-oscuro" src="../../assets/logo-antes.svg" alt="" width="53" height="15">
+      </a>
+      <p class="fc-cuenta"><span class="fc-ahora">1</span> / 11</p>
+    </div>
+  </div>
+  <p class="fc-vivo" aria-live="polite"></p>
+</div>
+
 <div class="read-progress" aria-hidden="true"></div>
 
 <header class="top">
@@ -553,6 +669,7 @@ html:has(.lightbox[open]){overflow:hidden}
 </footer>
 
 <script src="../../assets/photo-zoom.js" defer></script>
+<script src="../../assets/ficha-carrusel.js" defer></script>
 <script>
 (function () {
   var root = document.documentElement;

@@ -297,8 +297,126 @@ html:has(.lightbox[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="../../assets/tipo-sans.css">
 <link rel="stylesheet" href="../../assets/tipo-mixta.css">
+<link rel="stylesheet" href="../../assets/ficha-carrusel.css">
 </head>
 <body>
+<div class="fc fc-p-cl1" id="fc" hidden role="region" aria-roledescription="carrusel" aria-label="Pensamiento celular, lectura en pantallas">
+  <div class="fc-pista" tabindex="0" aria-label="Pantallas de la pieza. Usa las flechas para avanzar.">
+    <section class="fc-pantalla fc-portada fc-foto fc-foto-clara fc-entera fc-visible" aria-roledescription="pantalla" aria-label="1 de 11">
+      <img src="assets/hero.jpg" alt="Unidad CL1 de Cortical Labs con la tapa transparente abierta: tubos, bombas, depósitos y el módulo del chip en una carcasa blanca" width="2400" height="1500" fetchpriority="high">
+      <div class="fc-texto">
+        <p class="fc-meta"><span>Computación biológica</span><span>11 dic 2026</span></p>
+        <p class="fc-titular">Pensamiento celular</p>
+        <p class="fc-nombre">Cortical Labs CL1</p>
+        <p class="fc-desliza">Desliza para leer</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="2 de 11">
+      <div class="fc-texto">
+        <p class="fc-frase">Un ordenador corriente calcula con transistores.</p>
+        <p class="fc-frase">Este lo hace con neuronas humanas vivas.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto" aria-roledescription="pantalla" aria-label="3 de 11">
+      <img src="assets/neuronas.jpg" alt="Micrografía en blanco y negro de neuronas agrupadas en racimos oscuros sobre una retícula de electrodos numerados" width="1600" height="1200" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-cifra">200.000</p>
+        <p class="fc-frase">neuronas humanas vivas, unas, en cada unidad.</p>
+        <p class="fc-apoyo">Se obtienen a partir de células madre, reprogramadas desde muestras de piel o de sangre de donantes adultos.</p>
+        <p class="fc-pie">Imagen: Cortical Labs</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="4 de 11">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Cómo funciona</p>
+        <p class="fc-frase">El chip les envía impulsos eléctricos.</p>
+        <p class="fc-apoyo">Y lee su respuesta. Las neuronas crecen sobre él, forman conexiones y reaccionan a lo que reciben.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-foto-clara" aria-roledescription="pantalla" aria-label="5 de 11">
+      <img src="assets/chip.jpg" alt="Interior del CL1: el chip negro con contactos dorados y, encima, el pocillo metálico circular con dos tubos transparentes" width="1600" height="1452" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Por dentro</p>
+        <p class="fc-frase">Quien lo usa no toca las células.</p>
+        <p class="fc-apoyo">Escribe código, y el código habla con ellas.</p>
+        <p class="fc-pie">Imagen: Cortical Labs</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="6 de 11">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Soporte vital</p>
+        <p class="fc-frase">La mayor parte de la máquina no calcula.</p>
+        <p class="fc-apoyo">Mantiene vivo el tejido: hace circular el líquido nutritivo, filtra los desechos y regula la temperatura y los gases.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-foto-clara" aria-roledescription="pantalla" aria-label="7 de 11">
+      <img src="assets/rack.jpg" alt="Seis unidades CL1 dispuestas en dos filas dentro de un armario, cada una con su pantalla de constantes" width="1448" height="1088" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">En 2021, unas neuronas sobre un chip aprendieron a jugar a Pong.</p>
+        <p class="fc-apoyo">El CL1 convirtió aquel experimento en un producto.</p>
+        <p class="fc-pie">Imagen: Cortical Labs</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="8 de 11">
+      <div class="fc-texto">
+        <p class="fc-rotulo">El consumo</p>
+        <p class="fc-cifra">30</p>
+        <p class="fc-unidad">vatios por unidad</p>
+        <p class="fc-frase">Muy poco, según la empresa.</p>
+        <p class="fc-apoyo">Y alrededor de 0,6 kilovatios para un armario de veinte.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="9 de 11">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Los límites</p>
+        <p class="fc-frase">Las neuronas no son fiables como un transistor.</p>
+        <p class="fc-apoyo">Cada cultivo rinde distinto. Y el tejido dura como mucho seis meses: después hay que sembrar otro.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="10 de 11">
+      <div class="fc-texto">
+        <p class="fc-rotulo">La pregunta abierta</p>
+        <p class="fc-frase">Son células humanas de donantes que aprenden.</p>
+        <p class="fc-apoyo">El debate sobre el consentimiento y sobre los límites de lo que se cultiva sigue abierto.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-noche fc-cierre" aria-roledescription="pantalla" aria-label="11 de 11">
+      <div class="fc-texto">
+        <img class="fc-logo-cierre" src="../../assets/logo-antes-light.svg" alt="Antes?" width="63" height="18">
+        <p class="fc-frase">Hoy es una herramienta de laboratorio; también lo fueron los primeros ordenadores.</p>
+        <a class="fc-siguiente" href="../even-g2/">
+          <span class="fc-sig-k">Siguiente · Even G2</span>
+          <span class="fc-sig-t">Texto en suspensión <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="fc-volver" href="../../">Volver a portada</a>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="fc-cabecera">
+    <div class="fc-progreso" aria-hidden="true"><i class="actual"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fc-barra">
+      <a class="fc-logo" href="../../" aria-label="Antes?, inicio">
+        <img class="fc-logo-claro" src="../../assets/logo-antes-light.svg" alt="" width="53" height="15">
+        <img class="fc-logo-oscuro" src="../../assets/logo-antes.svg" alt="" width="53" height="15">
+      </a>
+      <p class="fc-cuenta"><span class="fc-ahora">1</span> / 11</p>
+    </div>
+  </div>
+  <p class="fc-vivo" aria-live="polite"></p>
+</div>
+
 <div class="read-progress" aria-hidden="true"></div>
 
 <header class="top">
@@ -495,6 +613,7 @@ html:has(.lightbox[open]){overflow:hidden}
 </footer>
 
 <script src="../../assets/photo-zoom.js" defer></script>
+<script src="../../assets/ficha-carrusel.js" defer></script>
 <script>
 (function () {
   var root = document.documentElement;

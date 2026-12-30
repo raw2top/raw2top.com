@@ -297,8 +297,116 @@ html:has(.lightbox[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="../../assets/tipo-sans.css">
 <link rel="stylesheet" href="../../assets/tipo-mixta.css">
+<link rel="stylesheet" href="../../assets/ficha-carrusel.css">
 </head>
 <body>
+<div class="fc fc-p-wolf-ranch" id="fc" hidden role="region" aria-roledescription="carrusel" aria-label="Muros de pana, lectura en pantallas">
+  <div class="fc-pista" tabindex="0" aria-label="Pantallas de la pieza. Usa las flechas para avanzar.">
+    <section class="fc-pantalla fc-portada fc-foto fc-visible" aria-roledescription="pantalla" aria-label="1 de 10">
+      <img src="assets/hero.jpg" alt="Salón de una casa de Wolf Ranch con techo a dos aguas, sofás claros y paredes blancas de hormigón impreso con franjas horizontales" width="2400" height="1350" fetchpriority="high">
+      <div class="fc-texto">
+        <p class="fc-meta"><span>Habitar</span><span>11 dic 2026</span></p>
+        <p class="fc-titular">Muros de pana</p>
+        <p class="fc-nombre">ICON Wolf Ranch</p>
+        <p class="fc-desliza">Desliza para leer</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color" aria-roledescription="pantalla" aria-label="2 de 10">
+      <div class="fc-texto">
+        <p class="fc-frase">Una casa que se imprime.</p>
+        <p class="fc-apoyo">Un brazo enorme sobre raíles recorre el solar y suelta una pasta de cemento por una boquilla, como una manga pastelera.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto" aria-roledescription="pantalla" aria-label="3 de 10">
+      <img src="assets/impresoras.jpg" alt="Al atardecer, una hilera de impresoras robóticas sobre raíles levanta muros grises de hormigón en una obra de Wolf Ranch" width="2400" height="1600" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Llegaron a ser once impresoras.</p>
+        <p class="fc-apoyo">Trabajaban las 24 horas, y salían dos casas por semana.</p>
+        <p class="fc-pie">Imagen: ICON</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="4 de 10">
+      <div class="fc-texto">
+        <p class="fc-cifra">100</p>
+        <p class="fc-unidad">casas</p>
+        <p class="fc-frase">Un barrio entero, no un prototipo.</p>
+        <p class="fc-apoyo">Lennar, la segunda mayor constructora de viviendas de Estados Unidos, se asoció con ICON para levantarlas al norte de Austin.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto" aria-roledescription="pantalla" aria-label="5 de 10">
+      <img src="assets/dormitorio.jpg" alt="Dormitorio luminoso de Wolf Ranch con cama tapizada, dos butacas y paredes blancas de hormigón con relieve horizontal" width="2400" height="1350" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Las capas de hormigón no se esconden.</p>
+        <p class="fc-apoyo">Quedan a la vista. La periodista Diana Olick las describió como una pana dura y de canal ancho.</p>
+        <p class="fc-pie">Imagen: ICON</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color" aria-roledescription="pantalla" aria-label="6 de 10">
+      <div class="fc-texto">
+        <p class="fc-frase">Desde la calle, parece una urbanización tejana más.</p>
+        <p class="fc-apoyo">Con coches en la entrada y césped.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto" aria-roledescription="pantalla" aria-label="7 de 10">
+      <img src="assets/fachada.jpg" alt="Fachada de una casa de Wolf Ranch: muros grises de hormigón impreso, tejado metálico oscuro a cuatro aguas y garaje" width="1280" height="720" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Solo se imprimen las paredes.</p>
+        <p class="fc-apoyo">El tejado, las ventanas, la fontanería y la electricidad se instalan como en cualquier obra.</p>
+        <p class="fc-pie">Imagen: ICON</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="8 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">El precio</p>
+        <p class="fc-cifra">400.000</p>
+        <p class="fc-unidad">dólares</p>
+        <p class="fc-frase">No es el precio de una casa barata.</p>
+        <p class="fc-apoyo">En 2025 arrancaban justo por debajo de esa cifra.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color" aria-roledescription="pantalla" aria-label="9 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Hoy</p>
+        <p class="fc-frase">Ya no quedan casas nuevas.</p>
+        <p class="fc-apoyo">En febrero de 2026 se habían vendido 98 de las 100. Ahora solo queda la reventa.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-noche fc-cierre" aria-roledescription="pantalla" aria-label="10 de 10">
+      <div class="fc-texto">
+        <img class="fc-logo-cierre" src="../../assets/logo-antes-light.svg" alt="Antes?" width="63" height="18">
+        <p class="fc-frase">Visto desde aquí, cualquier obra de hoy empieza a parecer «antes».</p>
+        <a class="fc-siguiente" href="../jetson-one/">
+          <span class="fc-sig-k">Siguiente · Jetson ONE</span>
+          <span class="fc-sig-t">Volar a solas <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="fc-volver" href="../../">Volver a portada</a>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="fc-cabecera">
+    <div class="fc-progreso" aria-hidden="true"><i class="actual"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fc-barra">
+      <a class="fc-logo" href="../../" aria-label="Antes?, inicio">
+        <img class="fc-logo-claro" src="../../assets/logo-antes-light.svg" alt="" width="53" height="15">
+        <img class="fc-logo-oscuro" src="../../assets/logo-antes.svg" alt="" width="53" height="15">
+      </a>
+      <p class="fc-cuenta"><span class="fc-ahora">1</span> / 10</p>
+    </div>
+  </div>
+  <p class="fc-vivo" aria-live="polite"></p>
+</div>
+
 <div class="read-progress" aria-hidden="true"></div>
 
 <header class="top">
@@ -495,6 +603,7 @@ html:has(.lightbox[open]){overflow:hidden}
 </footer>
 
 <script src="../../assets/photo-zoom.js" defer></script>
+<script src="../../assets/ficha-carrusel.js" defer></script>
 <script>
 (function () {
   var root = document.documentElement;

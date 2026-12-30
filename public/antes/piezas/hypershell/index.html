@@ -296,8 +296,118 @@ html:has(.lightbox[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="../../assets/tipo-sans.css">
 <link rel="stylesheet" href="../../assets/tipo-mixta.css">
+<link rel="stylesheet" href="../../assets/ficha-carrusel.css">
 </head>
 <body>
+<div class="fc fc-p-hypershell" id="fc" hidden role="region" aria-roledescription="carrusel" aria-label="La cuesta más corta, lectura en pantallas">
+  <div class="fc-pista" tabindex="0" aria-label="Pantallas de la pieza. Usa las flechas para avanzar.">
+    <section class="fc-pantalla fc-portada fc-foto fc-visible fc-pos-1" aria-roledescription="pantalla" aria-label="1 de 10">
+      <img src="assets/hero.jpg" alt="Un hombre mayor cruza un paso de cebra con un exoesqueleto Hypershell X abrochado a la cintura y a los muslos" width="1600" height="1600" fetchpriority="high">
+      <div class="fc-texto">
+        <p class="fc-meta"><span>Biónica</span><span>17 dic 2026</span></p>
+        <p class="fc-titular">La cuesta más corta</p>
+        <p class="fc-nombre">Hypershell X Series</p>
+        <p class="fc-desliza">Desliza para leer</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="2 de 10">
+      <div class="fc-texto">
+        <p class="fc-frase">Durante años, un exoesqueleto fue cosa de fábricas y hospitales.</p>
+        <p class="fc-apoyo">Hypershell nació en Shanghái en 2021 con otra idea: venderlo en tienda, a cualquiera.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto" aria-roledescription="pantalla" aria-label="3 de 10">
+      <img src="assets/modelo.jpg" alt="El Hypershell X Ultra S de frente sobre fondo negro: un cinturón, dos motores a la altura de la cadera y dos varillas que bajan hasta unas perneras acolchadas" width="2000" height="1500" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Se lleva como un cinturón ancho.</p>
+        <p class="fc-apoyo">A cada lado de la cadera va un motor, y de cada motor baja una varilla sujeta al muslo.</p>
+        <p class="fc-pie">Imagen: Hypershell</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="4 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Cómo empuja</p>
+        <p class="fc-frase">Cuando la pierna avanza, el motor la acompaña.</p>
+        <p class="fc-apoyo">En la escalera ayuda a levantarla. Cuesta abajo, frena el paso para que la rodilla reciba menos golpe, según la marca.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="5 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">Lo nuevo</p>
+        <p class="fc-cifra">0,31</p>
+        <p class="fc-unidad">segundos para responder</p>
+        <p class="fc-frase">Una IA ajusta la fuerza de forma continua.</p>
+        <p class="fc-apoyo">Antes la ayuda solía llegar un instante antes o después de tiempo. Según la verificación de TÜV Rheinland que cita la marca, la sincronía con la marcha es del 97,5 %.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto" aria-roledescription="pantalla" aria-label="6 de 10">
+      <img src="assets/monte.jpg" alt="Una mujer con mochila y un exoesqueleto Hypershell sube por una ladera de montaña con luz de atardecer" width="1664" height="1664" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Cuesta arriba, la ayuda se nota.</p>
+        <p class="fc-apoyo">En llano, el probador de WIRED no le vio sentido.</p>
+        <p class="fc-pie">Imagen: Hypershell</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-foto fc-pos-7" aria-roledescription="pantalla" aria-label="7 de 10">
+      <img src="assets/canal.jpg" alt="Dos caminantes con chaquetas de abrigo y exoesqueletos Hypershell pasean junto a un canal, entre muros de piedra" width="2400" height="1059" loading="lazy">
+      <div class="fc-texto">
+        <p class="fc-frase">Pero no es solo para montañeros.</p>
+        <p class="fc-apoyo">La escalera del metro. La cuesta de vuelta a casa. El paseo largo que se había dejado de hacer.</p>
+        <p class="fc-pie">Imagen: Hypershell</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-crema" aria-roledescription="pantalla" aria-label="8 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">En la práctica</p>
+        <p class="fc-cifra">6,8</p>
+        <p class="fc-unidad">km, según la app</p>
+        <p class="fc-frase">La autonomía real queda lejos de la anunciada.</p>
+        <p class="fc-apoyo">La marca promete 30 km por batería en el Max S. Con la batería al 81 %, la app le calculaba a WIRED unos 6,8 km.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-clara-fondo" aria-roledescription="pantalla" aria-label="9 de 10">
+      <div class="fc-texto">
+        <p class="fc-rotulo">El límite</p>
+        <p class="fc-frase">No sustituye a una pierna que no responde.</p>
+        <p class="fc-apoyo">No es un dispositivo médico. Está pensado para quien camina sin ayuda.</p>
+      </div>
+    </section>
+
+    <section class="fc-pantalla fc-color fc-noche fc-cierre" aria-roledescription="pantalla" aria-label="10 de 10">
+      <div class="fc-texto">
+        <img class="fc-logo-cierre" src="../../assets/logo-antes-light.svg" alt="Antes?" width="63" height="18">
+        <p class="fc-frase">Si dentro de unos años abrocharse un motor a la cadera para subir al monte o volver del trabajo resulta tan normal como pedalear con batería, este será el objeto que vino «antes».</p>
+        <a class="fc-siguiente" href="../wolf-ranch/">
+          <span class="fc-sig-k">Siguiente · ICON Wolf Ranch</span>
+          <span class="fc-sig-t">Muros de pana <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="fc-volver" href="../../">Volver a portada</a>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="fc-cabecera">
+    <div class="fc-progreso" aria-hidden="true"><i class="actual"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fc-barra">
+      <a class="fc-logo" href="../../" aria-label="Antes?, inicio">
+        <img class="fc-logo-claro" src="../../assets/logo-antes-light.svg" alt="" width="53" height="15">
+        <img class="fc-logo-oscuro" src="../../assets/logo-antes.svg" alt="" width="53" height="15">
+      </a>
+      <p class="fc-cuenta"><span class="fc-ahora">1</span> / 10</p>
+    </div>
+  </div>
+  <p class="fc-vivo" aria-live="polite"></p>
+</div>
+
 <div class="read-progress" aria-hidden="true"></div>
 
 <header class="top">
@@ -500,6 +610,7 @@ html:has(.lightbox[open]){overflow:hidden}
 </footer>
 
 <script src="../../assets/photo-zoom.js" defer></script>
+<script src="../../assets/ficha-carrusel.js" defer></script>
 <script>
 (function () {
   var root = document.documentElement;
