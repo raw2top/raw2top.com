@@ -1,7 +1,8 @@
 /* Antes? — ficha en carrusel para el móvil (hasta 899 px).
    Se avanza deslizando de lado, tocando los lados o con ← →.
    Vertical: dedo hacia arriba, rueda hacia abajo, ↓ o AvPág → siguiente pieza.
-   Dedo hacia abajo, rueda hacia arriba o ↑ → portada.
+   Dedo hacia abajo, rueda hacia arriba, ↑ o RePág → pieza anterior.
+   Desde la más reciente, ese mismo gesto → portada.
    En la última pantalla, otro deslizamiento hacia delante → siguiente pieza.
 
    Marcado necesario en cada pieza (copiar el resto de pantallas de uni-doggie):
@@ -11,6 +12,7 @@
          <section class="fc-pantalla">...</section> ...
          <section class="fc-pantalla fc-cierre">...
            <a class="fc-siguiente" href="../siguiente/" data-fc-titulo="Nombre — Título">...</a>
+           <a class="fc-anterior" href="../anterior/" data-fc-titulo="Nombre — Título" hidden>...</a>
            <a class="fc-volver" href="../../">Volver a portada</a>
          </section>
        </div>
@@ -19,6 +21,9 @@
    La siguiente pieza es la que viene después en el archivo de /antes/
    (de más reciente a más antigua). En la más antigua, .fc-siguiente apunta
    a la portada, o se omite: sin ese enlace se va a .fc-volver.
+   La anterior es la que está justo antes en ese mismo archivo (más reciente).
+   En la más reciente, .fc-anterior apunta a la portada, o se omite: sin ese
+   enlace se va a .fc-volver. La portada es el destino de .fc-volver o .fc-logo.
    data-fc-titulo es opcional; si falta, el nombre se lee del propio enlace. */
 (function () {
   var fc = document.getElementById('fc');
@@ -93,7 +98,7 @@
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var k = e.key;
     if (k === 'ArrowRight' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); ir(actual() + 1, true); }
-    else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); ir(actual() - 1, true); }
+    else if (k === 'ArrowLeft' || (k === 'PageUp' && (e.shiftKey || !disponible())) || (k === ' ' && e.shiftKey)) { e.preventDefault(); ir(actual() - 1, true); }
     else if (k === 'Home') { e.preventDefault(); ir(0, true); }
     else if (k === 'End') { e.preventDefault(); ir(pantallas.length - 1, true); }
   });
@@ -101,6 +106,7 @@
   /* ---------- gestos para salir de la pieza ---------- */
   var cabecera = fc.querySelector('.fc-cabecera');
   var enlaceSiguiente = fc.querySelector('a.fc-siguiente');
+  var enlaceAnterior = fc.querySelector('a.fc-anterior');
   var enlacePortada = fc.querySelector('a.fc-volver') || fc.querySelector('a.fc-logo');
 
   function direccion(valor) {
@@ -135,6 +141,19 @@
   var titulo = tituloSiguiente();
   var textoSiguiente = terminaEnPortada ? 'Portada' : (titulo ? 'Siguiente: ' + titulo : 'Siguiente pieza');
 
+  var urlAnterior = direccion(enlaceAnterior && enlaceAnterior.getAttribute('href')) || urlPortada;
+  var empiezaEnPortada = !!(urlAnterior && urlPortada && urlAnterior.href === urlPortada.href);
+  var tituloAnterior = '';
+  if (enlaceAnterior) {
+    tituloAnterior = enlaceAnterior.getAttribute('data-fc-titulo') || '';
+    if (!tituloAnterior) {
+      var kAnt = textoLimpio(enlaceAnterior.querySelector('.fc-sig-k')).replace(/^Anterior\s*·\s*/i, '');
+      var tAnt = textoLimpio(enlaceAnterior.querySelector('.fc-sig-t'));
+      tituloAnterior = kAnt && tAnt && kAnt !== 'Anterior' ? kAnt + ' — ' + tAnt : (tAnt || kAnt || textoLimpio(enlaceAnterior));
+    }
+  }
+  var textoAnterior = empiezaEnPortada ? 'Portada' : (tituloAnterior ? 'Anterior: ' + tituloAnterior : 'Pieza anterior');
+
   var UMBRAL_BLOQUEO = 12;
   var UMBRAL_VERTICAL = 85;
   var UMBRAL_FINAL = 70;
@@ -149,7 +168,7 @@
   var instrucciones = document.createElement('span');
   instrucciones.className = 'fc-vivo';
   instrucciones.id = 'fc-instrucciones';
-  instrucciones.textContent = 'Flecha abajo o Avanzar página: siguiente pieza. Flecha arriba: portada.';
+  instrucciones.textContent = 'Flecha abajo o Avanzar página: siguiente pieza. Flecha arriba o Retroceder página: pieza anterior.';
   fc.appendChild(instrucciones);
   pista.setAttribute('aria-describedby', instrucciones.id);
 
@@ -193,10 +212,10 @@
   }
 
   function mostrarAviso(tipo, sentido, progreso) {
-    var portada = tipo === 'portada';
-    var texto = portada ? 'Portada' : textoSiguiente;
-    var flecha = sentido === 'lateral' ? '→' : (portada ? '↓' : '↑');
-    var clase = 'fc-aviso fc-aviso-' + (sentido === 'lateral' ? 'lateral' : (portada ? 'arriba' : 'abajo'));
+    var anterior = tipo === 'anterior';
+    var texto = anterior ? textoAnterior : textoSiguiente;
+    var flecha = sentido === 'lateral' ? '→' : (anterior ? '↓' : '↑');
+    var clase = 'fc-aviso fc-aviso-' + (sentido === 'lateral' ? 'lateral' : (anterior ? 'arriba' : 'abajo'));
     if (progreso >= 1) clase += ' fc-aviso-listo';
     if (aviso.className !== clase) aviso.className = clase;
     var completo = flecha + '  ' + texto;
@@ -207,7 +226,7 @@
 
   function salir(tipo, sentido) {
     if (!disponible() || saliendo) return;
-    var destino = tipo === 'portada' ? urlPortada : urlSiguiente;
+    var destino = tipo === 'anterior' ? urlAnterior : urlSiguiente;
     if (!destino) { limpiar(); return; }
     clearTimeout(temporizador);
     saliendo = true;
@@ -221,7 +240,7 @@
     mostrarAviso(tipo, sentido, 1);
     fc.classList.add('fc-animando', 'fc-saliendo');
     if (sentido === 'lateral') desplazar(-fc.clientWidth, 0);
-    else if (tipo === 'portada') desplazar(0, fc.clientHeight);
+    else if (tipo === 'anterior') desplazar(0, fc.clientHeight);
     else desplazar(0, -fc.clientHeight);
     temporizador = setTimeout(navegar, DURACION);
   }
@@ -287,7 +306,7 @@
 
     if (gesto.eje === 'vertical') {
       frenar(e);
-      var tipo = dy < 0 ? 'siguiente' : 'portada';
+      var tipo = dy < 0 ? 'siguiente' : 'anterior';
       mostrarAviso(tipo, 'vertical', ay / UMBRAL_VERTICAL * (ay >= ax * INCLINACION ? 1 : 0.5));
       if (!reducido.matches) desplazar(0, resistencia(dy, fc.clientHeight * 0.2));
     } else if (gesto.eje === 'final') {
@@ -311,7 +330,7 @@
     if (g.eje === 'vertical') {
       frenar(e);
       if (Math.abs(dy) >= UMBRAL_VERTICAL && Math.abs(dy) >= Math.abs(dx) * INCLINACION) {
-        salir(dy < 0 ? 'siguiente' : 'portada', 'vertical');
+        salir(dy < 0 ? 'siguiente' : 'anterior', 'vertical');
       } else restaurar();
     } else if (g.eje === 'final') {
       frenar(e);
@@ -367,7 +386,7 @@
     if (pausa > 250 || (acumulado && (acumulado < 0) !== (dy < 0))) acumulado = 0;
     acumulado += dy;
     if (Math.abs(acumulado) >= 55) {
-      var tipoRueda = acumulado > 0 ? 'siguiente' : 'portada';
+      var tipoRueda = acumulado > 0 ? 'siguiente' : 'anterior';
       acumulado = 0;
       try { window.sessionStorage.setItem(CLAVE_RUEDA, String(Date.now())); } catch (err) {}
       salir(tipoRueda, 'vertical');
@@ -380,10 +399,10 @@
     if (objetivo && objetivo.closest && objetivo.closest('input,textarea,select,[contenteditable="true"]')) return;
     if (document.querySelector('.lightbox[open]')) return;
     var k = e.key;
-    if (k !== 'ArrowDown' && k !== 'PageDown' && k !== 'ArrowUp') return;
+    if (k !== 'ArrowDown' && k !== 'PageDown' && k !== 'ArrowUp' && k !== 'PageUp') return;
     e.preventDefault();
     if (e.repeat || saliendo) return;
-    salir(k === 'ArrowUp' ? 'portada' : 'siguiente', 'vertical');
+    salir(k === 'ArrowUp' || k === 'PageUp' ? 'anterior' : 'siguiente', 'vertical');
   });
 
   /* Evita encadenar la transición entre páginas con la salida del carrusel. */
