@@ -17,6 +17,9 @@
 .archive .row.vt-candela-p-12{--ficha-fondo:#1B3A5C;--ficha-texto:#FFFFFF;--ficha-secundario:#E3EAF1;--ficha-categoria:#D6E2EC;--ficha-flecha:#34516F}
 .archive .row.vt-cr450{--ficha-fondo:#AB302B;--ficha-texto:#FFFFFF;--ficha-secundario:#FCE8E5;--ficha-categoria:#FFE3DE;--ficha-flecha:#8E2824}
 .archive .row.vt-omoway-omo-x{--ficha-fondo:#6B3A2E;--ficha-texto:#FFFFFF;--ficha-secundario:#F3E4DC;--ficha-categoria:#F1D8CC;--ficha-flecha:#825445}
+.archive .row.vt-genie-4{--ficha-fondo:#2D264B;--ficha-texto:#FFFFFF;--ficha-secundario:#E4E0F5;--ficha-categoria:#D4CCF5;--ficha-flecha:#453D69}
+.archive .row.vt-onecourt{--ficha-fondo:#1D5E46;--ficha-texto:#FFFFFF;--ficha-secundario:#DFF2EA;--ficha-categoria:#CBEAD9;--ficha-flecha:#33735F}
+.archive .row.vt-opencal{--ficha-fondo:#A85C16;--ficha-texto:#FFFFFF;--ficha-secundario:#FBEBD9;--ficha-categoria:#F9E0C4;--ficha-flecha:#BD712B}
 
 .archive .arc-track .row{background:var(--ficha-fondo,#fff);color:var(--ficha-texto,var(--ink))}
 .archive .arc-track .row .ph{background:var(--ficha-fondo,var(--plate))}

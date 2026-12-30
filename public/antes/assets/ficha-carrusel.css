@@ -424,4 +424,18 @@
 
   .fc.fc-p-omoway-omo-x{--fc-fondo:#6B3A2E;--fc-texto:#FFFFFF;--fc-suave:#F3E4DC;--fc-cat:#F1D8CC}
   .fc-p-omoway-omo-x .fc-portada img{object-position:54% 50%}
+
+  .fc.fc-p-genie-4{--fc-fondo:#2D264B;--fc-texto:#FFFFFF;--fc-suave:#E4E0F5;--fc-cat:#D4CCF5}
+  .fc.fc-p-genie-4 .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:1 / 1;object-fit:cover;object-position:50% 50%}
+  .fc.fc-p-genie-4 .fc-foto.fc-pos-3.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:50% 50%}
+
+  .fc.fc-p-onecourt{--fc-fondo:#1D5E46;--fc-texto:#FFFFFF;--fc-suave:#DFF2EA;--fc-cat:#CBEAD9}
+  .fc.fc-p-onecourt .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:50% 50%}
+  .fc.fc-p-onecourt .fc-foto.fc-pos-3.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:50% 40%}
+  .fc.fc-p-onecourt .fc-foto.fc-pos-5.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:50% 50%}
+
+  .fc.fc-p-opencal{--fc-fondo:#A85C16;--fc-texto:#FFFFFF;--fc-suave:#FBEBD9;--fc-cat:#F9E0C4}
+  .fc.fc-p-opencal .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:50% 50%}
+  .fc.fc-p-opencal .fc-foto.fc-pos-6.fc-completa > img{aspect-ratio:1 / 1;object-fit:contain;object-position:50% 50%;background:#FFFFFF}
+
 }
