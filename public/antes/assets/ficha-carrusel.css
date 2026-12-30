@@ -1,0 +1,183 @@
+/* Antes? — ficha en carrusel para el móvil (prototipo, solo UNI-DOGGIE).
+   En pantallas de hasta 899 px, y solo si hay JavaScript, la pieza se lee como
+   un carrusel horizontal a pantalla completa. El artículo sigue en el HTML:
+   en el ordenador (≥900 px) y sin JavaScript se ve tal cual. */
+
+.fc{display:none}
+
+@media (max-width:899px){
+  html.fc-on .fc{display:block}
+  html.fc-on,html.fc-on body{overflow:hidden;height:100%}
+  html.fc-on body{position:fixed;inset:0;width:100%}
+  html.fc-on .read-progress{display:none}
+
+  .fc{
+    --fc-fondo:#165066;
+    --fc-texto:#FFFFFF;
+    --fc-suave:#DFEEF5;
+    --fc-cat:#CAE7F4;
+    --fc-linea:rgba(255,255,255,.28);
+    --fc-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+    --fc-sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+    position:fixed;inset:0;z-index:200;
+    display:none;
+    background:var(--fc-fondo);
+    color:var(--fc-texto);
+    font-family:var(--fc-sans);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .fc-pista{
+    display:flex;height:100%;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    outline:none;
+  }
+  .fc-pista::-webkit-scrollbar{display:none}
+  .fc-pista:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+  .fc-pantalla{
+    position:relative;flex:0 0 100%;width:100%;height:100%;
+    scroll-snap-align:start;scroll-snap-stop:always;
+    overflow:hidden;
+    background:var(--fc-fondo);color:var(--fc-texto);
+  }
+
+  /* ---------- barra superior: progreso, logo y salida ---------- */
+  .fc-cabecera{
+    position:absolute;top:0;left:0;right:0;z-index:5;
+    padding:max(12px,env(safe-area-inset-top)) 20px 28px;
+    pointer-events:none;
+    background:linear-gradient(to bottom,rgba(8,28,36,.42),rgba(8,28,36,0));
+  }
+  .fc-progreso{display:flex;gap:4px}
+  .fc-progreso i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden}
+  .fc-progreso i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+  .fc-progreso i.vista::after,.fc-progreso i.actual::after{transform:scaleX(1)}
+  .fc-barra{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:#fff}
+  .fc-logo{pointer-events:auto;display:inline-flex;align-items:center;min-height:32px;padding:4px 0}
+  .fc-logo img{display:block;height:15px;width:auto}
+  .fc-cuenta{font-size:12.5px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.86)}
+
+  /* Sobre fondos claros, la cabecera pasa a tinta oscura. */
+  .fc-clara .fc-cabecera{background:linear-gradient(to bottom,rgba(245,244,240,.75),rgba(245,244,240,0))}
+  .fc-clara .fc-barra{color:#111110}
+  .fc-clara .fc-cuenta,.fc-clara .fc-articulo{color:#3d3c38}
+  .fc-clara .fc-articulo{border-bottom-color:rgba(17,17,16,.35)}
+  .fc-clara .fc-logo .fc-logo-claro{display:none}
+  .fc-clara .fc-logo .fc-logo-oscuro{display:block}
+  .fc:not(.fc-clara) .fc-logo .fc-logo-oscuro{display:none}
+  .fc-clara .fc-progreso i{background:rgba(17,17,16,.18)}
+  .fc-clara .fc-progreso i::after{background:#111110}
+  .fc-clara .fc-pista:focus-visible{outline-color:#111110}
+
+  /* ---------- pantallas con foto ---------- */
+  .fc-foto img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;display:block;
+  }
+  .fc-foto::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(8,28,36,0) 38%,rgba(8,28,36,.38) 62%,rgba(8,28,36,.86) 100%);
+  }
+  .fc-texto{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;
+    padding:0 24px max(34px,calc(env(safe-area-inset-bottom) + 26px));
+    color:#fff;
+  }
+  .fc-meta{font-size:13px;line-height:1.4;color:rgba(255,255,255,.84);margin-bottom:12px}
+  .fc-meta span+span::before{content:"·";margin:0 8px;opacity:.6}
+  .fc-titular{
+    font-family:var(--fc-serif);font-weight:400;
+    font-size:clamp(44px,13.2vw,58px);line-height:.98;letter-spacing:-.015em;
+    text-wrap:balance;color:#fff;
+  }
+  .fc-nombre{margin-top:14px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.88)}
+  .fc-desliza{
+    display:flex;align-items:center;gap:10px;margin-top:26px;
+    font-size:13px;line-height:1;color:rgba(255,255,255,.8);
+  }
+  .fc-desliza::after{content:"";display:block;width:34px;height:1px;background:rgba(255,255,255,.7)}
+
+  .fc-frase{
+    font-family:var(--fc-serif);font-weight:400;
+    font-size:clamp(30px,8.4vw,36px);line-height:1.1;letter-spacing:-.01em;
+    text-wrap:balance;
+  }
+  .fc-frase + .fc-frase{margin-top:14px}
+  .fc-apoyo{margin-top:14px;font-family:var(--fc-sans);font-size:16.5px;line-height:1.45;color:var(--fc-suave);max-width:32ch;text-wrap:pretty}
+  .fc-pie{margin-top:16px;font-size:12px;line-height:1.4;color:rgba(255,255,255,.66)}
+
+  /* ---------- pantallas de color ---------- */
+  .fc-color .fc-texto{
+    top:0;bottom:0;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:96px 28px 72px;
+  }
+  .fc-color .fc-frase{font-size:clamp(34px,9.6vw,42px);line-height:1.06}
+  .fc-color .fc-apoyo{font-size:17.5px;margin-top:18px}
+  .fc-rotulo{font-size:13px;line-height:1.4;color:var(--fc-cat);margin-bottom:18px}
+
+  .fc-crema{--fc-fondo:#F5F4F0;--fc-texto:#111110;--fc-suave:#3d3c38;--fc-cat:#B54712}
+  .fc-crema .fc-texto,.fc-crema .fc-frase{color:#111110}
+  .fc-crema .fc-apoyo{color:#3d3c38}
+  .fc-noche{--fc-fondo:#0E3543}
+
+  /* Cifra grande */
+  .fc-cifra{
+    font-family:var(--fc-serif);font-weight:400;
+    font-size:clamp(96px,30vw,128px);line-height:.86;letter-spacing:-.03em;
+    color:#fff;margin-bottom:18px;
+  }
+  .fc-cifra small{font-size:.42em;letter-spacing:-.01em;margin-left:4px}
+
+  /* ---------- cierre ---------- */
+  .fc-cierre .fc-texto{justify-content:flex-end;padding-bottom:max(34px,calc(env(safe-area-inset-bottom) + 26px))}
+  .fc-cierre .fc-frase{font-size:clamp(28px,7.8vw,34px);line-height:1.12}
+  .fc-logo-cierre{display:block;height:18px;width:auto;margin-bottom:auto;margin-top:84px}
+  .fc-siguiente{
+    display:block;margin-top:30px;padding:18px 0 16px;
+    border-top:1px solid rgba(255,255,255,.26);border-bottom:1px solid rgba(255,255,255,.26);
+    color:#fff;text-decoration:none;position:relative;z-index:3;
+  }
+  .fc-siguiente .fc-sig-k{display:block;font-size:13px;line-height:1.4;color:var(--fc-cat)}
+  .fc-siguiente .fc-sig-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px;font-family:var(--fc-serif);font-size:30px;line-height:1.08}
+  .fc-volver{display:inline-block;margin-top:18px;font-size:14px;color:rgba(255,255,255,.84);border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px;position:relative;z-index:3}
+  .fc-siguiente:active,.fc-volver:active,{opacity:.65}
+
+  .fc a:focus-visible,.fc button:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+
+  /* Entrada suave del texto al llegar a cada pantalla */
+  @media (prefers-reduced-motion:no-preference){
+    .fc-pantalla .fc-texto{transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+    .fc-pantalla:not(.fc-visible) .fc-texto{opacity:0;transform:translateY(10px)}
+  }
+}
+
+@media (min-width:900px){
+  .fc{display:none!important}
+}
+
+@media (max-width:899px){
+  /* Reencuadres: el perro queda a la derecha en las fotos apaisadas. */
+  .fc-portada img{object-position:70% 42%}
+  .fc-pos-bufanda img{object-position:64% 45%}
+  .fc-pos-saludo img{object-position:80% 50%}
+  .fc-pos-trasera img{object-position:70% 55%}
+  .fc-pos-trasera::after{background:linear-gradient(to bottom,rgba(8,28,36,0) 30%,rgba(8,28,36,.42) 58%,rgba(8,28,36,.88) 100%)}
+
+  .fc-vivo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+  /* Cifras en las pantallas crema */
+  .fc-crema .fc-cifra{color:#111110}
+  .fc-cifra small{font-family:var(--fc-sans);font-weight:500}
+}
+
+@media (max-width:899px){
+  .fc-unidad{font-family:var(--fc-sans);font-weight:500;font-size:20px;line-height:1.2;margin:-6px 0 22px;color:var(--fc-texto)}
+  .fc-volver{align-self:flex-start}
+  .fc-pos-saludo img{object-position:58% 50%}
+}
