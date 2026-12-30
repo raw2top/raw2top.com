@@ -1,5 +1,5 @@
 /* Antes? — menú lateral de la barra superior y logo centrado. Compartido por ES y EN.
-   Sin JavaScript funciona igual: el interruptor es una casilla oculta y el botón, el velo y la X son <label>. */
+   Sin JavaScript funciona igual: el interruptor es una casilla oculta y el botón y el velo son <label>. */
 
 /* ---------- barra superior: menú a la izquierda, logo centrado, globo a la derecha ---------- */
 .top .wrap,.top .in{position:relative}
@@ -20,20 +20,41 @@
 .top .marca-centro .logo{display:block;height:18px;width:auto}
 .top .marca-centro:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
-/* ---------- velo y panel ---------- */
-.menu-velo{position:fixed;inset:0;z-index:300;background:rgba(17,17,16,.38);opacity:0;visibility:hidden;cursor:pointer;transition:opacity .2s ease,visibility 0s linear .2s}
-.menu-panel{position:fixed;top:0;bottom:0;left:0;z-index:310;display:flex;flex-direction:column;width:300px;max-width:84vw;padding:10px 24px max(20px,env(safe-area-inset-bottom));background:#F5F4F0;color:var(--ink,#111110);box-shadow:8px 0 32px rgba(17,17,16,.12);transform:translateX(-100%);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;transition:transform .2s ease,visibility 0s linear .2s;font-family:var(--sans,"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif)}
-.menu-estado:checked~.menu-velo{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}
-.menu-estado:checked~.menu-panel{transform:none;visibility:visible;transition:transform .2s ease,visibility 0s}
-html.menu-abierto,html.menu-abierto body{overflow:hidden}
+/* ---------- la página se desplaza a la derecha y deja sitio al panel ---------- */
+html:has(.menu-estado){--menu-ancho:min(300px,84vw);--menu-x:0px;--menu-progreso:0;--menu-tiempo:.25s;--menu-curva:cubic-bezier(.22,1,.36,1)}
+html:has(.menu-estado:checked){--menu-x:var(--menu-ancho);--menu-progreso:1}
+html:has(.menu-estado:checked),html:has(.menu-estado:checked) body,html.menu-abierto,html.menu-abierto body,html.menu-arrastrando,html.menu-arrastrando body{overflow:hidden}
+html.menu-moviendo:not(.menu-abierto){overflow-x:clip}
+html:has(.menu-estado:checked),html.menu-abierto,html.menu-arrastrando{overflow-x:hidden}
+
+body:has(> .menu-panel) > :not(.menu-panel,.menu-velo,script,style,dialog){
+  transition:translate var(--menu-tiempo) var(--menu-curva)
+}
+html:has(.menu-estado:checked) body > :not(.menu-panel,.menu-velo,script,style,dialog),
+html.menu-arrastrando:has(.menu-estado) body > :not(.menu-panel,.menu-velo,script,style,dialog){
+  translate:var(--menu-x) 0
+}
+
+.menu-velo{position:fixed;inset:0;z-index:310;background:rgba(17,17,16,.08);box-shadow:-6px 0 24px rgba(17,17,16,.16);opacity:0;visibility:hidden;cursor:pointer;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;transition:translate var(--menu-tiempo) var(--menu-curva),opacity var(--menu-tiempo) var(--menu-curva),visibility 0s linear var(--menu-tiempo)}
+.menu-panel{position:fixed;top:0;bottom:0;left:0;z-index:300;display:flex;flex-direction:column;width:var(--menu-ancho,300px);padding:10px 24px max(20px,env(safe-area-inset-bottom));background:#F5F4F0;color:var(--ink,#111110);font-size:14px;transform:translateX(-100%);visibility:hidden;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;transition:transform var(--menu-tiempo) var(--menu-curva),visibility 0s linear var(--menu-tiempo);font-family:var(--sans,"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif)}
+
+html:has(.menu-estado:checked) .menu-velo{translate:var(--menu-x) 0;opacity:var(--menu-progreso);visibility:visible;transition:translate var(--menu-tiempo) var(--menu-curva),opacity var(--menu-tiempo) var(--menu-curva),visibility 0s}
+html:has(.menu-estado:checked) .menu-panel{transform:translateX(0);visibility:visible;transition:transform var(--menu-tiempo) var(--menu-curva),visibility 0s}
+
+html.menu-arrastrando:has(.menu-estado) .menu-velo{translate:var(--menu-x) 0;opacity:var(--menu-progreso);visibility:visible}
+html.menu-arrastrando:has(.menu-estado) .menu-panel{transform:translateX(calc(var(--menu-x) - 100%));visibility:visible}
+html.menu-arrastrando:has(.menu-estado) .menu-panel,html.menu-arrastrando:has(.menu-estado) .menu-velo,
+html.menu-arrastrando:has(.menu-estado) body > :not(.menu-panel,.menu-velo,script,style,dialog){transition:none;user-select:none;-webkit-user-select:none}
+
+/* En el carrusel móvil de las piezas no hay menú. */
+@media (max-width:899px){
+  html.fc-on > body > .menu-panel,html.fc-on > body > .menu-velo{display:none}
+}
 
 .menu-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:44px}
 .menu-marca{display:flex;flex-direction:column;gap:6px;padding-top:12px;color:var(--ink,#111110)}
 .menu-marca .logo{display:block;height:20px;width:auto}
 .menu-lema{font-size:13px;line-height:1.3;color:var(--stone,#6E6D68)}
-.top .menu-cerrar{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-right:-12px;border-radius:var(--radio-circulo,50%);color:var(--ink,#111110);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
-.top .menu-cerrar:hover{opacity:.6}
-.top .menu-cerrar svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
 
 .menu-nav{margin-top:28px}
 .menu-panel ul{list-style:none;margin:0;padding:0}
@@ -47,18 +68,21 @@ html.menu-abierto,html.menu-abierto body{overflow:hidden}
 
 .menu-panel a:focus-visible{outline:2px solid var(--ink,#111110);outline-offset:2px;border-radius:3px}
 .menu-panel :focus{outline-offset:2px}
-.menu-cerrar:focus-visible{outline:2px solid var(--ink,#111110);outline-offset:-4px}
 
 @media (prefers-reduced-motion:reduce){
-  .menu-velo,.menu-panel,.menu-estado:checked~.menu-velo,.menu-estado:checked~.menu-panel{transition:none}
+  html:has(.menu-estado) body > :not(.menu-panel,.menu-velo,script,style,dialog),
+  html:has(.menu-estado) .menu-velo,
+  html:has(.menu-estado) .menu-panel,
+  html:has(.menu-estado:checked) body > :not(.menu-panel,.menu-velo,script,style,dialog),
+  html:has(.menu-estado:checked) .menu-velo,
+  html:has(.menu-estado:checked) .menu-panel{transition:none}
 }
 
 /* Ajustes frente a los estilos propios de la barra de cada página. */
-.top .menu-panel a{padding:0}
-.top .menu-panel a:hover{opacity:1}
-.top .menu-panel a:active{opacity:.7}
-.top .menu-marca{padding-top:12px}
+.menu-panel a{padding:0}
+.menu-panel a:hover{opacity:1}
+.menu-panel a:active{opacity:.7}
+.menu-panel .menu-marca{padding-top:12px}
 .top .marca-centro{padding:12px 0}
 /* Evita que la página se desplace al ocultar la barra de scroll mientras el menú está abierto. */
 html{scrollbar-gutter:stable}
-.top .menu-estado:checked~.menu-panel .menu-cerrar:focus-visible{outline:2px solid var(--ink,#111110);outline-offset:-4px}
