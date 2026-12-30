@@ -410,7 +410,7 @@
   .fc.fc-p-joby-dubai .fc-foto.fc-completa:is(.fc-pos-3,.fc-pos-8) > .fc-texto{margin-bottom:auto;padding-top:28px;padding-bottom:12px}
   .fc.fc-p-joby-dubai .fc-foto.fc-completa.fc-pos-1 > .fc-texto{margin-top:auto}
 
-  .fc.fc-p-candela-p-12{--fc-fondo:#384859;--fc-texto:#FFFFFF;--fc-suave:#E3EAF1;--fc-cat:#D6E2EC}
+  .fc.fc-p-candela-p-12{--fc-fondo:#1B3A5C;--fc-texto:#FFFFFF;--fc-suave:#E3EAF1;--fc-cat:#D6E2EC}
   .fc.fc-p-candela-p-12 .fc-foto.fc-pos-1.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:50% 50%}
   .fc.fc-p-candela-p-12 .fc-foto.fc-pos-3.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:30% 50%}
   .fc.fc-p-candela-p-12 .fc-foto.fc-pos-5.fc-completa > img{aspect-ratio:4 / 3;object-fit:cover;object-position:50% 50%}
